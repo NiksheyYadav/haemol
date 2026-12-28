@@ -162,7 +162,7 @@ func (s *Store) CreateReport(ctx context.Context, owner, fileName, mime string, 
 }
 
 func (s *Store) GetReport(ctx context.Context, owner, id string) (Report, error) {
-	return scanReport(s.db.QueryRow(ctx, `SELECT `+reportCols+` FROM reports WHERE id=$1 AND ($2::text IS NOT NULL)`, id, owner))
+	return scanReport(s.db.QueryRow(ctx, `SELECT `+reportCols+` FROM reports WHERE id=$1 AND owner_id=$2`, id, owner))
 }
 
 func (s *Store) ListReports(ctx context.Context, owner string) ([]Report, error) {
