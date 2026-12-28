@@ -1,0 +1,76 @@
+{
+ "id": "synth-E-hard",
+ "sex": "",
+ "values": [
+  {
+   "name": "Hemoglobin",
+   "code": "hgb",
+   "value": 10.9,
+   "unit": "g/dL",
+   "range_low": 12.0,
+   "range_high": 15.5,
+   "flag": "low",
+   "page": 1
+  },
+  {
+   "name": "Total Leukocyte Count",
+   "code": "wbc",
+   "value": 6.2,
+   "unit": "10^3/uL",
+   "range_low": 4.0,
+   "range_high": 11.0,
+   "flag": "normal",
+   "page": 1
+  },
+  {
+   "name": "Ferritin",
+   "code": "ferr",
+   "value": 9.0,
+   "unit": "ng/mL",
+   "range_low": 13,
+   "range_high": 150,
+   "flag": "low",
+   "page": 1
+  },
+  {
+   "name": "Creatinine",
+   "code": "creat",
+   "value": 0.7,
+   "unit": "mg/dL",
+   "range_low": 0.6,
+   "range_high": 1.1,
+   "flag": "normal",
+   "page": 1
+  },
+  {
+   "name": "TSH",
+   "code": "tsh",
+   "value": 3.1,
+   "unit": "uIU/mL",
+   "range_low": 0.4,
+   "range_high": 4.2,
+   "flag": "normal",
+   "page": 1
+  },
+  {
+   "name": "Vitamin B12",
+   "code": "b12",
+   "value": 188,
+   "unit": "pg/mL",
+   "range_low": 200,
+   "range_high": 900,
+   "flag": "low",
+   "page": 1
+  },
+  {
+   "name": "LDL Cholesterol",
+   "code": "ldl",
+   "value": 131,
+   "unit": "mg/dL",
+   "range_low": null,
+   "range_high": 100,
+   "flag": "high",
+   "page": 1
+  }
+ ]
+}

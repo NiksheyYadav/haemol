@@ -1,0 +1,36 @@
+{
+ "id": "synth-G-needs-review",
+ "sex": "male",
+ "values": [
+  {
+   "name": "Haemoglobin",
+   "code": "hgb",
+   "value": 31.0,
+   "unit": "g/dL",
+   "range_low": 13.0,
+   "range_high": 17.0,
+   "flag": "high",
+   "page": 1
+  },
+  {
+   "name": "Total WBC Count",
+   "code": "wbc",
+   "value": 7.1,
+   "unit": "10^3/uL",
+   "range_low": 4.0,
+   "range_high": 11.0,
+   "flag": "normal",
+   "page": 1
+  },
+  {
+   "name": "Zonulin Marker",
+   "code": "",
+   "value": 55.0,
+   "unit": "ng/mL",
+   "range_low": 0,
+   "range_high": 60,
+   "flag": "unknown",
+   "page": 1
+  }
+ ]
+}

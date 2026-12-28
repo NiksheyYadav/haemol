@@ -1,0 +1,96 @@
+{
+ "id": "synth-C-indian-units",
+ "sex": "male",
+ "values": [
+  {
+   "name": "Hemoglobin",
+   "code": "hgb",
+   "value": 15.8,
+   "unit": "g/dL",
+   "range_low": 13.0,
+   "range_high": 17.0,
+   "flag": "normal",
+   "page": 1
+  },
+  {
+   "name": "Total Leucocyte Count",
+   "code": "wbc",
+   "value": 11.8,
+   "unit": "10^3/uL",
+   "range_low": 4.0,
+   "range_high": 11.0,
+   "flag": "high",
+   "page": 1
+  },
+  {
+   "name": "Platelet Count",
+   "code": "plt",
+   "value": 210.0,
+   "unit": "10^3/uL",
+   "range_low": 150,
+   "range_high": 410,
+   "flag": "normal",
+   "page": 1
+  },
+  {
+   "name": "Neutrophils",
+   "code": "neut",
+   "value": 62,
+   "unit": "%",
+   "range_low": 40,
+   "range_high": 80,
+   "flag": "normal",
+   "page": 1
+  },
+  {
+   "name": "Lymphocytes",
+   "code": "lymph",
+   "value": 28,
+   "unit": "%",
+   "range_low": 20,
+   "range_high": 40,
+   "flag": "normal",
+   "page": 1
+  },
+  {
+   "name": "Monocytes",
+   "code": "mono",
+   "value": 6,
+   "unit": "%",
+   "range_low": 2,
+   "range_high": 10,
+   "flag": "normal",
+   "page": 1
+  },
+  {
+   "name": "Eosinophils",
+   "code": "eos",
+   "value": 4,
+   "unit": "%",
+   "range_low": 1,
+   "range_high": 6,
+   "flag": "normal",
+   "page": 1
+  },
+  {
+   "name": "Basophils",
+   "code": "baso",
+   "value": 0,
+   "unit": "%",
+   "range_low": 0,
+   "range_high": 2,
+   "flag": "normal",
+   "page": 1
+  },
+  {
+   "name": "ESR",
+   "code": "esr",
+   "value": 18,
+   "unit": "mm/h",
+   "range_low": 0,
+   "range_high": 15,
+   "flag": "high",
+   "page": 1
+  }
+ ]
+}

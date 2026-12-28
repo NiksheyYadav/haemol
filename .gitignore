@@ -5,3 +5,7 @@ samples/private/
 .env.*
 *.gguf
 *.pkl
+deploy/.secrets.env
+deploy/.state
+*.exe
+bin/

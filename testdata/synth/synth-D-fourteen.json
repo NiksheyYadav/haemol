@@ -1,0 +1,146 @@
+{
+ "id": "synth-D-fourteen",
+ "sex": "male",
+ "values": [
+  {
+   "name": "Haemoglobin",
+   "code": "hgb",
+   "value": 12.1,
+   "unit": "g/dL",
+   "range_low": 13.5,
+   "range_high": 17.5,
+   "flag": "low",
+   "page": 1
+  },
+  {
+   "name": "RBC Count",
+   "code": "rbc",
+   "value": 4.4,
+   "unit": "10^6/uL",
+   "range_low": 4.5,
+   "range_high": 5.9,
+   "flag": "low",
+   "page": 1
+  },
+  {
+   "name": "WBC Count",
+   "code": "wbc",
+   "value": 6.8,
+   "unit": "10^3/uL",
+   "range_low": 4.0,
+   "range_high": 11.0,
+   "flag": "normal",
+   "page": 1
+  },
+  {
+   "name": "Platelets",
+   "code": "plt",
+   "value": 198.0,
+   "unit": "10^3/uL",
+   "range_low": 150.0,
+   "range_high": 450.0,
+   "flag": "normal",
+   "page": 1
+  },
+  {
+   "name": "Hematocrit",
+   "code": "hct",
+   "value": 38.0,
+   "unit": "%",
+   "range_low": 41.0,
+   "range_high": 53.0,
+   "flag": "low",
+   "page": 1
+  },
+  {
+   "name": "MCV",
+   "code": "mcv",
+   "value": 86.4,
+   "unit": "fL",
+   "range_low": 80.0,
+   "range_high": 100.0,
+   "flag": "normal",
+   "page": 1
+  },
+  {
+   "name": "MCH",
+   "code": "mch",
+   "value": 27.5,
+   "unit": "pg",
+   "range_low": 27.0,
+   "range_high": 33.0,
+   "flag": "normal",
+   "page": 1
+  },
+  {
+   "name": "MCHC",
+   "code": "mchc",
+   "value": 31.8,
+   "unit": "g/dL",
+   "range_low": 31.5,
+   "range_high": 36.0,
+   "flag": "normal",
+   "page": 1
+  },
+  {
+   "name": "Glucose Fasting",
+   "code": "glu_f",
+   "value": 92.0,
+   "unit": "mg/dL",
+   "range_low": 70.0,
+   "range_high": 99.0,
+   "flag": "normal",
+   "page": 1
+  },
+  {
+   "name": "Creatinine",
+   "code": "creat",
+   "value": 1.0,
+   "unit": "mg/dL",
+   "range_low": 0.7,
+   "range_high": 1.3,
+   "flag": "normal",
+   "page": 1
+  },
+  {
+   "name": "ALT",
+   "code": "alt",
+   "value": 28.0,
+   "unit": "U/L",
+   "range_low": 7.0,
+   "range_high": 56.0,
+   "flag": "normal",
+   "page": 1
+  },
+  {
+   "name": "AST",
+   "code": "ast",
+   "value": 24.0,
+   "unit": "U/L",
+   "range_low": 10.0,
+   "range_high": 40.0,
+   "flag": "normal",
+   "page": 1
+  },
+  {
+   "name": "TSH",
+   "code": "tsh",
+   "value": 2.3,
+   "unit": "uIU/mL",
+   "range_low": 0.4,
+   "range_high": 4.0,
+   "flag": "normal",
+   "page": 1
+  },
+  {
+   "name": "Total Cholesterol",
+   "code": "chol",
+   "value": 176.0,
+   "unit": "mg/dL",
+   "range_low": 0.0,
+   "range_high": 200.0,
+   "flag": "normal",
+   "page": 1
+  }
+ ]
+}

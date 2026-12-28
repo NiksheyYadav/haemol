@@ -1,0 +1,110 @@
+{
+ "generated": "2026-12-28",
+ "note": "Synthetic reports written by the Biomarkly authors, in layouts of common labs. Real-world accuracy can be lower. Re-run with: go run ./cmd/eval",
+ "reports": [
+  {
+   "id": "synth-A-cbc-lipid-lft",
+   "path": "native text",
+   "score": {
+    "expected": 15,
+    "found": 15,
+    "name_matched": 15,
+    "value_exact": 15,
+    "unit_right": 15,
+    "range_right": 15,
+    "flag_right": 15,
+    "all_right": 15,
+    "extra_rows": 0
+   }
+  },
+  {
+   "id": "synth-B-banded",
+   "path": "native text",
+   "score": {
+    "expected": 11,
+    "found": 11,
+    "name_matched": 11,
+    "value_exact": 11,
+    "unit_right": 11,
+    "range_right": 11,
+    "flag_right": 11,
+    "all_right": 11,
+    "extra_rows": 0
+   }
+  },
+  {
+   "id": "synth-C-indian-units",
+   "path": "native text",
+   "score": {
+    "expected": 9,
+    "found": 9,
+    "name_matched": 9,
+    "value_exact": 9,
+    "unit_right": 9,
+    "range_right": 9,
+    "flag_right": 9,
+    "all_right": 9,
+    "extra_rows": 0
+   }
+  },
+  {
+   "id": "synth-D-fourteen",
+   "path": "native text",
+   "score": {
+    "expected": 14,
+    "found": 14,
+    "name_matched": 14,
+    "value_exact": 14,
+    "unit_right": 14,
+    "range_right": 14,
+    "flag_right": 14,
+    "all_right": 14,
+    "extra_rows": 0
+   }
+  },
+  {
+   "id": "synth-E-hard",
+   "path": "native text",
+   "score": {
+    "expected": 7,
+    "found": 7,
+    "name_matched": 7,
+    "value_exact": 7,
+    "unit_right": 7,
+    "range_right": 7,
+    "flag_right": 7,
+    "all_right": 7,
+    "extra_rows": 0
+   }
+  },
+  {
+   "id": "synth-F-inline",
+   "path": "native text",
+   "score": {
+    "expected": 4,
+    "found": 4,
+    "name_matched": 4,
+    "value_exact": 4,
+    "unit_right": 4,
+    "range_right": 4,
+    "flag_right": 4,
+    "all_right": 4,
+    "extra_rows": 0
+   }
+  }
+ ],
+ "total": {
+  "expected": 60,
+  "found": 60,
+  "name_matched": 60,
+  "value_exact": 60,
+  "unit_right": 60,
+  "range_right": 60,
+  "flag_right": 60,
+  "all_right": 60,
+  "extra_rows": 0
+ },
+ "baseline": {
+  "old Biomarkly (April 2026)": "2 of 14 values right on the 14-value case (reported by the owner)"
+ }
+}

@@ -1,0 +1,116 @@
+{
+ "id": "synth-B-banded",
+ "sex": "female",
+ "values": [
+  {
+   "name": "Glucose Fasting",
+   "code": "glu_f",
+   "value": 108.0,
+   "unit": "mg/dL",
+   "range_low": 70.0,
+   "range_high": 99.0,
+   "flag": "high",
+   "page": 1
+  },
+  {
+   "name": "HbA1c",
+   "code": "hba1c",
+   "value": 5.9,
+   "unit": "%",
+   "range_low": null,
+   "range_high": 5.7,
+   "flag": "high",
+   "page": 1
+  },
+  {
+   "name": "Total Cholesterol",
+   "code": "chol",
+   "value": 232.0,
+   "unit": "mg/dL",
+   "range_low": null,
+   "range_high": 200,
+   "flag": "high",
+   "page": 1
+  },
+  {
+   "name": "Creatinine",
+   "code": "creat",
+   "value": 0.9,
+   "unit": "mg/dL",
+   "range_low": 0.7,
+   "range_high": 1.3,
+   "flag": "normal",
+   "page": 1
+  },
+  {
+   "name": "Uric Acid",
+   "code": "uric",
+   "value": 7.8,
+   "unit": "mg/dL",
+   "range_low": 3.5,
+   "range_high": 7.2,
+   "flag": "high",
+   "page": 1
+  },
+  {
+   "name": "Vitamin D (25-OH)",
+   "code": "vitd",
+   "value": 18.0,
+   "unit": "ng/mL",
+   "range_low": 30,
+   "range_high": 100,
+   "flag": "low",
+   "page": 1
+  },
+  {
+   "name": "Vitamin B12",
+   "code": "b12",
+   "value": 310.0,
+   "unit": "pg/mL",
+   "range_low": 200.0,
+   "range_high": 900.0,
+   "flag": "normal",
+   "page": 1
+  },
+  {
+   "name": "TSH",
+   "code": "tsh",
+   "value": 6.1,
+   "unit": "uIU/mL",
+   "range_low": 0.4,
+   "range_high": 4.2,
+   "flag": "high",
+   "page": 1
+  },
+  {
+   "name": "Free T4",
+   "code": "ft4",
+   "value": 1.1,
+   "unit": "ng/dL",
+   "range_low": 0.8,
+   "range_high": 1.8,
+   "flag": "normal",
+   "page": 1
+  },
+  {
+   "name": "Sodium",
+   "code": "na",
+   "value": 139.0,
+   "unit": "mmol/L",
+   "range_low": 135.0,
+   "range_high": 145.0,
+   "flag": "normal",
+   "page": 1
+  },
+  {
+   "name": "Potassium",
+   "code": "k",
+   "value": 4.4,
+   "unit": "mmol/L",
+   "range_low": 3.5,
+   "range_high": 5.1,
+   "flag": "normal",
+   "page": 1
+  }
+ ]
+}
