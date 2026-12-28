@@ -4,4 +4,5 @@
 **Stories:** upload PDF/photo; see page with boxes; confirm or fix each value; open medical view; open patient view; export CSV/FHIR; delete my data; see accuracy page.
 **Out:** Hindi/audio/trends/sharing (after week 1), prediction, diagnosis.
 **Copy rules:** "not a medical device", "talk to your doctor", calm wording, urgent-value notice rule-based only.
-**Open:** Q1-Q7 in the spec, section 13.
+**Sign-in:** open Google sign-in (Q1 answered 2026-12-28). Soft launch, low caps, 7-day retention default, privacy notice before first upload.
+**Open:** Q2-Q7 in the spec, section 13.

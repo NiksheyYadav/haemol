@@ -12,5 +12,6 @@
 | PII to models/logs | n/a | mask header identifiers; logs carry no values |
 | Cost abuse (credit burn) | n/a | auth required, per-day caps, budget alert |
 | Data retention | S3 forever | retention setting, hard delete incl. files |
+| Open sign-up (Q1: anyone with Google) | n/a | global + per-account caps, sign-up rate limit, kill switch, 7-day default retention, no admin viewer, privacy notice (spec 7b) |
 Secrets: Container Apps secrets / managed identity; owner creates keys. No keys in git (`.gitignore` covers .env, *.gguf, samples/private).
 Privacy law note: health data; India DPDP Act applies to real users; consent, purpose notice, deletion are in scope for any public launch. Not legal advice; review before public launch.

@@ -113,10 +113,31 @@ Which writer model, and whether PaddleOCR-VL is usable on CPU at all, is decided
 - Every table row has a **non-null `owner_id`**. The `store` package has no "get by id" function: every function takes `ownerID` and filters `WHERE id = $1 AND owner_id = $2`. A wrong owner gets **404**, same as missing.
 - ids are random 128-bit values, never counters.
 - Uploaded files and page images are in a private container. The browser gets a **short-lived signed link** (a few minutes) issued only after the owner check, or the api streams them.
-- Sign-in: **recommended Google sign-in with an allowlist of emails** for week 1. You create the Google OAuth client (it is a key, so yours). Alternative: invite codes, no Google. See open question Q1.
+- Sign-in (Q1, updated 2026-12-28): **open Google sign-in. Any Google account can sign in. No email allowlist, no invite codes.** (Your words to the other session were "Sign in hone de all"; I read that as "let everyone sign in". Tell me if you meant something else.) You create the Google OAuth client (it is a key, so yours). What open sign-in changes is in section 7b.
 - Sessions: secure, HttpOnly, SameSite cookie; CSRF token on writes; CORS closed (same origin only).
 - Required tests (they block release): a second account tries every route with the first account's ids, and must get 404 on all of them, and the route list is checked by a test so a new route cannot skip the owner check.
 - Delete my data: removes rows, files and page images, and writes an audit line with no health values.
+
+## 7b. What open sign-in changes
+
+Anyone with a Google account can create an account. The code already treats every account as a stranger (section 7), but cost, abuse and responsibility change:
+
+**Cost and abuse**
+- Every upload can spend Document Intelligence money and CPU. Google accounts are cheap to make, so per-account caps alone are not enough. We add **global caps**: pages per day to Document Intelligence across all accounts, uploads per day, new accounts per hour. When a global cap is hit the app says "busy, try tomorrow" and still reads native-text PDFs, so nobody can burn the credit. The spending limit stays on as the last wall.
+- Per-account caps (suggested, you set them): 3 uploads a day, 12 pages a report, 10 MB a file.
+- Rate limits per IP and per account on sign-in, upload and API (one replica, or counters in Postgres).
+- A **kill switch**: one setting stops new sign-ups, or makes the app read-only, with no redeploy.
+- Models stay optional and are skipped first under load.
+- Strangers upload hostile files: size and page caps, timeouts, no scripts, non-root container.
+
+**Other people's report data (the big change)**
+- Until now the only real report was yours. With open sign-in the app holds health data of people you do not know. The owner checks (section 7) and cross-account tests become the main protection and are a **release gate**.
+- Defaults for strangers: **short retention** (reports and files auto-delete after 7 days unless the user keeps them), one-click "delete everything", no analytics, no values in logs, and no admin viewer, so nobody (including you) can read other people's reports.
+- A short **privacy notice and terms page** before the first upload: consent, which Azure services see the file, how to delete. Adults only.
+- If real strangers use it, India's DPDP Act 2023 applies to you as the one running it (notice, consent, deletion, breach handling). This is not legal advice; get it reviewed before any public launch.
+- The "not a medical device" text and the rule-based urgent value notice matter more with strangers.
+
+**My suggestion (you decide):** keep sign-in open, but run the live week as a soft launch: do not advertise it, keep the global caps low, watch the numbers, and widen only after week 1. Going live still needs your yes.
 
 ## 8. Cost, limits and the credit
 
@@ -124,6 +145,7 @@ Which writer model, and whether PaddleOCR-VL is usable on CPU at all, is decided
 - **Keep the spending limit on.** When credit runs out everything is disabled. So we add: a budget alert, and **our own daily caps**: pages sent to Document Intelligence per day, uploads per account per day, max pages per report (default 12), max file size 10 MB. When a cap is hit the app says so and still shows native-text results.
 - Container Apps: scale to zero is possible; the free monthly grant is 180,000 vCPU-seconds, 360,000 GiB-seconds, 2 million requests. The api keeps 1 replica warm. The llm app starts from zero and is warmed when you start an upload; its load time must never block the confirm screen.
 - Log Analytics gets a daily ingestion cap.
+- With open sign-in the global caps in section 7b apply on top of these.
 - Rough estimate for the week (to be checked in the Azure pricing calculator before we create anything): small. Postgres B1ms, a Basic container registry, Blob and the always-on api are the steady costs; Document Intelligence and the llm are per use. We expect well under the credit, and will show the number before you approve.
 
 ## 9. Testing and the public accuracy set
@@ -163,7 +185,7 @@ Which writer model, and whether PaddleOCR-VL is usable on CPU at all, is decided
 
 ## 13. Open questions for you (answer when you review)
 
-- **Q1 Sign-in:** Google sign-in with an email allowlist (recommended), or invite codes with no Google.
+- **Q1 Sign-in: ANSWERED, open Google sign-in for everyone (my reading of your words; please confirm).** Follow-ups to set: caps, 7-day default retention, soft launch (section 7b).
 - **Q2 Model split:** option A (templates + optional reword, recommended) or B.
 - **Q3 Storage:** Azure Postgres + Blob (recommended). Alternative: one SQLite file on Azure Files, fewer parts but file locking risk.
 - **Q4 Region:** Central India if available, else nearest allowed (we check first).
