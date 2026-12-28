@@ -1,0 +1,7 @@
+legacy-haemol/
+samples/private/
+*.pdf.private
+.env
+.env.*
+*.gguf
+*.pkl

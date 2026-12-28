@@ -1,0 +1,2 @@
+# Senior Engineer: biomarkly-rewrite (PROPOSED)
+Hard parts to watch: (1) row grouping when a lab wraps long test names over two lines; (2) ranges with bands and sex-specific lines; (3) units like `Lakh/cumm`, `thou/mm3`; (4) merged header cells and multi-column reports; (5) rotated or skewed photos. Approach: write the range parser and row grouper test-first from real layout notes; keep a "could not read" state, never a guess. Models only produce candidates that run through the same matcher.
