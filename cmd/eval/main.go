@@ -75,7 +75,7 @@ func main() {
 	sb := Scoreboard{
 		Generated: time.Now().UTC().Format("2006-01-02"),
 		Note:      "Synthetic reports written by the Biomarkly authors, in layouts of common labs. Real-world accuracy can be lower. Re-run with: go run ./cmd/eval",
-		Baseline:  map[string]string{"old Biomarkly (April 2026)": "2 of 14 values right on the 14-value case (reported by the owner)"},
+		Baseline:  map[string]string{"old Biomarkly (April 2026)": "got 2 of 14 values right on the owner's own private report. That is a different report from the ones in this table, so the two numbers cannot be compared. The old code is not run on this set."},
 	}
 	for _, jf := range files {
 		var tr truth

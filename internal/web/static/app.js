@@ -338,7 +338,7 @@ async function pageAccuracy() {
     h('div', { class: 'card' }, h('p', { class: 'stat' }, pc(t.all_right, t.expected) + ' values fully right'), h('p', { class: 'small' }, 'Fully right means: right test, value, unit, range, flag and a box on the right page. Extra rows (read but not on the report): ' + t.extra_rows + '. Generated ' + sb.generated + '.')),
     h('div', { class: 'card' }, h('table', { class: 'score' }, h('thead', {}, h('tr', {}, ['Report', 'Path', 'Expected', 'Found', 'Fully right', 'Extra'].map(x => h('th', {}, x)))),
       h('tbody', {}, sb.reports.map(r => h('tr', {}, h('td', {}, r.id), h('td', {}, r.path), h('td', {}, r.score.expected), h('td', {}, r.score.found), h('td', {}, r.score.all_right), h('td', {}, r.score.extra_rows)))))),
-    h('div', { class: 'card' }, h('h3', {}, 'For comparison'), Object.entries(sb.baseline || {}).map(([k, v]) => h('p', {}, k + ': ' + v)),
+    h('div', { class: 'card' }, h('h3', {}, 'Earlier version (not a like-for-like comparison)'), Object.entries(sb.baseline || {}).map(([k, v]) => h('p', {}, k + ': ' + v)),
       h('p', { class: 'small' }, 'Not covered yet: phone photos and scans (OCR path), reports in other languages, text results such as "Negative". Real reports will do worse than this synthetic set until the set grows. We publish the misses, not only the wins.')));
 }
 

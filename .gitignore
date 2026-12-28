@@ -9,3 +9,4 @@ deploy/.secrets.env
 deploy/.state
 *.exe
 bin/
+deploy/.fqdn

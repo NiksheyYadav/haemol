@@ -105,6 +105,6 @@
   "extra_rows": 0
  },
  "baseline": {
-  "old Biomarkly (April 2026)": "2 of 14 values right on the 14-value case (reported by the owner)"
+  "old Biomarkly (April 2026)": "got 2 of 14 values right on the owner's own private report. That is a different report from the ones in this table, so the two numbers cannot be compared. The old code is not run on this set."
  }
 }

@@ -4,14 +4,16 @@
 #   bash deploy/deploy.sh
 # Safe to run again: it reuses what already exists. Nothing is created until you have signed in.
 # Costs: see .10x/specs. The Azure spending limit on a free account is NOT changed by this script.
-set -euo pipefail
+set -Eeuo pipefail
 cd "$(dirname "$0")/.."
 
 NAME="${BM_NAME:-biomarkly}"
 RG="rg-$NAME"
 SUFFIX_FILE="deploy/.state"
 mkdir -p deploy
-[ -f "$SUFFIX_FILE" ] || echo "SUFFIX=$(LC_ALL=C tr -dc 'a-z0-9' </dev/urandom | head -c 6)" > "$SUFFIX_FILE"
+# rand <characters> <length>: random text. (pipefail is switched off inside, because head closes the pipe on purpose.)
+rand() { set +o pipefail; LC_ALL=C tr -dc "$1" </dev/urandom | head -c "$2"; }
+[ -f "$SUFFIX_FILE" ] || echo "SUFFIX=$(rand 'a-z0-9' 6)" > "$SUFFIX_FILE"
 # shellcheck disable=SC1090
 source "$SUFFIX_FILE"
 ACR="bmacr${SUFFIX}"; PG="bm-pg-${SUFFIX}"; DI="bm-di-${SUFFIX}"; ENVN="bm-env-${SUFFIX}"; APP="$NAME"; LAW="bm-logs-${SUFFIX}"
@@ -26,13 +28,20 @@ echo "Subscription: $SUB_NAME ($SUB_ID)"
 echo "Offer type:   $(az account show --query 'subscriptionPolicies.quotaId' -o tsv 2>/dev/null || echo unknown)"
 echo "Reminder: keep the spending limit ON (Azure portal > Subscriptions > your subscription > Overview)."
 
+# The Azure CLI on Windows can end every line with a carriage return. Strip it so captured values are clean.
+az() { command az "$@" | tr -d '\r'; }
+trap 'echo >&2; echo >&2 "A step failed (see the message above). If it says a region or SKU is restricted for your subscription, run:  BM_REGION=<another region> bash deploy/deploy.sh   (for example southeastasia). The script is safe to run again."' ERR
+
+az config set extension.use_dynamic_install=yes_without_prompt extension.dynamic_install_allow_preview=true >/dev/null 2>&1 || true
+az extension add --name containerapp --upgrade --yes >/dev/null 2>&1 || true
+
 say "Registering providers (one time)"
 for p in Microsoft.App Microsoft.OperationalInsights Microsoft.ContainerRegistry Microsoft.DBforPostgreSQL Microsoft.CognitiveServices; do
   az provider register --namespace "$p" --wait >/dev/null
 done
 
 say "Choosing a region where all four services exist"
-norm() { echo "$1" | tr -d ' ' | tr 'A-Z' 'a-z'; }
+norm() { echo "$1" | tr -d ' \r' | tr 'A-Z' 'a-z'; }
 has() { az provider show -n "$1" --query "resourceTypes[?resourceType=='$2'].locations[]" -o tsv | while read -r l; do [ "$(norm "$l")" = "$3" ] && echo yes; done | head -1; }
 LOC=""
 for cand in ${BM_REGION:-centralindia southindia southeastasia eastasia uaenorth westeurope northeurope eastus2 eastus}; do
@@ -41,6 +50,7 @@ for cand in ${BM_REGION:-centralindia southindia southeastasia eastasia uaenorth
   [ "$(has Microsoft.DBforPostgreSQL flexibleServers "$cand")" = yes ] || ok=0
   [ "$(has Microsoft.CognitiveServices accounts "$cand")" = yes ] || ok=0
   [ "$(has Microsoft.ContainerRegistry registries "$cand")" = yes ] || ok=0
+  if [ $ok = 1 ] && ! az postgres flexible-server list-skus -l "$cand" -o none >/dev/null 2>&1; then echo "  $cand: Postgres is not available to this subscription, skipping"; ok=0; fi
   if [ $ok = 1 ]; then LOC="$cand"; break; fi
 done
 [ -n "$LOC" ] || { echo "No region has all services. Set BM_REGION and retry."; exit 1; }
@@ -58,7 +68,7 @@ IMAGE="$ACR.azurecr.io/biomarkly:$TAG"
 
 say "Postgres flexible server (smallest burstable size)"
 SECRETS=deploy/.secrets.env
-[ -f "$SECRETS" ] || echo "PGPASS=$(LC_ALL=C tr -dc 'A-Za-z0-9' </dev/urandom | head -c 32)" > "$SECRETS"
+[ -f "$SECRETS" ] || echo "PGPASS=$(rand 'A-Za-z0-9' 32)" > "$SECRETS"
 # shellcheck disable=SC1090
 source "$SECRETS"
 if ! az postgres flexible-server show -n "$PG" -g "$RG" >/dev/null 2>&1; then
@@ -93,7 +103,7 @@ else
   az containerapp create -n "$APP" -g "$RG" --environment "$ENVN" --image "$IMAGE" \
     --registry-server "$ACR.azurecr.io" --registry-username "$ACR_USER" --registry-password "$ACR_PASS" \
     --secrets "dburl=$DBURL" "dikey=$DI_KEY" \
-    --env-vars "DATABASE_URL=secretref:dburl" "DOCINTEL_KEY=secretref:dikey" "DOCINTEL_ENDPOINT=$DI_ENDPOINT" $LIMITS \
+    --env-vars "DATABASE_URL=secretref:dburl" "DOCINTEL_KEY=secretref:dikey" "DOCINTEL_ENDPOINT=$DI_ENDPOINT" SIGNUPS_DISABLED=true READ_ONLY=true $LIMITS \
     --ingress external --target-port 8080 --cpu 0.5 --memory 1.0Gi --min-replicas 1 --max-replicas 1 -o none
 fi
 FQDN="$(az containerapp show -n "$APP" -g "$RG" --query properties.configuration.ingress.fqdn -o tsv)"
@@ -106,7 +116,20 @@ for i in $(seq 1 40); do
 done
 echo "readyz: $code"
 echo "$FQDN" > deploy/.fqdn
-echo
-echo "Live at: https://$FQDN"
-echo "Next: go run ./cmd/smoke https://$FQDN testdata/synth   (isolation, delete and cap checks against the live app)"
+[ "$code" = 200 ] || { echo "The app did not become ready. Closing it."; az containerapp update -n "$APP" -g "$RG" --set-env-vars SIGNUPS_DISABLED=true READ_ONLY=true -o none; exit 1; }
+
+say "Safety checks on the live app (two throwaway accounts, isolation, delete, upload limit)"
+# The app is closed to new people until this passes.
+az containerapp update -n "$APP" -g "$RG" --set-env-vars SIGNUPS_DISABLED=false READ_ONLY=false -o none
+if go run ./cmd/smoke -caps "https://$FQDN" testdata/synth; then
+  echo
+  echo "ALL SAFETY CHECKS PASSED on the live app."
+  echo "Live at: https://$FQDN"
+else
+  az containerapp update -n "$APP" -g "$RG" --set-env-vars SIGNUPS_DISABLED=true READ_ONLY=true -o none
+  echo
+  echo "SAFETY CHECKS FAILED. The app is CLOSED (sign-ups off, uploads off). Do not share the address."
+  echo "Address (closed): https://$FQDN"
+  exit 1
+fi
 echo "Remember: set a budget alert in the portal (Cost Management > Budgets), and keep the spending limit ON."
