@@ -14,11 +14,16 @@ function h(tag, attrs, ...kids) {
     else if (k === 'value') e.value = v;
     else e.setAttribute(k, v === true ? '' : v);
   }
-  for (const kid of kids.flat()) {
+  for (const kid of kids.flat(Infinity)) {
     if (kid == null || kid === false) continue;
     e.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
   }
   return e;
+}
+
+// setKids replaces the children of el. Null and false are skipped and nested lists are flattened.
+function setKids(el, ...kids) {
+  el.replaceChildren(...kids.flat(Infinity).filter(k => k != null && k !== false).map(k => (k.nodeType ? k : document.createTextNode(String(k)))));
 }
 
 async function api(method, path, body, isForm) {
@@ -98,7 +103,7 @@ function pageHome() {
     } catch (e) { out.append(msg('err', e.message)); }
     submit.disabled = false;
   } }, title, h('label', { for: 'em' }, 'Email'), email, h('label', { for: 'pw' }, 'Password (at least 10 characters)'), pw, agreeRow, h('div', { class: 'row', style: 'margin-top:14px' }, submit, toggle), out);
-  $app.replaceChildren(
+  setKids($app, 
     h('section', { class: 'hero' }, h('h1', {}, 'A blood report you can check.'),
       h('p', {}, 'Upload your report. Biomarkly shows every value next to the place it came from on the page, uses the reference range printed by your own lab, and explains it only after you confirm the numbers.')),
     h('div', { class: 'three' },
@@ -115,9 +120,9 @@ function card(t, p) { return h('div', { class: 'card' }, h('h3', {}, t), h('p', 
 // ---------------- reports list and upload
 
 async function pageReports() {
-  $app.replaceChildren(h('p', {}, 'Loading...'));
+  setKids($app, h('p', {}, 'Loading...'));
   let list = [];
-  try { list = await api('GET', '/api/reports'); } catch (e) { $app.replaceChildren(msg('err', e.message)); return; }
+  try { list = await api('GET', '/api/reports'); } catch (e) { setKids($app, msg('err', e.message)); return; }
   const out = h('div');
   const file = h('input', { type: 'file', accept: 'application/pdf,image/png,image/jpeg', id: 'f' });
   const btn = h('button', { type: 'button', onclick: async () => {
@@ -126,11 +131,11 @@ async function pageReports() {
     const fd = new FormData(); fd.append('file', file.files[0]);
     btn.disabled = true; out.append(msg('info', 'Uploading...'));
     try { const r = await api('POST', '/api/reports', fd, true); location.hash = '#/r/' + r.id; }
-    catch (e) { out.replaceChildren(msg('err', e.message)); btn.disabled = false; }
+    catch (e) { setKids(out, msg('err', e.message)); btn.disabled = false; }
   } }, 'Upload and read');
   const rows = list.map(r => h('tr', { class: 'clickable', onclick: () => { location.hash = '#/r/' + r.id; } },
     h('td', {}, r.file_name || 'report'), h('td', {}, statusText(r.status)), h('td', {}, new Date(r.created_at).toLocaleString()), h('td', {}, r.keep ? 'kept' : 'auto-deletes in ' + daysLeft(r) + ' d')));
-  $app.replaceChildren(h('h1', {}, 'My reports'),
+  setKids($app, h('h1', {}, 'My reports'),
     cfg.uploads_open === false ? msg('warn', 'Uploads are paused for now.') : null,
     h('div', { class: 'card' }, h('div', { class: 'drop' }, h('p', {}, 'Choose a blood report (PDF, PNG or JPG, up to ' + cfg.max_file_mb + ' MB, up to ' + cfg.max_pages + ' pages).'), file, h('p', {}, btn), h('p', { class: 'small' }, 'Photos and scans need OCR' + (cfg.ocr ? '.' : ', which is not switched on in this server yet. PDFs with their own text work now.'))), out),
     list.length ? h('div', { class: 'card' }, h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'File'), h('th', {}, 'Status'), h('th', {}, 'Uploaded'), h('th', {}, 'Retention'))), h('tbody', {}, rows))) : h('p', { class: 'small' }, 'No reports yet.'),
@@ -192,14 +197,14 @@ function makeViewer(report) {
 
 async function pageReport(id) {
   let data;
-  try { data = await api('GET', '/api/reports/' + id); } catch (e) { $app.replaceChildren(msg('err', e.status === 404 ? 'This report was not found.' : e.message), h('a', { href: '#/reports' }, 'Back to my reports')); return; }
+  try { data = await api('GET', '/api/reports/' + id); } catch (e) { setKids($app, msg('err', e.status === 404 ? 'This report was not found.' : e.message), h('a', { href: '#/reports' }, 'Back to my reports')); return; }
   const rep = data.report;
   if (rep.status === 'reading') {
-    $app.replaceChildren(h('h1', {}, rep.file_name || 'Report'), h('p', {}, h('span', { class: 'spinner' }), 'Reading your report. This usually takes a few seconds.'));
+    setKids($app, h('h1', {}, rep.file_name || 'Report'), h('p', {}, h('span', { class: 'spinner' }), 'Reading your report. This usually takes a few seconds.'));
     pollTimer = setTimeout(() => pageReport(id), 2000); return;
   }
   if (rep.status === 'failed') {
-    $app.replaceChildren(h('h1', {}, rep.file_name || 'Report'), msg('err', rep.status_detail || 'This report could not be read.'),
+    setKids($app, h('h1', {}, rep.file_name || 'Report'), msg('err', rep.status_detail || 'This report could not be read.'),
       h('div', { class: 'row' }, h('button', { onclick: async () => { await api('POST', '/api/reports/' + id + '/retry').catch(() => {}); pageReport(id); } }, 'Try again'), h('button', { class: 'ghost', onclick: () => delReport(id) }, 'Delete')));
     return;
   }
@@ -235,7 +240,7 @@ function reviewScreen(rep, obs) {
     const el = h('div', { class: 'obs ' + (need ? 'need' : (o.needs_review ? 'done' : '')) });
     const body = h('div');
     function view() {
-      body.replaceChildren(
+      setKids(body, 
         h('div', { class: 'top2' }, h('strong', {}, ob.matched ? ob.display_name : ob.raw_name), h('span', {}, h('span', { class: 'chip ' + ob.flag }, ({ normal: 'in range', high: 'above range', low: 'below range', unknown: 'not checked' })[ob.flag]), ' ', h('span', { class: 'chip src' }, ob.source))),
         h('div', {}, h('span', { class: 'stat' }, (ob.comparator || '') + ob.value + ' ' + ob.unit), h('span', { class: 'small' }, '   lab range: ' + fmtRange(ob))),
         ob.raw_name !== ob.display_name && ob.matched ? h('div', { class: 'small' }, 'Printed as: ' + ob.raw_name) : null,
@@ -250,7 +255,7 @@ function reviewScreen(rep, obs) {
     function edit() {
       const n = h('input', { value: ob.raw_name }), v = h('input', { value: ob.printed_value }), u = h('input', { value: ob.printed_unit }), r = h('input', { value: ob.range_raw });
       const err = h('div');
-      body.replaceChildren(h('div', { class: 'grid4' }, h('div', {}, h('label', {}, 'Test name'), n), h('div', {}, h('label', {}, 'Value'), v), h('div', {}, h('label', {}, 'Unit'), u), h('div', {}, h('label', {}, "Lab's range"), r)),
+      setKids(body, h('div', { class: 'grid4' }, h('div', {}, h('label', {}, 'Test name'), n), h('div', {}, h('label', {}, 'Value'), v), h('div', {}, h('label', {}, 'Unit'), u), h('div', {}, h('label', {}, "Lab's range"), r)),
         err, h('div', { class: 'row', style: 'margin-top:8px' },
           h('button', { type: 'button', onclick: async (ev) => { ev.stopPropagation(); try { const res = await api('PATCH', '/api/reports/' + rep.id + '/observations/' + o.id, { name: n.value, value: v.value, unit: u.value, range: r.value }); Object.assign(o, { obs: res.obs, state: 'edited', needs_review: false }); Object.assign(ob, res.obs); reviewed.add(o.id); el.className = 'obs done'; view(); refresh(); } catch (e) { err.replaceChildren(msg('err', e.message)); } } }, 'Save'),
           h('button', { type: 'button', class: 'ghost', onclick: (ev) => { ev.stopPropagation(); view(); } }, 'Cancel')));
@@ -263,7 +268,7 @@ function reviewScreen(rep, obs) {
   const an = h('input', { placeholder: 'Test name, e.g. Hemoglobin' }), av = h('input', { placeholder: 'Value, e.g. 13.4' }), au = h('input', { placeholder: 'Unit' }), ar = h('input', { placeholder: 'Range printed, e.g. 13 - 17' }), aerr = h('div');
   const add = h('div', { class: 'card' }, h('h3', {}, 'Add a value by hand'), h('div', { class: 'grid4' }, an, av, au, ar), aerr,
     h('p', {}, h('button', { type: 'button', class: 'ghost', onclick: async () => { aerr.replaceChildren(); try { const res = await api('POST', '/api/reports/' + rep.id + '/observations', { name: an.value, value: av.value, unit: au.value, range: ar.value }); const o = { id: res.id, state: 'edited', obs: res.obs, needs_review: false }; obs.push(o); list.append(card(o)); an.value = av.value = au.value = ar.value = ''; refresh(); } catch (e) { aerr.replaceChildren(msg('err', e.message)); } } }, 'Add')));
-  $app.replaceChildren(h('h1', {}, 'Check your values'),
+  setKids($app, h('h1', {}, 'Check your values'),
     h('p', {}, 'Please compare each value with your report. Click a value to see where it was read from. Orange values need a check. Nothing is explained until you confirm.'),
     rep.status_detail ? msg('warn', rep.status_detail) : null,
     h('div', { class: 'review' }, viewer, h('div', {}, counter, list, obs.length ? null : msg('warn', 'No values were found. You can add values by hand below.'), add, out, h('div', { class: 'row' }, confirmBtn, h('button', { class: 'ghost', onclick: () => delReport(rep.id) }, 'Delete this report')))));
@@ -274,19 +279,20 @@ function reviewScreen(rep, obs) {
 
 async function resultsScreen(rep) {
   let res;
-  try { res = await api('GET', '/api/reports/' + rep.id + '/results'); } catch (e) { $app.replaceChildren(msg('err', e.message)); return; }
+  try { res = await api('GET', '/api/reports/' + rep.id + '/results'); } catch (e) { setKids($app, msg('err', e.message)); return; }
   const viewer = makeViewer(rep);
   const body = h('div');
+  const grid = h('div', { class: 'review' }, h('div', {}, body), viewer);
   let tab = 'patient';
   const tp = h('button', { class: 'on', onclick: () => set('patient') }, 'For me (plain words)');
   const tm = h('button', { onclick: () => set('medical') }, 'For my doctor (details)');
-  function set(t) { tab = t; tp.className = t === 'patient' ? 'on' : ''; tm.className = t === 'medical' ? 'on' : ''; draw(); }
-  function draw() { body.replaceChildren(tab === 'patient' ? patient(res.patient, viewer) : medical(res.medical, viewer)); }
+  function set(t) { tab = t; tp.className = t === 'patient' ? 'on' : ''; tm.className = t === 'medical' ? 'on' : ''; grid.style.gridTemplateColumns = t === 'medical' ? '1fr' : ''; viewer.style.position = t === 'medical' ? 'static' : ''; draw(); }
+  function draw() { setKids(body, tab === 'patient' ? patient(res.patient, viewer) : medical(res.medical, viewer)); }
   draw();
-  $app.replaceChildren(h('h1', {}, 'Your results'),
+  setKids($app, h('h1', {}, 'Your results'),
     h('p', { class: 'small' }, 'Made only from the ' + res.medical.counts.Total + ' values you confirmed (set ' + res.medical.confirmed_set + ').'),
     h('div', { class: 'tabs' }, tp, tm),
-    h('div', { class: 'review' }, h('div', {}, body), viewer),
+    grid,
     h('div', { class: 'card' }, h('div', { class: 'row' },
       h('a', { class: 'btn ghost', href: '/api/reports/' + rep.id + '/export.csv' }, 'Download CSV'),
       h('a', { class: 'btn ghost', href: '/api/reports/' + rep.id + '/export.fhir.json' }, 'Download FHIR'),
@@ -323,10 +329,10 @@ function medical(m, viewer) {
 async function pageAccuracy() {
   let sb = null;
   try { sb = await fetch('/accuracy.json').then(r => r.json()); } catch { /* none */ }
-  if (!sb || !sb.total) { $app.replaceChildren(h('h1', {}, 'Accuracy test'), h('p', {}, 'No scoreboard has been generated yet.')); return; }
+  if (!sb || !sb.total) { setKids($app, h('h1', {}, 'Accuracy test'), h('p', {}, 'No scoreboard has been generated yet.')); return; }
   const t = sb.total;
   const pc = (a, b) => b ? a + ' of ' + b : '-';
-  $app.replaceChildren(h('h1', {}, 'Accuracy test'),
+  setKids($app, h('h1', {}, 'Accuracy test'),
     h('p', {}, 'The test set is public: synthetic reports (invented values, no real person) with the right answers written down. Anyone can re-run the test.'),
     msg('warn', sb.note),
     h('div', { class: 'card' }, h('p', { class: 'stat' }, pc(t.all_right, t.expected) + ' values fully right'), h('p', { class: 'small' }, 'Fully right means: right test, value, unit, range, flag and a box on the right page. Extra rows (read but not on the report): ' + t.extra_rows + '. Generated ' + sb.generated + '.')),
@@ -337,7 +343,7 @@ async function pageAccuracy() {
 }
 
 function pagePrivacy() {
-  $app.replaceChildren(h('h1', {}, 'Privacy notice and terms'),
+  setKids($app, h('h1', {}, 'Privacy notice and terms'),
     h('div', { class: 'card' },
       h('h3', {}, 'What Biomarkly is'), h('p', {}, 'A tool that reads the numbers on a blood report and explains them in general terms. It is not a medical device, gives no diagnosis, and does not predict disease. Always talk to a doctor about your results. If you feel unwell, do not wait for this tool.'),
       h('h3', {}, 'What we keep'), h('p', {}, 'Your email, a password hash, the file you upload, and the values read from it. Nothing else. We use no advertising or analytics trackers. Our logs do not contain your values.'),

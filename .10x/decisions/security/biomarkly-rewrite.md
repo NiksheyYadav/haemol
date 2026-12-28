@@ -15,3 +15,7 @@
 | Open sign-up (Q1: anyone with Google) | n/a | global + per-account caps, sign-up rate limit, kill switch, 7-day default retention, no admin viewer, privacy notice (spec 7b) |
 Secrets: Container Apps secrets / managed identity; owner creates keys. No keys in git (`.gitignore` covers .env, *.gguf, samples/private).
 Privacy law note: health data; India DPDP Act applies to real users; consent, purpose notice, deletion are in scope for any public launch. Not legal advice; review before public launch.
+
+## Build review 2026-12-29
+Done: owner in every SQL statement (store package), 404 on mismatch, isolation tests + mutation check, argon2id passwords, session tokens stored hashed, custom-header CSRF defence + SameSite=Lax, strict CSP (scripts only from self), no third-party scripts or analytics, upload type sniffed from bytes, filenames never used as paths, size and page caps, rate limits (sign-up per IP, login per IP, API per account), last X-Forwarded-For entry used for limits, logs carry no values.
+Open: no email verification (spam is capped, not prevented); Postgres allows "Azure services" with TLS and a random password (ADR-006 #7); ACR admin credentials; PDF parsing runs in the app process (a crafted PDF could crash a read; recovered by panic handler, but not sandboxed); no account lockout beyond IP limits; privacy notice is not lawyer-reviewed; Document Intelligence sends uploaded scans to Azure inside the same subscription.

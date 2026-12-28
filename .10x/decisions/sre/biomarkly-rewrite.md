@@ -1,3 +1,2 @@
-# SRE: biomarkly-rewrite (PROPOSED)
-SLOs for the live week: `/healthz` up 99% (api min 1 replica); upload-to-values (native PDF) p95 under 20 s; scans under 90 s; model never blocks the confirm screen.
-Signals: request id on every log line; counters for jobs, cap hits, Document Intelligence calls, model timeouts; no health values in logs. One external uptime check. Runbook: api down, Postgres down, model slow, Document Intelligence quota/cap hit, credit low (budget alert at set levels), how to delete all data.
+# SRE: biomarkly-rewrite (2026-12-29)
+Signals present: `/healthz`, `/readyz`, JSON request logs without values or ids, daily cap counters in Postgres (`usage_daily`). Missing: external uptime check, alerts (set a budget alert and an uptime monitor after deploy). Runbook: `.10x/RUNBOOK.md`. Single replica: a deploy causes a short blip.

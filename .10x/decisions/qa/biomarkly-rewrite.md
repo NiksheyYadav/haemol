@@ -1,4 +1,6 @@
-# QA: biomarkly-rewrite (PROPOSED strategy)
-Gates: (1) extraction scoreboard on public set, no regression; (2) cross-account authz suite, 100% 404; (3) range parser and unit tests (property tests); (4) consistency-check tests; (5) contract tests with recorded Document Intelligence output; (6) e2e on the live app with owner's own report; (7) accessibility pass on confirm screen; (8) text review of every template by the owner (health wording).
-First acceptance test: the old 14-value case (old code got 2), as a synthetic report.
-Private data: owner's real report + answers only in `samples/private/` (git-ignored).
+# QA: biomarkly-rewrite (2026-12-29)
+Automated (all run locally, real Postgres): unit tests for range parser, results, units, flags, checks, alias uniqueness; web tests for anonymous access on every authed route, cross-account isolation on every id route (A's data, B's calls: all 404), confirm gate, explanation withheld until confirm, edit-after-confirm withdraws explanation, delete report and delete account leave no rows, per-account and global caps, sign-up kill switch, read-only switch, sign-up per-IP cap, upload type/size/page rejects, odd file names, CSRF header, sessions; Document Intelligence client against a fake service (polling, pages parameter, bad key).
+Mutation check: removing the owner filter from the report lookup made the isolation test fail (B read A's results and added a value to A's report). Owner filter restored and committed.
+Browser check (Chrome, headless): sign up, upload, pdf.js page drawn, click value -> highlight box on the page, confirm button disabled until flagged values are reviewed, confirm, patient view, doctor view, accuracy page, privacy page. No page errors.
+Accuracy (synthetic set, 7 reports in 6 layouts incl. wrapped names, banded ranges, Indian units, right-aligned values, no-header text): see accuracy.json. These are our own layouts, so the score is optimistic.
+NOT tested: real lab reports (none available to the build), phone photos/scans through the real Document Intelligence service, deployed app, load, accessibility audit beyond basic labels.

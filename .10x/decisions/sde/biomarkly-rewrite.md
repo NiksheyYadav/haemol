@@ -1,2 +1,4 @@
-# SDE: biomarkly-rewrite
-Nothing built. No app code exists. Design phase only (2026-12-28).
+# SDE: biomarkly-rewrite (BUILT 2026-12-29, NOT DEPLOYED)
+Built: reader (native PDF words -> table rows -> catalog match -> lab range -> flag -> consistency checks), Document Intelligence client (Read model, tested against a fake service only), owner-scoped store, email+password sign-up, upload/confirm/edit/delete, patient + medical views, CSV + FHIR export, retention purge, caps and kill switches, browser page (pdf.js highlight), accuracy scoreboard, deploy scripts.
+Deviations from the design: see ADR-006 (no Google sign-in, files in Postgres, in-process jobs, pure-Go PDF text, Read model, NO language model deployed).
+Tech debt: catalog has 50 tests; no Hindi; no text results ("Negative"); Document Intelligence path never run against the real service; FHIR output not validated; LOINC codes from memory, need clinical check; urgent-value limits are curated by an engineer, need clinical review.

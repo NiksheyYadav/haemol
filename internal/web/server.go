@@ -11,6 +11,7 @@ import (
 	"io"
 	"io/fs"
 	"log/slog"
+	"mime"
 	"net"
 	"net/http"
 	"net/mail"
@@ -26,6 +27,13 @@ import (
 var staticFS embed.FS
 
 const cookieName = "bm_session"
+
+func init() {
+	// Windows can report .mjs as text/plain, which browsers refuse for modules.
+	_ = mime.AddExtensionType(".mjs", "text/javascript")
+	_ = mime.AddExtensionType(".js", "text/javascript")
+	_ = mime.AddExtensionType(".json", "application/json")
+}
 
 // Server is the whole web app.
 type Server struct {
@@ -154,8 +162,11 @@ func (w *statusWriter) WriteHeader(c int) { w.code = c; w.ResponseWriter.WriteHe
 // ---------- helpers
 
 func (s *Server) clientIP(r *http.Request) string {
+	// Behind the Azure ingress the LAST entry is the address the proxy saw. Earlier entries
+	// can be written by the caller, so they are never trusted for rate limits.
 	if xf := r.Header.Get("X-Forwarded-For"); xf != "" {
-		return strings.TrimSpace(strings.Split(xf, ",")[0])
+		parts := strings.Split(xf, ",")
+		return strings.TrimSpace(parts[len(parts)-1])
 	}
 	h, _, err := net.SplitHostPort(r.RemoteAddr)
 	if err != nil {
@@ -351,6 +362,7 @@ func (s *Server) PurgeLoop(ctx context.Context) {
 	t := time.NewTicker(time.Hour)
 	defer t.Stop()
 	for {
+		_ = s.st.FailStuck(ctx, 10*time.Minute)
 		n, err := s.st.PurgeExpired(ctx, time.Duration(s.cfg.RetentionDays)*24*time.Hour)
 		if err != nil {
 			s.log.Error("purge", "err", err.Error())

@@ -1,2 +1,4 @@
-# DevOps: biomarkly-rewrite (PROPOSED)
-Resources (to be created only after owner approval): resource group, Container Apps environment (workload profiles v2), `api` app, `llm` app, Postgres Flexible Server, Storage account (private), Document Intelligence S0, container registry (Basic), Log Analytics (daily cap), budget alert. Builds with `az acr build` (no local Docker). Deploys by revision; rollback = shift traffic to previous revision. No custom domain in week 1. Teardown script is written before first deploy. Owner does: sign-in, terms, card, keys.
+# DevOps: biomarkly-rewrite (2026-12-29)
+Written and NOT run: `deploy/deploy.sh` (region check, resource group, container registry, cloud image build, Postgres B1ms, Document Intelligence S0, log workspace capped 0.1 GB/day, Container Apps env + app with 1 replica), `deploy/killswitch.sh`, `deploy/teardown.sh`. `go run ./cmd/smoke <url> testdata/synth [-caps]` runs the safety checks against a live address.
+Blocked: Azure CLI is not installed and nobody is signed in. Owner steps: `winget install Microsoft.AzureCLI`, `az login`, accept Document Intelligence terms if asked, then `bash deploy/deploy.sh`.
+Not in the script: budget alert (do in portal), spending limit (keep ON, cannot be set by script), custom domain (not touched; Azure address only).

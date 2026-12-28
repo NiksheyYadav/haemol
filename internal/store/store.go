@@ -374,3 +374,10 @@ func (s *Store) CountByReport(ctx context.Context, reportID string) (int, error)
 	}
 	return a + b, nil
 }
+
+// FailStuck marks reports that have been "reading" for too long (for example after a restart) as failed,
+// so the page offers "Try again" instead of waiting forever.
+func (s *Store) FailStuck(ctx context.Context, older time.Duration) error {
+	_, err := s.db.Exec(ctx, `UPDATE reports SET status='failed', status_detail='Reading was interrupted. Please try again.' WHERE status='reading' AND created_at < $1`, time.Now().Add(-older))
+	return err
+}
