@@ -26,6 +26,11 @@ function setKids(el, ...kids) {
   el.replaceChildren(...kids.flat(Infinity).filter(k => k != null && k !== false).map(k => (k.nodeType ? k : document.createTextNode(String(k)))));
 }
 
+// press() makes a clickable row work with the keyboard too (Enter or Space), not only the mouse.
+function press(fn) {
+  return { tabindex: '0', onclick: fn, onkeydown: (e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); fn(e); } } };
+}
+
 async function api(method, path, body, isForm) {
   const opt = { method, headers: { 'X-Biomarkly': '1' }, credentials: 'same-origin' };
   if (body && !isForm) { opt.headers['Content-Type'] = 'application/json'; opt.body = JSON.stringify(body); }
@@ -78,23 +83,117 @@ function route() {
 
 // ---------------- home / sign in
 
+const FLAG_TEXT = { low: 'Low', high: 'High', normal: 'Normal' };
+// A made-up report for the demo on the home page. No value here belongs to a real person.
+const SAMPLE = [
+  { name: 'Haemoglobin', val: '10.9', unit: 'g/dL', range: '12.0 - 15.5', flag: 'low',
+    plain: 'Below the range your lab printed (12.0 to 15.5). Haemoglobin carries oxygen in the blood. Many things can lower it, so this is worth raising with your doctor.' },
+  { name: 'Total cholesterol', val: '212', unit: 'mg/dL', range: '< 200', flag: 'high',
+    plain: 'Above the range your lab printed (below 200). One result on its own says little. Your doctor can read it together with the rest of your report.' },
+  { name: 'Fasting glucose', val: '92', unit: 'mg/dL', range: '70 - 99', flag: 'normal',
+    plain: 'Inside the range your lab printed (70 to 99).' },
+  { name: 'TSH', val: '2.4', unit: 'mIU/L', range: '0.4 - 4.0', flag: 'normal',
+    plain: 'Inside the range your lab printed (0.4 to 4.0).' },
+  { name: 'Ferritin', val: '18', unit: 'ng/mL', range: '15 - 150', flag: 'normal',
+    plain: 'Inside the range your lab printed (15 to 150).' },
+];
+
+function prefersReducedMotion() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+
+// reportDemo shows a made-up report next to its values. Click a value and a box moves to where it sits on the page.
+function reportDemo() {
+  let sel = -1, auto = !prefersReducedMotion(), timer = null;
+  const box = h('div', { class: 'lp-box' });
+  const vals = SAMPLE.map(s => h('span', {}, s.val));
+  const paper = h('div', { class: 'lp-paper', 'aria-hidden': 'true' },
+    h('div', { class: 'lp-head' }, h('span', { class: 'lp-lab' }, 'Riverside Diagnostics'), h('span', {}, 'Sample report')),
+    h('p', { class: 'lp-meta' }, 'Patient: Sample Patient'),
+    h('p', { class: 'lp-meta' }, 'Collected: 12 March 2026'),
+    h('table', {},
+      h('thead', {}, h('tr', {}, ['Test', 'Result', 'Unit', 'Reference range'].map(t => h('th', {}, t)))),
+      h('tbody', {}, SAMPLE.map((s, i) => h('tr', {}, h('td', {}, s.name), h('td', { class: 'num' }, vals[i]), h('td', {}, s.unit), h('td', {}, s.range))))),
+    h('p', { class: 'lp-meta' }, 'Page 1 of 1'),
+    box);
+
+  function place() {
+    if (sel < 0 || !paper.isConnected) return;
+    const p = paper.getBoundingClientRect(), v = vals[sel].getBoundingClientRect();
+    if (!p.width || !v.width) return;
+    const first = !box.classList.contains('on');
+    if (first) box.style.transition = 'none'; // the first box appears in place instead of sliding in from the corner
+    box.style.left = (v.left - p.left - 6) + 'px';
+    box.style.top = (v.top - p.top - 3) + 'px';
+    box.style.width = (v.width + 12) + 'px';
+    box.style.height = (v.height + 6) + 'px';
+    if (first) { void box.offsetWidth; box.style.transition = ''; }
+    box.classList.add('on');
+  }
+  function stop() { auto = false; clearTimeout(timer); }
+  function select(i, byUser) {
+    if (byUser) stop();
+    sel = i;
+    plainItems.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+    docRows.forEach((r, j) => r.classList.toggle('sel', j === i));
+    place();
+  }
+
+  const plainItems = SAMPLE.map((s, i) => h('button', { type: 'button', class: 'lp-item', 'aria-pressed': 'false', onclick: () => select(i, true) },
+    h('span', { class: 'lp-itemhead' }, h('strong', {}, s.name), h('span', { class: 'lp-val' }, s.val + ' ' + s.unit), h('span', { class: 'chip ' + s.flag }, FLAG_TEXT[s.flag])),
+    h('span', { class: 'lp-plain' }, s.plain)));
+  const docRows = SAMPLE.map((s, i) => h('tr', { class: 'clickable', ...press(() => select(i, true)) },
+    h('td', {}, s.name), h('td', { class: 'num' }, s.val), h('td', {}, s.unit), h('td', {}, s.range), h('td', {}, h('span', { class: 'chip ' + s.flag }, FLAG_TEXT[s.flag])), h('td', {}, 'p. 1')));
+  const plainList = h('div', { id: 'lp-plain', role: 'tabpanel' }, plainItems);
+  const docTable = h('div', { class: 'lp-doc', id: 'lp-doc', role: 'tabpanel', hidden: true },
+    h('table', {}, h('thead', {}, h('tr', {}, ['Test', 'Value', 'Unit', 'Lab range', 'Flag', 'Page'].map(t => h('th', {}, t)))), h('tbody', {}, docRows)));
+  const tabs = [['plain', 'In plain words'], ['doc', 'Doctor table']].map(([k, label]) => h('button', { type: 'button', role: 'tab', 'aria-selected': k === 'plain' ? 'true' : 'false', 'aria-controls': 'lp-' + k, onclick: () => setView(k) }, label));
+  function setView(k) {
+    stop();
+    tabs.forEach((t, j) => t.setAttribute('aria-selected', String((j === 0) === (k === 'plain'))));
+    plainList.hidden = k !== 'plain';
+    docTable.hidden = k === 'plain';
+  }
+
+  const wrap = h('section', { class: 'lp-demo', 'aria-label': 'Example of a checked report' },
+    h('figure', { class: 'lp-fig' }, paper, h('figcaption', {}, 'A made-up sample report. Nothing on it is real.')),
+    h('div', {}, h('div', { class: 'lp-tabs', role: 'tablist' }, tabs), plainList, docTable,
+      h('p', { class: 'lp-note' }, 'Click a result and the box moves to where it was read. Both views use the same confirmed values. The wording is an example.')));
+  wrap.addEventListener('pointerdown', stop);
+  wrap.addEventListener('focusin', stop);
+  if (window.ResizeObserver) new ResizeObserver(place).observe(paper);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
+
+  if (auto) {
+    const order = [0, 1, 2, 0];
+    let n = 0;
+    const step = () => { if (!auto || !paper.isConnected) return; select(order[n], false); n++; if (n < order.length) timer = setTimeout(step, 2600); };
+    timer = setTimeout(step, 800);
+  } else {
+    select(0, false);
+  }
+  return wrap;
+}
+
+function proofRow(claim, ...detail) { return h('div', { class: 'lp-proof' }, h('h3', {}, claim), h('div', {}, detail)); }
+
 function pageHome() {
   const email = h('input', { type: 'email', id: 'em', autocomplete: 'email', required: true });
-  const pw = h('input', { type: 'password', id: 'pw', autocomplete: 'current-password', required: true, minlength: 10 });
-  const agree = h('input', { type: 'checkbox', id: 'ag', style: 'width:auto;margin-right:8px' });
+  const pw = h('input', { type: 'password', id: 'pw', autocomplete: 'new-password', required: true, minlength: 10 });
+  const agree = h('input', { type: 'checkbox', id: 'ag' });
   const out = h('div');
+  const closed = cfg.signups_open === false;
   let mode = 'signup';
-  const title = h('h2', {}, 'Create your account');
+  const title = h('h3', {}, 'Create your account');
   const submit = h('button', { type: 'submit' }, 'Create account');
-  const agreeRow = h('div', { class: 'row small', style: 'margin-top:10px' }, agree, h('label', { for: 'ag', style: 'display:inline;font-weight:400' }, 'I am 18 or older and I agree to the ', h('a', { href: '#/privacy' }, 'privacy notice and terms'), '.'));
-  const toggle = h('button', { type: 'button', class: 'ghost', onclick: () => {
-    mode = mode === 'signup' ? 'login' : 'signup';
+  const agreeRow = h('div', { class: 'lp-agree' }, agree, h('label', { for: 'ag' }, 'I am 18 or older and I agree to the ', h('a', { href: '#/privacy' }, 'privacy notice and terms'), '.'));
+  const toggle = h('button', { type: 'button', class: 'ghost', onclick: () => setMode(mode === 'signup' ? 'login' : 'signup') }, 'I already have an account');
+  function setMode(m) {
+    mode = m;
     title.textContent = mode === 'signup' ? 'Create your account' : 'Sign in';
     submit.textContent = mode === 'signup' ? 'Create account' : 'Sign in';
     toggle.textContent = mode === 'signup' ? 'I already have an account' : 'Create a new account';
     agreeRow.style.display = mode === 'signup' ? '' : 'none';
     pw.autocomplete = mode === 'signup' ? 'new-password' : 'current-password';
-  } }, 'I already have an account');
+  }
   const form = h('form', { onsubmit: async (ev) => {
     ev.preventDefault(); out.replaceChildren(); submit.disabled = true;
     try {
@@ -102,20 +201,47 @@ function pageHome() {
       signedIn = true; renderNav(); location.hash = '#/reports'; route();
     } catch (e) { out.append(msg('err', e.message)); }
     submit.disabled = false;
-  } }, title, h('label', { for: 'em' }, 'Email'), email, h('label', { for: 'pw' }, 'Password (at least 10 characters)'), pw, agreeRow, h('div', { class: 'row', style: 'margin-top:14px' }, submit, toggle), out);
-  setKids($app, 
-    h('section', { class: 'hero' }, h('h1', {}, 'A blood report you can check.'),
-      h('p', {}, 'Upload your report. Biomarkly shows every value next to the place it came from on the page, uses the reference range printed by your own lab, and explains it only after you confirm the numbers.')),
-    h('div', { class: 'three' },
-      card('Linked to the page', 'Click any value and the box lights up on your report.'),
-      card("Your lab's own range", 'We read the range printed next to each value. If none is printed, we say so.'),
-      card('Two views', 'Plain words for you. A clean table for your doctor.')),
-    cfg.signups_open === false ? msg('warn', 'New sign-ups are paused for now. You can still sign in if you have an account.') : null,
-    h('div', { class: 'card', style: 'max-width:460px' }, form),
-    h('p', { class: 'small' }, 'No disease prediction. Not medical advice. Reports are deleted after ' + (cfg.retention_days || 7) + ' days unless you choose to keep them.'));
-  if (cfg.signups_open === false) toggle.click();
+  } }, title, h('label', { for: 'em' }, 'Email'), email, h('label', { for: 'pw' }, 'Password (at least 10 characters)'), pw, agreeRow, h('div', { class: 'row lp-actions' }, submit, toggle), out);
+  const formBox = h('div', { class: 'lp-form' }, form);
+  const goForm = (m) => {
+    setMode(m);
+    formBox.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
+    email.focus({ preventScroll: true });
+  };
+
+  const acc = h('p', { class: 'small' }, h('a', { href: '#/accuracy' }, 'See the test reports'));
+  fetch('/accuracy.json').then(r => r.json()).then(sb => {
+    if (!sb || !sb.total) return;
+    setKids(acc, sb.total.all_right + ' of ' + sb.total.expected + ' values were read fully right on our invented test reports. Real reports will do worse, and photos and scans are not in the test yet. ', h('a', { href: '#/accuracy' }, 'See every test report'));
+  }).catch(() => {});
+
+  setKids($app,
+    h('section', { class: 'lp-hero' },
+      h('h1', {}, 'A blood report you can check.'),
+      h('p', {}, 'Biomarkly reads your lab report, then shows where every number came from on the page. Check each one yourself before anything is explained.'),
+      h('div', { class: 'lp-cta' },
+        closed ? null : h('button', { type: 'button', onclick: () => goForm('signup') }, 'Create account'),
+        h('button', { type: 'button', class: closed ? '' : 'ghost', onclick: () => goForm('login') }, 'Sign in')),
+      h('p', { class: 'lp-fine' }, 'Not a medical device. No disease prediction.')),
+    reportDemo(),
+    h('section', { class: 'lp-proofs' },
+      h('h2', {}, 'What you can check'),
+      h('div', { class: 'lp-proofs-list' },
+        proofRow('Every value is tied to its place on the page.', h('p', {}, 'Click a number and a box lights up where it was read. If the box is in the wrong place, the number is probably wrong. Fix it before you go on.')),
+        proofRow('The range comes from your lab.', h('p', {}, 'Biomarkly copies the range printed beside each result. If your report prints none, it says so and does not guess.')),
+        proofRow('The accuracy test is public.', h('p', {}, 'The test reports are invented, with the right answers written down, so anyone can run the test again.'), acc),
+        proofRow('You confirm before anything is explained.', h('p', {}, 'Readings can be wrong. Nothing is explained until you have checked every value and confirmed it.')))),
+    h('section', { class: 'lp-try' },
+      h('div', {},
+        h('h2', {}, 'Try it on your own report'),
+        h('ol', { class: 'lp-steps' },
+          h('li', {}, cfg.ocr ? 'Upload your report as a PDF, photo or scan.' : 'Upload your report as a PDF.'),
+          h('li', {}, 'Check each value against its highlight and fix any that are wrong.'),
+          h('li', {}, 'Confirm. Then read the plain-words view or the doctor table.')),
+        h('p', { class: 'small' }, 'Reports are deleted after ' + (cfg.retention_days || 7) + ' days unless you choose to keep them. Not medical advice.')),
+      h('div', {}, closed ? msg('warn', 'New sign-ups are paused for now. You can still sign in if you have an account.') : null, formBox)));
+  if (closed) setMode('login');
 }
-function card(t, p) { return h('div', { class: 'card' }, h('h3', {}, t), h('p', { class: 'small' }, p)); }
 
 // ---------------- reports list and upload
 
@@ -133,7 +259,7 @@ async function pageReports() {
     try { const r = await api('POST', '/api/reports', fd, true); location.hash = '#/r/' + r.id; }
     catch (e) { setKids(out, msg('err', e.message)); btn.disabled = false; }
   } }, 'Upload and read');
-  const rows = list.map(r => h('tr', { class: 'clickable', onclick: () => { location.hash = '#/r/' + r.id; } },
+  const rows = list.map(r => h('tr', { class: 'clickable', ...press(() => { location.hash = '#/r/' + r.id; }) },
     h('td', {}, r.file_name || 'report'), h('td', {}, statusText(r.status)), h('td', {}, new Date(r.created_at).toLocaleString()), h('td', {}, r.keep ? 'kept' : 'auto-deletes in ' + daysLeft(r) + ' d')));
   setKids($app, h('h1', {}, 'My reports'),
     cfg.uploads_open === false ? msg('warn', 'Uploads are paused for now.') : null,
@@ -241,13 +367,13 @@ function reviewScreen(rep, obs) {
     const body = h('div');
     function view() {
       setKids(body, 
-        h('div', { class: 'top2' }, h('strong', {}, ob.matched ? ob.display_name : ob.raw_name), h('span', {}, h('span', { class: 'chip ' + ob.flag }, ({ normal: 'in range', high: 'above range', low: 'below range', unknown: 'not checked' })[ob.flag]), ' ', h('span', { class: 'chip src' }, ob.source))),
+        h('div', { class: 'obs-head' }, h('strong', {}, ob.matched ? ob.display_name : ob.raw_name), h('span', {}, h('span', { class: 'chip ' + ob.flag }, ({ normal: 'in range', high: 'above range', low: 'below range', unknown: 'not checked' })[ob.flag]), ' ', h('span', { class: 'chip src' }, ob.source))),
         h('div', {}, h('span', { class: 'stat' }, (ob.comparator || '') + ob.value + ' ' + ob.unit), h('span', { class: 'small' }, '   lab range: ' + fmtRange(ob))),
         ob.raw_name !== ob.display_name && ob.matched ? h('div', { class: 'small' }, 'Printed as: ' + ob.raw_name) : null,
         !ob.matched ? msg('warn', 'Biomarkly does not know this test name. It will be shown but not explained. You can fix the name or delete the row.') : null,
         (ob.checks || []).filter(c => !c.ok).map(c => msg('warn', 'Check failed: ' + c.name + ' (' + c.detail + '). This may be a misread.')),
         (ob.notes || []).map(n => h('div', { class: 'small' }, n)),
-        h('div', { class: 'row', style: 'margin-top:8px' },
+        h('div', { class: 'row mt' },
           h('button', { type: 'button', class: need ? '' : 'ghost', onclick: (ev) => { ev.stopPropagation(); reviewed.add(o.id); el.className = 'obs done'; refresh(); } }, 'Looks right'),
           h('button', { type: 'button', class: 'ghost', onclick: (ev) => { ev.stopPropagation(); edit(); } }, 'Fix'),
           h('button', { type: 'button', class: 'ghost', onclick: async (ev) => { ev.stopPropagation(); await api('DELETE', '/api/reports/' + rep.id + '/observations/' + o.id).catch(() => {}); obs.splice(obs.indexOf(o), 1); el.remove(); refresh(); } }, 'Remove')));
@@ -255,18 +381,21 @@ function reviewScreen(rep, obs) {
     function edit() {
       const n = h('input', { value: ob.raw_name }), v = h('input', { value: ob.printed_value }), u = h('input', { value: ob.printed_unit }), r = h('input', { value: ob.range_raw });
       const err = h('div');
-      setKids(body, h('div', { class: 'grid4' }, h('div', {}, h('label', {}, 'Test name'), n), h('div', {}, h('label', {}, 'Value'), v), h('div', {}, h('label', {}, 'Unit'), u), h('div', {}, h('label', {}, "Lab's range"), r)),
-        err, h('div', { class: 'row', style: 'margin-top:8px' },
+      setKids(body, h('div', { class: 'edit-fields' }, h('div', {}, h('label', {}, 'Test name'), n), h('div', {}, h('label', {}, 'Value'), v), h('div', {}, h('label', {}, 'Unit'), u), h('div', {}, h('label', {}, "Lab's range"), r)),
+        err, h('div', { class: 'row mt' },
           h('button', { type: 'button', onclick: async (ev) => { ev.stopPropagation(); try { const res = await api('PATCH', '/api/reports/' + rep.id + '/observations/' + o.id, { name: n.value, value: v.value, unit: u.value, range: r.value }); Object.assign(o, { obs: res.obs, state: 'edited', needs_review: false }); Object.assign(ob, res.obs); reviewed.add(o.id); el.className = 'obs done'; view(); refresh(); } catch (e) { err.replaceChildren(msg('err', e.message)); } } }, 'Save'),
           h('button', { type: 'button', class: 'ghost', onclick: (ev) => { ev.stopPropagation(); view(); } }, 'Cancel')));
     }
-    el.addEventListener('click', () => { document.querySelectorAll('.obs.sel').forEach(x => x.classList.remove('sel')); el.classList.add('sel'); viewer.show(ob.box); });
+    const pick = () => { document.querySelectorAll('.obs.sel').forEach(x => x.classList.remove('sel')); el.classList.add('sel'); viewer.show(ob.box); };
+    el.setAttribute('tabindex', '0');
+    el.addEventListener('click', pick);
+    el.addEventListener('keydown', (e) => { if (e.target === el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pick(); } });
     view(); el.append(body); return el;
   }
   obs.forEach(o => list.append(card(o)));
   // add a value by hand
   const an = h('input', { placeholder: 'Test name, e.g. Hemoglobin' }), av = h('input', { placeholder: 'Value, e.g. 13.4' }), au = h('input', { placeholder: 'Unit' }), ar = h('input', { placeholder: 'Range printed, e.g. 13 - 17' }), aerr = h('div');
-  const add = h('div', { class: 'card' }, h('h3', {}, 'Add a value by hand'), h('div', { class: 'grid4' }, an, av, au, ar), aerr,
+  const add = h('div', { class: 'card' }, h('h3', {}, 'Add a value by hand'), h('div', { class: 'edit-fields' }, an, av, au, ar), aerr,
     h('p', {}, h('button', { type: 'button', class: 'ghost', onclick: async () => { aerr.replaceChildren(); try { const res = await api('POST', '/api/reports/' + rep.id + '/observations', { name: an.value, value: av.value, unit: au.value, range: ar.value }); const o = { id: res.id, state: 'edited', obs: res.obs, needs_review: false }; obs.push(o); list.append(card(o)); an.value = av.value = au.value = ar.value = ''; refresh(); } catch (e) { aerr.replaceChildren(msg('err', e.message)); } } }, 'Add')));
   setKids($app, h('h1', {}, 'Check your values'),
     h('p', {}, 'Please compare each value with your report. Click a value to see where it was read from. Orange values need a check. Nothing is explained until you confirm.'),
@@ -303,8 +432,8 @@ async function resultsScreen(rep) {
 function patient(p, viewer) {
   return h('div', {}, h('div', { class: 'card' }, h('p', {}, p.summary)),
     (p.urgent || []).map(u => h('div', { class: 'urgent', role: 'alert' }, u)),
-    p.panels.map(pan => h('div', {}, h('h2', {}, pan.title), pan.items.map(it => h('div', { class: 'item', onclick: () => viewer.show(it.box) },
-      h('div', { class: 'top2' }, h('strong', {}, it.name), h('span', { class: 'chip ' + it.status }, it.status_label)),
+    p.panels.map(pan => h('div', {}, h('h2', {}, pan.title), pan.items.map(it => h('div', { class: 'item', role: 'button', ...press(() => viewer.show(it.box)) },
+      h('div', { class: 'obs-head' }, h('strong', {}, it.name), h('span', { class: 'chip ' + it.status }, it.status_label)),
       h('div', {}, h('span', { class: 'stat' }, it.value), h('span', { class: 'small' }, it.range ? '   range: ' + it.range : '')),
       it.range_note ? h('div', { class: 'small' }, it.range_note) : null,
       h('div', { class: 'small' }, it.what), it.note ? h('p', {}, it.note) : null,
@@ -315,8 +444,8 @@ function patient(p, viewer) {
 
 function medical(m, viewer) {
   return h('div', {}, h('div', { class: 'card' }, h('p', {}, m.counts.Total + ' values: ' + m.counts.Normal + ' in range, ' + m.counts.High + ' high, ' + m.counts.Low + ' low, ' + m.counts.Unchecked + ' not checked.')),
-    m.panels.map(pan => h('div', {}, h('h3', {}, pan.title), h('div', { style: 'overflow-x:auto' }, h('table', {}, h('thead', {}, h('tr', {}, ['Test', 'Value', 'Range used', 'Range source', 'Flag', 'Lab flag', 'Page', 'Read by', 'Checks'].map(t => h('th', {}, t)))),
-      h('tbody', {}, pan.rows.map(r => h('tr', { class: 'clickable', onclick: () => viewer.show(r.box) },
+    m.panels.map(pan => h('div', {}, h('h3', {}, pan.title), h('div', { class: 'scroll-x' }, h('table', {}, h('thead', {}, h('tr', {}, ['Test', 'Value', 'Range used', 'Range source', 'Flag', 'Lab flag', 'Page', 'Read by', 'Checks'].map(t => h('th', {}, t)))),
+      h('tbody', {}, pan.rows.map(r => h('tr', { class: 'clickable', ...press(() => viewer.show(r.box)) },
         h('td', {}, r.name, r.loinc ? h('div', { class: 'small' }, 'LOINC ' + r.loinc) : null), h('td', {}, r.value), h('td', {}, r.range_used || ''), h('td', {}, r.range_source === 'lab' ? 'printed on report' : (r.range_source === 'fallback' ? 'general (not from lab)' : 'none')),
         h('td', {}, h('span', { class: 'chip ' + r.flag }, r.flag), r.distance ? h('div', { class: 'small' }, r.distance) : null), h('td', {}, r.lab_flag || ''), h('td', {}, r.page || ''),
         h('td', {}, r.source + (r.edited_by_user ? ' (you)' : ''), h('div', { class: 'small' }, Math.round(r.confidence * 100) + '%')),

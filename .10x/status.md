@@ -18,3 +18,12 @@
 - Verified on https://biomarkly.nikshey.xyz: valid cert (GeoTrust/DigiCert, to 2027-06-30), /readyz 200, /accuracy.json 200, full smoke ALL CHECKS PASSED (sign-up, isolation, 14/14 values, delete).
 - Rollback: see deploy/.dns-original.txt (delete both new records, recreate old CNAME).
 - NOT done: push/merge/tag (not approved). Real DI scan test, user's own report, no LLM deployed.
+
+## 2026-12-30 landing page rebuild (user: "Fix it then, build it", after critique + design-system audit)
+- Reason: first landing page was a bare headline, three grey boxes and a form; it told the product's one idea and never showed it.
+- New home page (internal/web/static): hero with Create account / Sign in above the fold, a live made-up sample report (click a value, a box moves to where it was read; plain-words and doctor-table views), four proof rows (accuracy count read live from /accuracy.json with its caveat), steps, sign-up form. No external fonts or requests; respects reduced motion.
+- Design system fixes from the audit: tokens in :root (colour, type scale, spacing, radius, shadow); hardcoded hex replaced with variables; :focus-visible; reduced-motion rule; checkbox 22px; one alert pattern (.msg / .urgent); renamed .top->.site-header, .top2->.obs-head, .grid4->.edit-fields; removed inline styles (.row.mt, .scroll-x).
+- Accessibility fix: report list rows, report-page value cards and result rows are now keyboard reachable (press() helper: Enter/Space).
+- Checked locally: desktop and 390px-wide frame, both views, keyboard on all four row types, report upload+confirm with a synthetic report, no console errors, go vet + go test ./... pass. Test account deleted; local servers stopped.
+- NOT deployed. The live site still shows the old page until the user approves a redeploy (ko build + update Container App).
+- Superdesign (hosted tool) login was started then stopped (low memory); user is not signed in there; nothing uploaded to it.
