@@ -179,6 +179,9 @@ type PatItem struct {
 	Status      string    `json:"status"`
 	StatusLabel string    `json:"status_label"`
 	Range       string    `json:"range"`
+	Num         float64   `json:"num"`
+	Low         *float64  `json:"low,omitempty"`
+	High        *float64  `json:"high,omitempty"`
 	RangeNote   string    `json:"range_note,omitempty"`
 	What        string    `json:"what"`
 	Note        string    `json:"note,omitempty"`
@@ -232,7 +235,7 @@ func BuildPatient(obs []match.Observation) Patient {
 	for _, title := range order {
 		pp := PatPanel{Title: title}
 		for _, o := range g[title] {
-			it := PatItem{Name: o.DisplayName, Value: valueText(o), Status: o.Flag, StatusLabel: statusLabel(o), Range: o.RangeText, Box: o.Box, Urgent: o.Urgent}
+			it := PatItem{Name: o.DisplayName, Value: valueText(o), Status: o.Flag, StatusLabel: statusLabel(o), Range: o.RangeText, Num: o.Value, Low: o.RangeLow, High: o.RangeHigh, Box: o.Box, Urgent: o.Urgent}
 			if o.RangeSource == "fallback" {
 				it.RangeNote = "General adult range from Biomarkly, not from your lab."
 			} else if o.RangeSource == "lab" {

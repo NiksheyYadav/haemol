@@ -3,41 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#06100c">
+<meta name="theme-color" content="#cbbcf3">
 <title>Biomarkly: a blood report you can check</title>
-<meta name="description" content="Upload a blood report. Biomarkly links every value to its place on the page, uses your lab's own ranges, and explains it only after you confirm.">
-<link rel="preload" href="/fonts/syne-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Upload a blood report. Biomarkly shows the printed line behind every number, uses your lab's own ranges, and explains the values only after you confirm them.">
+<link rel="preload" href="/fonts/BigShoulders-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3S6 14 6 20a10 10 0 0020 0C26 14 16 3 16 3z' fill='%2335e6a9'/%3E%3Cpath d='M11 20h3l1.6-3.6 2.4 7 1.8-3.4H21' fill='none' stroke='%2304120c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M10 8h12v15a6 6 0 01-12 0z' fill='%23b3122f' stroke='%232a0713' stroke-width='2'/%3E%3Crect x='8' y='2' width='16' height='8' rx='2' fill='%238d6fd6' stroke='%232a0713' stroke-width='2'/%3E%3C/svg%3E">
 </head>
 <body>
 <header class="site-header">
-  <a class="brand" href="#/" aria-label="Biomarkly home">
-    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="bm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#52f0b8"/><stop offset="1" stop-color="#37a2d8"/></linearGradient></defs><path d="M16 2.5S5.5 14 5.5 20.2a10.5 10.5 0 0021 0C26.5 14 16 2.5 16 2.5z" fill="url(#bm)"/><path d="M10.8 20.4h3.2l1.7-3.8 2.5 7.2 1.9-3.4h2.2" fill="none" stroke="#04120c" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <span class="brand-name">Biomarkly</span>
-  </a>
+  <a class="brand" href="#/">Biomarkly</a>
   <nav id="nav" aria-label="Main"></nav>
 </header>
-<main id="app" aria-live="polite"></main>
+<main id="app"></main>
 <footer class="foot">
-  <div class="foot-grid">
-    <div>
-      <a class="brand" href="#/" style="margin-bottom:12px">Biomarkly</a>
-      <p class="small" style="max-width:26rem">A blood report you can check. Every value is linked to its place on the page, with your lab's own reference range.</p>
-    </div>
-    <div>
-      <h4>Product</h4>
-      <a href="#/">How it works</a>
-      <a href="#/accuracy">Accuracy test</a>
-    </div>
-    <div>
-      <h4>Trust</h4>
-      <a href="#/privacy">Privacy and terms</a>
-      <a href="#/accuracy">Public test reports</a>
-    </div>
-  </div>
-  <p class="legal">Biomarkly is not a medical device and does not diagnose or predict disease. It reads the numbers on your report and explains them in general terms. Please talk to your doctor about your results. If you feel unwell, do not wait for this tool.</p>
+  <nav aria-label="Footer"><a href="#/accuracy">Accuracy test</a><a href="#/privacy">Privacy and terms</a></nav>
+  <p>Biomarkly is not a medical device and does not diagnose or predict disease. It reads the numbers on your report and explains them in general terms. Please talk to your doctor about your results. If you feel unwell, do not wait for this tool.</p>
 </footer>
 <script type="module" src="/app.js"></script>
 </body>

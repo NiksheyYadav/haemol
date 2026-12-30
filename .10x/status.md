@@ -27,3 +27,9 @@
 - Checked locally: desktop and 390px-wide frame, both views, keyboard on all four row types, report upload+confirm with a synthetic report, no console errors, go vet + go test ./... pass. Test account deleted; local servers stopped.
 - NOT deployed. The live site still shows the old page until the user approves a redeploy (ko build + update Container App).
 - Superdesign (hosted tool) login was started then stopped (low memory); user is not signed in there; nothing uploaded to it.
+
+## 2026-12-30 Redesign: tubes + marked-up report + range (local only, not deployed)
+- User picked all three mockups combined. Tubes = value against the lab's range; marker and red pen = where it was read; blue/yellow/coral = below/inside/above.
+- Fonts: Big Shoulders, Work Sans, Red Hat Mono, Nothing You Could Do (OFL, subset from local files, licences shipped). Portfolio fonts removed.
+- Fixed: range numbers now sit on the zone edges; bars use exact server numbers (num/low/high added to the patient view), so comma formats are safe; review screen no longer claims "all checked" at the start.
+- Checked: go vet, go test ./..., smoke with caps on localhost, desktop and 390 px. Not checked: real phone, real scan, screen reader.
