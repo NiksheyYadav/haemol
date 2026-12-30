@@ -280,7 +280,7 @@ function tally(sb) {
 
 function pageHome() {
   const closed = cfg.signups_open === false, days = cfg.retention_days || 7;
-  const title = h('h1', {}, 'We read one of these wrong. Spot it.');
+  const title = h('h1', {}, 'We read one of these wrong. Spot\u00A0it.');
   const start = () => h('button', { type: 'button', onclick: () => openAuth('signup') }, closed ? 'Sign in' : 'Check my report');
   const testHead = h('h2', {}, 'The test is public. So are the misses.');
   const testBox = h('div');
