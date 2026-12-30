@@ -33,3 +33,8 @@
 - Fonts: Big Shoulders, Work Sans, Red Hat Mono, Nothing You Could Do (OFL, subset from local files, licences shipped). Portfolio fonts removed.
 - Fixed: range numbers now sit on the zone edges; bars use exact server numbers (num/low/high added to the patient view), so comma formats are safe; review screen no longer claims "all checked" at the start.
 - Checked: go vet, go test ./..., smoke with caps on localhost, desktop and 390 px. Not checked: real phone, real scan, screen reader.
+
+## 2026-12-30 New design LIVE on https://biomarkly.nikshey.xyz (user approved)
+- Image biomarkly:20261230201848, revision 0000012. Roll back: `az containerapp update -n biomarkly -g rg-biomarkly --image bmacrpxv375.azurecr.io/biomarkly:20261230103605`.
+- Smoke with caps passed on the domain. Looked at in Chrome.
+- First live OCR test: a clean PNG of synth-D gave 14 of 14 numbers right. TSH unit "uIU/mL" was read as "ulU/mL", so its range was dropped and the row was marked doubtful. To do: treat ulU as uIU in units.
