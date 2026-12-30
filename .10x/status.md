@@ -38,3 +38,9 @@
 - Image biomarkly:20261230201848, revision 0000012. Roll back: `az containerapp update -n biomarkly -g rg-biomarkly --image bmacrpxv375.azurecr.io/biomarkly:20261230103605`.
 - Smoke with caps passed on the domain. Looked at in Chrome.
 - First live OCR test: a clean PNG of synth-D gave 14 of 14 numbers right. TSH unit "uIU/mL" was read as "ulU/mL", so its range was dropped and the row was marked doubtful. To do: treat ulU as uIU in units.
+
+## 2026-12-30: motion (local commit 82cc8d2, NOT live yet, waiting for the user's yes)
+- `internal/web/static/motion.js`: liquid engine (tubes, spill, wave, range edges), gliding marker, pen writing, pinned page-to-tube scene.
+- Rules: real results never overshoot (levels checked exact), loop sleeps when idle, ripples hold still while the page scrolls, reduced motion shows the final state.
+- In the pinned scene use `Slide` (transform only). Repainting canvases there while scrolling stuttered badly on the user's laptop.
+- Checked: go vet, go test, local smoke with caps, 390 px frames (before the Slide change), reduced motion. Fast repeated scrolling still shows a few pauses here (old page 3-5, new 7 on a longer page).
