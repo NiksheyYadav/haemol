@@ -57,13 +57,19 @@ done
 echo "Region: $LOC"
 
 say "Resource group"
-az group create -n "$RG" -l "$LOC" -o none
+az group show -n "$RG" >/dev/null 2>&1 || az group create -n "$RG" -l "$LOC" -o none
 
 say "Container registry (Basic)"
 az acr show -n "$ACR" -g "$RG" >/dev/null 2>&1 || az acr create -n "$ACR" -g "$RG" -l "$LOC" --sku Basic --admin-enabled true -o none
 
 say "Building the image in the cloud (nothing is built on this laptop)"
-az acr build -r "$ACR" -t "biomarkly:$TAG" -t "biomarkly:latest" . -o none
+# ACR Tasks is blocked on free subscriptions, so build with ko (no Docker needed) and push.
+KO="$(go env GOPATH)/bin/ko"; [ -x "$KO" ] || [ -x "$KO.exe" ] || go install github.com/google/ko@latest
+_P="$(az acr credential show -n "$ACR" --query 'passwords[0].value' -o tsv)"; _D="$(mktemp -d)"
+printf '{"auths":{"%s.azurecr.io":{"auth":"%s"}}}' "$ACR" "$(printf '%s:%s' "$ACR" "$_P" | base64 -w0)" > "$_D/config.json"
+DOCKER_CONFIG="$(cygpath -w "$_D" 2>/dev/null || echo "$_D")" KO_DOCKER_REPO="$ACR.azurecr.io/biomarkly" KO_DEFAULTBASEIMAGE=gcr.io/distroless/static-debian12:nonroot \
+  "$KO" build ./cmd/biomarkly --bare --platform=linux/amd64 -t "$TAG" -t latest >/dev/null
+rm -rf "$_D"
 IMAGE="$ACR.azurecr.io/biomarkly:$TAG"
 
 say "Postgres flexible server (smallest burstable size)"
@@ -75,7 +81,7 @@ if ! az postgres flexible-server show -n "$PG" -g "$RG" >/dev/null 2>&1; then
   az postgres flexible-server create -n "$PG" -g "$RG" -l "$LOC" --tier Burstable --sku-name Standard_B1ms --storage-size 32 --version 16 \
     --admin-user bmadmin --admin-password "$PGPASS" --public-access 0.0.0.0 --yes -o none
 fi
-az postgres flexible-server db create -g "$RG" -s "$PG" -d biomarkly -o none 2>/dev/null || true
+az postgres flexible-server db create -g "$RG" --server-name "$PG" --name biomarkly -o none 2>/dev/null || true
 DBURL="postgres://bmadmin:${PGPASS}@${PG}.postgres.database.azure.com:5432/biomarkly?sslmode=require"
 
 say "Document Intelligence (S0, because the free tier reads only 2 pages)"
