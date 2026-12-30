@@ -33,6 +33,7 @@ func init() {
 	_ = mime.AddExtensionType(".mjs", "text/javascript")
 	_ = mime.AddExtensionType(".js", "text/javascript")
 	_ = mime.AddExtensionType(".json", "application/json")
+	_ = mime.AddExtensionType(".woff2", "font/woff2")
 }
 
 // Server is the whole web app.
