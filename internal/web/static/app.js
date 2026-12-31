@@ -110,12 +110,12 @@ function goSection(id) {
 
 function renderNav() {
   if (signedIn) {
-    setKids($nav, h('a', { href: '#/reports' }, 'My reports'), h('a', { href: '#/accuracy', class: 'wide' }, 'Accuracy'),
+    setKids($nav, h('a', { href: '#/reports' }, 'My reports'), h('a', { href: '#/tests' }, 'Test guide'), h('a', { href: '#/accuracy', class: 'wide' }, 'Accuracy'),
       h('button', { onclick: async () => { await api('POST', '/api/logout').catch(() => {}); signedIn = false; renderNav(); location.hash = '#/'; route(); } }, 'Sign out'));
     return;
   }
   const link = (id, label) => h('a', { href: '#/', class: 'wide', onclick: (e) => { e.preventDefault(); goSection(id); } }, label);
-  setKids($nav, link('flow', 'How it works'), link('range', 'The range'), h('a', { href: '#/accuracy' }, 'Accuracy'), h('button', { onclick: () => openAuth('login') }, 'Sign in'));
+  setKids($nav, link('flow', 'How it works'), link('range', 'The range'), h('a', { href: '#/tests' }, 'Test guide'), h('a', { href: '#/accuracy', class: 'wide' }, 'Accuracy'), h('button', { onclick: () => openAuth('login') }, 'Sign in'));
 }
 
 let authDlg = null;
@@ -183,6 +183,7 @@ function route() {
   const hash = location.hash || '#/';
   const m = hash.match(/^#\/r\/([0-9a-f-]{36})$/);
   if (hash === '#/accuracy') return pageAccuracy();
+  if (hash === '#/tests') return pageTests();
   if (hash === '#/privacy') return pagePrivacy();
   if (!signedIn) { pageHome(); if (pendingScroll) { const id = pendingScroll; pendingScroll = null; requestAnimationFrame(() => goSection(id)); } return; }
   if (m) return pageReport(m[1]);
@@ -530,7 +531,8 @@ function readingArt() {
 async function delReport(id) { if (!confirm('Delete this report and its file?')) return; await api('DELETE', '/api/reports/' + id).catch(() => {}); location.hash = '#/reports'; }
 
 function fmtRange(o) { return o.range_text ? o.range_text + (o.range_source === 'fallback' ? ' (general range, not from your lab)' : '') : 'none printed'; }
-const CHIP = { normal: 'Inside range', high: 'Above range', low: 'Below range', unknown: 'No range' };
+const OUT = ['low', 'high', 'differs'];
+const CHIP = { normal: 'Inside range', high: 'Above range', low: 'Below range', differs: 'Different', unknown: 'No range' };
 
 function reviewScreen(rep, obs) {
   const viewer = makeViewer(rep);
@@ -564,12 +566,12 @@ function reviewScreen(rep, obs) {
       const isNeed = o.needs_review && !reviewed.has(o.id);
       setKids(body,
         h('div', { class: 'line1' }, h('strong', {}, ob.matched ? ob.display_name : ob.raw_name), h('span', { class: 'chip ' + ob.flag }, CHIP[ob.flag] || ob.flag)),
-        h('div', { class: 'stat' }, (ob.comparator || '') + ob.value, h('small', {}, ob.unit)),
-        scaleBar(ob.value, ob.range_low, ob.range_high, ob.range_text),
+        h('div', { class: 'stat' }, ob.text || (ob.comparator || '') + ob.value, h('small', {}, ob.unit)),
+        ob.text ? null : scaleBar(ob.value, ob.range_low, ob.range_high, ob.range_text),
         h('p', { class: 'small', style: 'margin:0 0 8px' }, 'Range: ' + fmtRange(ob) + '. ' + (ob.source === 'user' ? 'Entered by you.' : 'Printed as \u201C' + ob.raw_name + '\u201D.')),
-        !ob.matched ? msg('warn', 'Biomarkly does not know this test. It will be shown but not explained. You can fix the name or remove the row.') : null,
+        !o.known ? msg('warn', 'This test is not in our guide yet. It will be shown but not explained. You can fix the name or remove the row.') : null,
         (ob.checks || []).filter(c => !c.ok).map(c => msg('warn', 'This may be a misread: ' + c.name + ' (' + c.detail + ').')),
-        (ob.notes || []).map(n => h('p', { class: 'small' }, n)),
+        o.known ? (ob.notes || []).map(n => h('p', { class: 'small' }, n)) : null,
         h('div', { class: 'row' },
           h('button', { type: 'button', class: isNeed ? 'sm' : 'ghost sm', onclick: (ev) => { ev.stopPropagation(); tick(); view(); } }, el.classList.contains('done') ? 'Checked' : 'Looks right'),
           h('button', { type: 'button', class: 'ghost sm', onclick: (ev) => { ev.stopPropagation(); edit(); } }, 'Fix'),
@@ -580,7 +582,7 @@ function reviewScreen(rep, obs) {
       const [n, nl] = f('Test name', ob.raw_name), [v, vl] = f('Value', ob.printed_value), [u, ul] = f('Unit', ob.printed_unit), [r, rl] = f('Lab\u2019s range', ob.range_raw);
       const err = h('div');
       setKids(body, h('div', { class: 'edit-fields' }, nl, vl, ul, rl), err, h('div', { class: 'row', style: 'margin-top:12px' },
-        h('button', { type: 'button', class: 'sm', onclick: async (ev) => { ev.stopPropagation(); try { const res = await api('PATCH', '/api/reports/' + rep.id + '/observations/' + o.id, { name: n.value, value: v.value, unit: u.value, range: r.value }); for (const k of Object.keys(ob)) delete ob[k]; Object.assign(ob, res.obs); Object.assign(o, { state: 'edited', needs_review: false }); tick(); view(); } catch (e) { setKids(err, msg('err', e.message)); } } }, 'Save'),
+        h('button', { type: 'button', class: 'sm', onclick: async (ev) => { ev.stopPropagation(); try { const res = await api('PATCH', '/api/reports/' + rep.id + '/observations/' + o.id, { name: n.value, value: v.value, unit: u.value, range: r.value }); for (const k of Object.keys(ob)) delete ob[k]; Object.assign(ob, res.obs); Object.assign(o, { state: 'edited', needs_review: false, known: res.known }); tick(); view(); } catch (e) { setKids(err, msg('err', e.message)); } } }, 'Save'),
         h('button', { type: 'button', class: 'ghost sm', onclick: (ev) => { ev.stopPropagation(); view(); } }, 'Cancel')));
     }
     const pick = () => { document.querySelectorAll('.obs.sel').forEach(x => x.classList.remove('sel')); el.classList.add('sel'); viewer.show(ob.box); };
@@ -592,7 +594,7 @@ function reviewScreen(rep, obs) {
   const mk = (ph, label) => h('input', { placeholder: ph, 'aria-label': label });
   const an = mk('Test name', 'Test name'), av = mk('Value', 'Value'), au = mk('Unit', 'Unit'), ar = mk('Range, e.g. 13 - 17', 'Range printed'), aerr = h('div');
   const add = h('div', { style: 'margin:34px 0' }, h('h3', {}, 'Did we miss one? Add it by hand'), h('div', { class: 'edit-fields', style: 'margin:12px 0' }, an, av, au, ar), aerr,
-    h('button', { type: 'button', class: 'ghost sm', onclick: async () => { aerr.replaceChildren(); try { const res = await api('POST', '/api/reports/' + rep.id + '/observations', { name: an.value, value: av.value, unit: au.value, range: ar.value }); const o = { id: res.id, state: 'edited', obs: res.obs, needs_review: false }; obs.push(o); list.append(card(o)); an.value = av.value = au.value = ar.value = ''; refresh(); } catch (e) { setKids(aerr, msg('err', e.message)); } } }, 'Add this value'));
+    h('button', { type: 'button', class: 'ghost sm', onclick: async () => { aerr.replaceChildren(); try { const res = await api('POST', '/api/reports/' + rep.id + '/observations', { name: an.value, value: av.value, unit: au.value, range: ar.value }); const o = { id: res.id, state: 'edited', obs: res.obs, needs_review: false, known: res.known }; obs.push(o); list.append(card(o)); an.value = av.value = au.value = ar.value = ''; refresh(); } catch (e) { setKids(aerr, msg('err', e.message)); } } }, 'Add this value'));
   screen('Check your values', 'Pick a value and we mark where we read it on your page. Nothing is explained until you confirm.', backLink(),
     rep.status_detail ? msg('warn', rep.status_detail) : null,
     h('div', { class: 'review' }, viewer, h('div', {}, state, list, add, out, h('div', { class: 'row' }, confirmBtn, h('button', { class: 'danger', onclick: () => delReport(rep.id) }, 'Delete this report')))));
@@ -619,7 +621,7 @@ async function resultsScreen(rep) {
     if (scroll && items[i].el && items[i].el.isConnected) items[i].el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
   }
   res.patient.panels.forEach(pan => pan.items.forEach(it => {
-    const i = items.length, lv = level(it.num, it.low, it.high);
+    const i = items.length, lv = it.num == null ? null : level(it.num, it.low, it.high);
     items.push({ it });
     if (lv != null) tubes.push({ i, lv, el: tube({ name: it.name, val: (String(it.value).match(/^[<>]/) || [''])[0] + fmtN(it.num), level: 0, real: true, cap: capFor(pan.title), label: it.name + ' ' + it.value + ', ' + it.status_label, onclick: () => { if (view !== 'patient') set('patient'); pick(i, true); drip(tubes.find(t => t.i === i).el); } }) });
   }));
@@ -633,7 +635,7 @@ async function resultsScreen(rep) {
   }
   const c = res.medical.counts, outside = c.High + c.Low;
   set('patient');
-  const sub = c.Total + ' values you confirmed. ' + (outside ? outside + ' outside the range, ' : 'None outside the range, ') + c.Normal + ' inside' + (c.Unchecked ? ', ' + c.Unchecked + ' without a usable range' : '') + '.';
+  const sub = c.Total + ' values you confirmed. ' + (outside ? outside + ' outside the range, ' : 'None outside the range, ') + (c.Differs ? c.Differs + ' different from what the lab expects, ' : '') + c.Normal + ' as expected' + (c.Unchecked ? ', ' + c.Unchecked + ' without a usable range' : '') + '.';
   screen('Your results', sub, backLink(),
     (res.patient.urgent || []).map(u => h('div', { class: 'urgent', role: 'alert' }, u)),
     h('div', { class: 'row', style: 'margin-bottom:22px' }, h('div', { class: 'switch' }, tp, tm)), grid,
@@ -643,25 +645,67 @@ async function resultsScreen(rep) {
       h('button', { class: 'danger', onclick: () => delReport(rep.id) }, 'Delete this report')));
   if (tubes.length) $app.querySelector('.hd').after(h('div', { class: 'rack-scroll', style: 'background:var(--lav)' }, h('div', { class: 'rack small', role: 'group', 'aria-label': 'Your values against the range' }, h('div', { class: 'band' }), h('div', { class: 'band-name' }, 'The range for each test'), tubes.map(t => t.el))));
   tubes.forEach((t, n) => pour(t.el, t.lv, 120 + Math.min(n, 14) * 70, 0.7));
-  const firstOut = items.findIndex(x => x.it.status === 'low' || x.it.status === 'high');
+  const firstOut = items.findIndex(x => OUT.includes(x.it.status));
   if (items.length) pick(Math.max(0, firstOut), false);
 }
 
 function patient(p, items, pick) {
   let i = 0;
-  return h('div', {}, h('p', {}, p.summary),
+  return h('div', {}, h('p', {}, p.summary), standsOut(items, pick),
     p.panels.map(pan => h('div', {}, h('h2', { class: 'group' }, pan.title), h('div', { class: 'vals' }, pan.items.map(it => {
       const n = i++;
       const el = h('div', { class: 'item', role: 'button', ...press(() => pick(n, false)) },
         h('div', { class: 'line1' }, h('strong', {}, it.name), h('span', { class: 'chip ' + it.status }, it.status_label)),
         h('div', { class: 'stat' }, it.value),
         scaleBar(it.num, it.low, it.high, it.range),
-        h('p', { style: 'margin:0 0 6px' }, it.what), it.note ? h('p', { style: 'margin:0 0 6px;font-weight:700' }, it.note) : null,
-        it.range ? h('p', { class: 'small', style: 'margin:0' }, 'Range: ' + it.range + '. ' + (it.range_note || '')) : null);
+        it.range ? h('p', { class: 'small', style: 'margin:0 0 8px' }, (it.num == null ? 'Expected: ' : 'Range: ') + it.range + '. ' + (it.range_note || '')) : null,
+        h('p', { style: 'margin:0 0 6px' }, it.what),
+        it.reasons ? h('div', { class: 'why' }, it.soon ? fact('When not to wait', it.soon, 'soon') : null, it.urgent ? fact('Do this first', it.do, 'soon') : null,
+          fact('Common reasons', it.reasons), it.urgent ? null : fact('What you can do', it.do)) : null,
+        it.about ? aboutFold(it.about, it.name) : null);
       items[n].el = el; return el;
     })))),
     h('h2', { class: 'group' }, 'Ask your doctor'), h('ul', {}, (p.questions || []).map(q => h('li', {}, q))),
     h('p', { class: 'small' }, p.disclaimer));
+}
+
+// The short list at the top: everything outside the range, before the long list.
+function standsOut(items, pick) {
+  const out = items.map((x, n) => ({ it: x.it, n })).filter(x => OUT.includes(x.it.status));
+  if (!out.length) return null;
+  return h('section', { class: 'stand', 'aria-label': 'What stands out' }, h('h2', { class: 'group' }, 'What stands out'),
+    [['low', 'Below the range'], ['high', 'Above the range'], ['differs', 'Different from what the lab expects']].map(([s, title]) => {
+      const list = out.filter(x => x.it.status === s);
+      return list.length ? h('div', {}, h('h3', {}, title), h('div', { class: 'picks' }, list.map(x => h('button', { type: 'button', class: 'pickb ' + s, onclick: () => pick(x.n, true) }, h('b', {}, x.it.name), h('span', {}, x.it.value))))) : null;
+    }), h('p', { class: 'small', style: 'margin:12px 0 0' }, 'Pick one to see common reasons and what you can do.'));
+}
+
+const fact = (title, text, cls) => (text ? h('div', { class: 'fact ' + (cls || '') }, h('b', {}, title), h('p', {}, text)) : null);
+
+// aboutFacts is the full guide entry for one test.
+function aboutFacts(e) {
+  const found = ['Urine', 'Infections', 'Blood group and inherited'].includes(e.group); // mostly yes or no results
+  const up = found ? 'positive or high' : 'high', down = found ? 'negative or low' : 'low';
+  return h('div', { class: 'about' }, fact('Why it is done', e.why),
+    h('div', { class: 'two' },
+      h('div', {}, fact('What can make it ' + up, e.high), fact('If it is ' + up, e.do_high)),
+      h('div', {}, fact('What can make it ' + down, e.low), fact('If it is ' + down, e.do_low))),
+    fact('When not to wait', e.soon, 'soon'), fact('Good to know in India', e.india, 'india'),
+    h('p', { class: 'small', style: 'margin:0' }, 'General information, not a diagnosis. Read more: ', (e.sources || []).map((s, i) => [i ? ', ' : '', h('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer' }, s.title)]), '.'));
+}
+
+// aboutFold is the "About this test" button and the panel that opens under it.
+function aboutFold(e, name) {
+  const inner = h('div'), box = h('div', { class: 'fold' }, inner);
+  box.inert = true;
+  const btn = h('button', { type: 'button', class: 'aboutb', 'aria-expanded': 'false', 'aria-label': 'About this test: ' + name, onclick: (ev) => {
+    ev.stopPropagation();
+    if (!inner.firstChild) { inner.append(aboutFacts(e)); void box.offsetHeight; } // drawn on first use
+    const open = box.classList.toggle('open');
+    box.inert = !open; btn.setAttribute('aria-expanded', String(open));
+  } }, h('span', { class: 'ico', 'aria-hidden': 'true' }, 'i'), 'About this test');
+  box.addEventListener('click', (ev) => ev.stopPropagation());
+  return [btn, box];
 }
 
 function medical(m, show) {
@@ -673,6 +717,32 @@ function medical(m, show) {
       h('td', {}, r.source + (r.edited_by_user ? ' (you)' : ''), h('div', { class: 'small' }, Math.round(r.confidence * 100) + '%')),
       h('td', {}, (r.checks || []).map(c => h('div', { class: 'small' }, (c.ok ? 'ok: ' : 'FAILED: ') + c.name)), (r.notes || []).map(n => h('div', { class: 'small' }, n)))))))))),
     h('p', { class: 'small', style: 'margin-top:18px' }, 'Confirmed set ' + m.confirmed_set + '. ' + m.disclaimer));
+}
+
+// ---------------- test guide
+
+let guide = null;
+async function pageTests() {
+  if (!guide) {
+    screen('Test guide', 'Loading.', null);
+    try { guide = await api('GET', '/api/tests'); } catch (e) { screen('Test guide', null, null, msg('err', e.message)); return; }
+    if (location.hash !== '#/tests') return;
+  }
+  const plain = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const rows = guide.map(e => ({ e, key: ' ' + plain([e.name, e.group, ...(e.aliases || [])].join(' ')), el: h('div', { class: 'item still' }, h('div', { class: 'line1' }, h('strong', {}, e.name)), h('p', { style: 'margin:4px 0 6px' }, e.what), aboutFold(e, e.name)) }));
+  const groups = [...new Set(guide.map(e => e.group))].map(g => ({ rows: rows.filter(r => r.e.group === g), el: null, g }));
+  groups.forEach(g => { g.el = h('section', {}, h('h2', { class: 'group' }, g.g), h('div', { class: 'vals' }, g.rows.map(r => r.el))); });
+  const state = h('p', { class: 'small', role: 'status', style: 'margin:10px 0 0' });
+  const find = h('input', { type: 'search', id: 'find-test', placeholder: 'For example: SGPT, TLC, vitamin D, pus cells', autocomplete: 'off', oninput: filter });
+  function filter() {
+    const q = plain(find.value); let n = 0;
+    rows.forEach(r => { r.on = !q || r.key.includes(' ' + q); r.el.hidden = !r.on; if (r.on) n++; });
+    groups.forEach(g => { g.el.hidden = !g.rows.some(r => r.on); });
+    state.textContent = n ? plural(n, 'test') + (q ? (n === 1 ? ' matches.' : ' match.') : ' in the guide.') : 'No test with that name. Try the short name printed on your report.';
+  }
+  filter();
+  screen('Test guide', 'What each test on an Indian lab report is, what moves it, and what you can do. General information, not a diagnosis.', null,
+    h('label', { for: 'find-test', class: 'find' }, 'Find a test', find), state, groups.map(g => g.el));
 }
 
 // ---------------- accuracy and privacy
@@ -688,7 +758,7 @@ async function pageAccuracy() {
     h('div', { style: 'margin:34px 0' }, vials),
     h('div', { class: 'scroll-x' }, h('table', {}, h('thead', {}, h('tr', {}, ['Report', 'Path', 'Expected', 'Found', 'Fully right', 'Extra'].map(x => h('th', {}, x)))),
       h('tbody', {}, sb.reports.map(r => h('tr', {}, h('td', {}, r.id), h('td', {}, r.path), h('td', {}, r.score.expected), h('td', {}, r.score.found), h('td', {}, r.score.all_right), h('td', {}, r.score.extra_rows)))))),
-    h('div', { class: 'prose' }, h('h2', { class: 'group' }, 'What this does not show'), h('p', {}, 'Phone photos, scans, reports in other languages and text results such as \u201CNegative\u201D are not in the test yet. Real reports will do worse than this set.'),
+    h('div', { class: 'prose' }, h('h2', { class: 'group' }, 'What this does not show'), h('p', {}, 'Phone photos, scans, reports in other languages and word results such as \u201CNegative\u201D are not in this test yet. Real reports will do worse than this set.'),
       h('h2', { class: 'group' }, 'The old version'), Object.entries(sb.baseline || {}).map(([k, v]) => h('p', {}, k + ': ' + v))));
 }
 

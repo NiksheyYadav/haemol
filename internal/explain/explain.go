@@ -1,6 +1,7 @@
 // Package explain builds the two views from CONFIRMED values only.
-// All text comes from reviewed templates in the catalog. There is no model here,
-// no disease name, no prediction, and nothing is written that is not in the confirmed set.
+// All text comes from the test guide (package know). There is no model here and no
+// prediction. The guide names common reasons for a value in general; nothing here says
+// that the reader has one of them.
 package explain
 
 import (
@@ -12,13 +13,13 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/biomarkly/biomarkly/internal/catalog"
+	"github.com/biomarkly/biomarkly/internal/know"
 	"github.com/biomarkly/biomarkly/internal/match"
 )
 
 const Disclaimer = "Biomarkly is not a medical device and does not diagnose. It reads the numbers on your report and explains them in general terms. Please talk to your doctor about your results."
 
-var panelOrder = []string{"Blood count", "White cell types", "Blood sugar", "Cholesterol and fats", "Liver", "Kidney", "Salts and minerals", "Thyroid", "Vitamins and iron", "Inflammation", "Other"}
+var panelOrder = []string{"Blood count", "White cell types", "Clotting", "Blood sugar", "Cholesterol and fats", "Heart and muscle", "Liver", "Pancreas enzymes", "Kidney", "Salts and minerals", "Thyroid", "Vitamins and iron", "Hormones", "Inflammation", "Infections", "Tumour markers", "Blood group and inherited", "Metals", "Urine", "Other"}
 
 // SetHash fingerprints the confirmed values, so an explanation can be tied to exactly what was confirmed.
 func SetHash(obs []match.Observation) string {
@@ -26,10 +27,11 @@ func SetHash(obs []match.Observation) string {
 		C, N string
 		V    float64
 		U    string
+		T    string `json:",omitempty"` // omitted for numbers, so older fingerprints stay the same
 	}
 	var ks []k
 	for _, o := range obs {
-		ks = append(ks, k{o.Code, o.RawName, o.Value, o.Unit})
+		ks = append(ks, k{o.Code, o.RawName, o.Value, o.Unit, o.Text})
 	}
 	sort.Slice(ks, func(i, j int) bool { return ks[i].C+ks[i].N < ks[j].C+ks[j].N })
 	b, _ := json.Marshal(ks)
@@ -40,6 +42,9 @@ func SetHash(obs []match.Observation) string {
 func fmtv(v float64) string { return strconv.FormatFloat(v, 'f', -1, 64) }
 
 func valueText(o match.Observation) string {
+	if o.Text != "" {
+		return strings.TrimSpace(o.Text + " " + o.Unit)
+	}
 	s := o.Comparator + fmtv(roundN(o.Value, 4))
 	if o.Unit != "" {
 		s += " " + o.Unit
@@ -120,10 +125,13 @@ type Medical struct {
 	Disclaimer string     `json:"disclaimer"`
 }
 type Counts struct {
-	Total, Normal, High, Low, Unchecked int
+	Total, Normal, High, Low, Differs, Unchecked int
 }
 
 func distance(o match.Observation) string {
+	if o.Text != "" {
+		return ""
+	}
 	if o.Flag == "high" && o.RangeHigh != nil {
 		return "+" + fmtv(roundN(o.Value-*o.RangeHigh, 3)) + " above upper limit"
 	}
@@ -144,6 +152,8 @@ func count(obs []match.Observation) Counts {
 			c.High++
 		case "low":
 			c.Low++
+		case "differs":
+			c.Differs++
 		default:
 			c.Unchecked++
 		}
@@ -163,7 +173,7 @@ func BuildMedical(obs []match.Observation, edited map[int]bool) Medical {
 			mp.Rows = append(mp.Rows, MedRow{
 				Name: o.DisplayName, RawName: o.RawName, LOINC: o.LOINC, Value: valueText(o), LabRange: o.RangeRaw, RangeUsed: o.RangeText,
 				RangeSource: o.RangeSource, Flag: o.Flag, LabFlag: o.LabFlag, Distance: distance(o), Page: o.Box.Page, Box: o.Box,
-				Source: o.Source, Confidence: o.Confidence, Edited: o.Source == "user", Checks: o.Checks, Notes: o.Notes,
+				Source: o.Source, Confidence: o.Confidence, Edited: o.Source == "user", Checks: o.Checks, Notes: o.ShownNotes(),
 			})
 		}
 		m.Panels = append(m.Panels, mp)
@@ -174,19 +184,22 @@ func BuildMedical(obs []match.Observation, edited map[int]bool) Medical {
 // ---------- patient view
 
 type PatItem struct {
-	Name        string    `json:"name"`
-	Value       string    `json:"value"`
-	Status      string    `json:"status"`
-	StatusLabel string    `json:"status_label"`
-	Range       string    `json:"range"`
-	Num         float64   `json:"num"`
-	Low         *float64  `json:"low,omitempty"`
-	High        *float64  `json:"high,omitempty"`
-	RangeNote   string    `json:"range_note,omitempty"`
-	What        string    `json:"what"`
-	Note        string    `json:"note,omitempty"`
-	Urgent      bool      `json:"urgent,omitempty"`
-	Box         match.Box `json:"box"`
+	Name        string      `json:"name"`
+	Value       string      `json:"value"`
+	Status      string      `json:"status"`
+	StatusLabel string      `json:"status_label"`
+	Range       string      `json:"range"`
+	Num         *float64    `json:"num,omitempty"` // missing when the result is a word
+	Low         *float64    `json:"low,omitempty"`
+	High        *float64    `json:"high,omitempty"`
+	RangeNote   string      `json:"range_note,omitempty"`
+	What        string      `json:"what"`
+	Reasons     string      `json:"reasons,omitempty"` // common reasons for a value on this side
+	Do          string      `json:"do,omitempty"`
+	Soon        string      `json:"soon,omitempty"` // signs that should not wait
+	Urgent      bool        `json:"urgent,omitempty"`
+	Box         match.Box   `json:"box"`
+	About       *know.Entry `json:"about,omitempty"`
 }
 type PatPanel struct {
 	Title string    `json:"title"`
@@ -202,7 +215,12 @@ type Patient struct {
 
 func statusLabel(o match.Observation) string {
 	switch o.Flag {
+	case "differs":
+		return "Different from your lab's expected result"
 	case "normal":
+		if o.Text != "" {
+			return "As your lab expects"
+		}
 		if o.RangeSource == "fallback" {
 			return "Inside a general range (your report printed none)"
 		}
@@ -226,33 +244,50 @@ func BuildPatient(obs []match.Observation) Patient {
 	c := count(obs)
 	p := Patient{Disclaimer: Disclaimer}
 	p.Summary = fmt.Sprintf("Biomarkly read %d values from your report. %d are inside the range, %d are above it, %d are below it", c.Total, c.Normal, c.High, c.Low)
+	if c.Differs > 0 {
+		p.Summary += fmt.Sprintf(", %d are different from the result your lab expects", c.Differs)
+	}
 	if c.Unchecked > 0 {
 		p.Summary += fmt.Sprintf(", and %d could not be checked against a range", c.Unchecked)
 	}
-	p.Summary += ". A value outside the range is not a diagnosis. Many things can move a number, and your doctor looks at the whole picture."
+	p.Summary += ". A value outside the range is not a diagnosis. The reasons and tips below are general information, and your doctor looks at the whole picture."
 	g, order := group(obs)
 	var flagged []string
 	for _, title := range order {
 		pp := PatPanel{Title: title}
 		for _, o := range g[title] {
-			it := PatItem{Name: o.DisplayName, Value: valueText(o), Status: o.Flag, StatusLabel: statusLabel(o), Range: o.RangeText, Num: o.Value, Low: o.RangeLow, High: o.RangeHigh, Box: o.Box, Urgent: o.Urgent}
+			it := PatItem{Name: o.DisplayName, Value: valueText(o), Status: o.Flag, StatusLabel: statusLabel(o), Range: o.RangeText, Low: o.RangeLow, High: o.RangeHigh, Box: o.Box, Urgent: o.Urgent}
+			if o.Text == "" {
+				v := o.Value
+				it.Num = &v
+			}
 			if o.RangeSource == "fallback" {
 				it.RangeNote = "General adult range from Biomarkly, not from your lab."
 			} else if o.RangeSource == "lab" {
 				it.RangeNote = "Range printed on your report."
 			}
-			if t := catalog.ByCode(o.Code); t != nil {
-				it.What = "This measures " + t.What
-				switch o.Flag {
+			if e := o.Guide(); e != nil {
+				it.About, it.What = e, e.What
+				side := o.Flag
+				if side == "differs" {
+					side = "high" // the guide writes "found" results on the high side
+					if match.IsNegative(o.Text) {
+						side = "low"
+					}
+				}
+				switch side {
 				case "high":
-					it.Note = t.HighNote
+					it.Reasons, it.Do, it.Soon = e.High, e.DoHigh, e.Soon
 				case "low":
-					it.Note = t.LowNote
+					it.Reasons, it.Do, it.Soon = e.Low, e.DoLow, e.Soon
+				}
+				if o.Urgent {
+					it.Do = "This value is far from the usual range. Contact a doctor or your lab first, before you try anything at home."
 				}
 			} else {
-				it.What = "This test is not in Biomarkly's list, so it is shown but not explained."
+				it.What = "This test is not in Biomarkly's guide yet, so it is shown but not explained."
 			}
-			if o.Flag == "high" || o.Flag == "low" {
+			if o.Flag == "high" || o.Flag == "low" || o.Flag == "differs" {
 				flagged = append(flagged, o.DisplayName)
 			}
 			if o.Urgent {

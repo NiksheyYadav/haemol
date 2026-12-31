@@ -9,6 +9,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/biomarkly/biomarkly/internal/catalog"
 	"github.com/biomarkly/biomarkly/internal/explain"
 	"github.com/biomarkly/biomarkly/internal/match"
 	"github.com/biomarkly/biomarkly/internal/pdftext"
@@ -163,7 +164,6 @@ func (s *Server) process(owner, id string, data []byte, mime string) {
 				} else {
 					ocr := report.Build(ws, "docintel", pages, nil, rd.Sex)
 					rd.Observations = append(rd.Observations, ocr.Observations...)
-					rd.NotRead = append(rd.NotRead, ocr.NotRead...)
 					if rd.Sex == "" {
 						rd.Sex, rd.Age = ocr.Sex, ocr.Age
 					}
@@ -174,17 +174,6 @@ func (s *Server) process(owner, id string, data []byte, mime string) {
 	match.ReportChecks(rd.Observations)
 	if len(rd.Observations) == 0 && detail == "" {
 		detail = "No test values could be read from this file. Is it a lab report? You can also add values by hand."
-	}
-	if n := len(rd.NotRead); n > 0 {
-		list := rd.NotRead
-		if n > 25 {
-			list = list[:25]
-		}
-		note := "Some results are words or a span, such as Negative or 1-2. Biomarkly reads only single numbers, so please look at these on your report: " + strings.Join(list, ", ")
-		if n > len(list) {
-			note += fmt.Sprintf(" and %d more", n-len(list))
-		}
-		detail = strings.TrimSpace(detail + " " + note + ".")
 	}
 	if err := s.st.SetObservations(ctx, owner, id, rd.Observations); err != nil {
 		s.log.Error("save observations", "err", err.Error())
@@ -217,6 +206,13 @@ type obsView struct {
 	State       string            `json:"state"`
 	Obs         match.Observation `json:"obs"`
 	NeedsReview bool              `json:"needs_review"`
+	Known       bool              `json:"known"` // the guide can explain this test after confirmation
+}
+
+func view(id, state string, o match.Observation, review bool) obsView {
+	known := o.Guide() != nil
+	o.Notes = o.ShownNotes()
+	return obsView{id, state, o, review, known}
 }
 
 func (s *Server) getReport(w http.ResponseWriter, r *http.Request, owner string) {
@@ -234,7 +230,7 @@ func (s *Server) getReport(w http.ResponseWriter, r *http.Request, owner string)
 		if o.State == "deleted" {
 			continue
 		}
-		out = append(out, obsView{o.ID, o.State, o.Obs, o.State == "proposed" && o.Obs.NeedsReview()})
+		out = append(out, view(o.ID, o.State, o.Obs, o.State == "proposed" && o.Obs.NeedsReview()))
 	}
 	writeJSON(w, 200, map[string]any{"report": rep, "observations": out})
 }
@@ -290,7 +286,7 @@ type obsEdit struct {
 }
 
 func rebuild(prev match.Observation, e obsEdit, sex string) (match.Observation, bool) {
-	row := match.Row{Name: prev.RawName, Result: prev.PrintedValue, Unit: prev.PrintedUnit, Range: prev.RangeRaw, Box: prev.Box, Source: "user"}
+	row := match.Row{Name: prev.RawName, Result: prev.PrintedValue, Unit: prev.PrintedUnit, Range: prev.RangeRaw, Box: prev.Box, Source: "user", Urine: prev.Panel == "Urine"}
 	if e.Name != nil {
 		row.Name = *e.Name
 	}
@@ -303,7 +299,12 @@ func rebuild(prev match.Observation, e obsEdit, sex string) (match.Observation, 
 	if e.Range != nil {
 		row.Range = *e.Range
 	}
-	o, ok := match.Build(row, sex)
+	o, ok := match.Observation{}, false
+	if !match.IsWord(row.Result) {
+		o, ok = match.Build(row, sex)
+	} else if prev.Text != "" || row.Urine || catalog.Lookup(row.Name) == nil {
+		o, ok = match.BuildText(row, sex) // a word makes no sense for a test that has a number
+	}
 	o.Source = "user"
 	o.Confidence = 0.99
 	return o, ok
@@ -336,14 +337,14 @@ func (s *Server) editObservation(w http.ResponseWriter, r *http.Request, owner s
 	}
 	n, ok := rebuild(cur.Obs, e, rep.Sex)
 	if !ok {
-		fail(w, 422, "The value must be a number, for example 14.2")
+		fail(w, 422, "Please type the result as printed, for example 14.2 or Negative. This test may need a number.")
 		return
 	}
 	if s.notFound(w, s.st.UpdateObservation(r.Context(), owner, rid, oid, "edited", n)) {
 		return
 	}
 	_ = s.st.ReopenReport(r.Context(), owner, rid)
-	writeJSON(w, 200, obsView{oid, "edited", n, false})
+	writeJSON(w, 200, view(oid, "edited", n, false))
 }
 
 func (s *Server) addObservation(w http.ResponseWriter, r *http.Request, owner string) {
@@ -359,7 +360,7 @@ func (s *Server) addObservation(w http.ResponseWriter, r *http.Request, owner st
 	}
 	n, ok := rebuild(match.Observation{}, e, rep.Sex)
 	if !ok {
-		fail(w, 422, "The value must be a number, for example 14.2")
+		fail(w, 422, "Please type the result as printed, for example 14.2 or Negative. This test may need a number.")
 		return
 	}
 	n.Notes = append(n.Notes, "Added by you. It is not linked to a place on the page.")
@@ -368,7 +369,7 @@ func (s *Server) addObservation(w http.ResponseWriter, r *http.Request, owner st
 		return
 	}
 	_ = s.st.ReopenReport(r.Context(), owner, rid)
-	writeJSON(w, 201, obsView{id, "edited", n, false})
+	writeJSON(w, 201, view(id, "edited", n, false))
 }
 
 func (s *Server) removeObservation(w http.ResponseWriter, r *http.Request, owner string) {

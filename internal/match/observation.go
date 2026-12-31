@@ -5,6 +5,7 @@ import (
 	"strings"
 
 	"github.com/biomarkly/biomarkly/internal/catalog"
+	"github.com/biomarkly/biomarkly/internal/know"
 )
 
 // Box is a place on a page. Coordinates are fractions of page width and height (0..1).
@@ -40,7 +41,8 @@ type Observation struct {
 	LOINC        string   `json:"loinc,omitempty"`
 	PrintedValue string   `json:"printed_value"`
 	PrintedUnit  string   `json:"printed_unit"`
-	Value        float64  `json:"value"` // in canonical unit when conversion is known
+	Value        float64  `json:"value"`          // in canonical unit when conversion is known
+	Text         string   `json:"text,omitempty"` // set when the result is a word, a span or a titre; Value is then unused
 	Unit         string   `json:"unit"`
 	Comparator   string   `json:"comparator,omitempty"`
 	RangeRaw     string   `json:"range_raw"`
@@ -51,7 +53,7 @@ type Observation struct {
 	Bands        []Band   `json:"bands,omitempty"`
 	BandLabel    string   `json:"band_label,omitempty"`
 	LabFlag      string   `json:"lab_flag,omitempty"`
-	Flag         string   `json:"flag"` // low | high | normal | unknown
+	Flag         string   `json:"flag"` // low | high | normal | differs | unknown
 	Urgent       bool     `json:"urgent,omitempty"`
 	Box          Box      `json:"box"`
 	Source       string   `json:"source"`
@@ -126,16 +128,22 @@ func Build(row Row, sex string) (Observation, bool) {
 		if row.Urine {
 			o.Panel = "Urine"
 		}
-		o.Notes = append(o.Notes, "This test name is not in Biomarkly's list, so it is shown but not explained.")
+		o.Confidence = baseConf(row.Source) - 0.2
+		if e := know.Lookup(o.RawName, row.Urine); e != nil {
+			o.Panel = e.Group // explained, but its unit is not converted or checked
+			o.Confidence = baseConf(row.Source) + 0.05
+		} else {
+			o.Notes = append(o.Notes, notKnown)
+		}
 		if o.RangeRaw != "" {
 			rg := ParseRange(rangeText)
 			if nb, ok := rg.Normal(sex); ok {
 				o.RangeSource, o.RangeLow, o.RangeHigh, o.RangeText = "lab", nb.Low, nb.High, nb.Describe(unitText)
 				o.Flag = nb.Position(res.Value)
+				o.Confidence += 0.1
 			}
 			o.Bands = rg.Bands
 		}
-		o.Confidence = baseConf(row.Source) - 0.2
 		return o, true
 	}
 	o.Matched = true

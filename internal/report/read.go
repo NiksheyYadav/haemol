@@ -14,7 +14,6 @@ type Read struct {
 	ScanPages    []int  // pages with no usable text, which need OCR
 	Sex          string // read from the report header, "" if not found
 	Age          int
-	NotRead      []string // tests whose result is words or a span, such as "Negative" or "1-2"
 }
 
 // ReadNative reads a PDF using only its own text.
@@ -40,10 +39,14 @@ func Build(ws []words.Word, source string, pages int, scan []int, sexHint string
 	if sex == "" {
 		sex = sexHint
 	}
-	rows, notRead := words.ExtractAll(ws, source)
-	rd.NotRead = notRead
+	rows, wordRows := words.ExtractAll(ws, source)
 	for _, row := range rows {
 		if o, ok := match.Build(row, sex); ok {
+			rd.Observations = append(rd.Observations, o)
+		}
+	}
+	for _, row := range wordRows {
+		if o, ok := match.BuildText(row, sex); ok {
 			rd.Observations = append(rd.Observations, o)
 		}
 	}

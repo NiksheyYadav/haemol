@@ -1,0 +1,1234 @@
+= na | Sodium | Salts and minerals | sodium serum; serum sodium na
+w: A salt that controls the water in your body.
+y: To check water balance, the kidneys and some medicines.
+h: Too little water in the body, loose motions, and some hormone problems.
+l: Too much water in the body, vomiting or loose motions, water tablets, and heart, liver or kidney disease.
+H: @water
+L: Do not simply eat more salt. Ask your doctor, above all if you take water tablets or blood pressure medicine.
+d: Go to a hospital for confusion, a fit, or great sleepiness.
+i: In loose motions or heat, use ORS made with the full packet in the right amount of water.
+s: ml:sodium-blood-test nin24
+
+= k | Potassium | Salts and minerals | potassium serum; serum potassium k
+w: A mineral that keeps the heart, muscles and nerves working.
+y: To check the kidneys, the heart and some medicines.
+h: Kidneys that work less well, some blood pressure medicines, and very often red cells that broke in the tube during the blood draw.
+l: Vomiting, loose motions, water tablets, and poor food intake.
+H: Ask whether to repeat the test, because a difficult blood draw can raise it falsely. Do not use low-sodium salt, which is made with potassium, until a doctor agrees.
+L: Banana, coconut water, potato, dal and green vegetables have potassium. Ask a doctor first if you have kidney disease or take heart or blood pressure medicine.
+d: Go to a hospital for a very slow or uneven heartbeat, chest pain, or strong muscle weakness.
+s: ml:potassium-blood-test
+
+= cl | Chloride | Salts and minerals | chloride serum
+w: A salt that moves together with sodium and keeps acid balance.
+y: It is part of the salt (electrolyte) test.
+h: Too little water in the body, loose motions, and kidney problems.
+l: Vomiting, water tablets, and heart or lung disease.
+H: @water
+L: Read it with sodium and potassium. Ask your doctor if you were vomiting or take water tablets.
+s: ml:chloride-blood-test
+
+= ca | Calcium | Salts and minerals | calcium serum
+w: The mineral in bones. Nerves, muscles and the heart need it too.
+y: To check bones, the parathyroid glands and the kidneys.
+h: Overactive parathyroid glands, too much vitamin D or calcium from supplements, some cancers, and too little water in the body.
+l: Low vitamin D, low albumin, low magnesium, kidney disease, and underactive parathyroid glands.
+H: Stop vitamin D or calcium that no doctor has prescribed, drink enough water, and show the result to a doctor.
+L: Good sources are ragi, milk, curd, paneer, til (sesame), small fish with bones, and green leafy vegetables. Vitamin D must be good too, so ask to have it checked.
+d: Go to a hospital for painful cramps, a fit, or confusion.
+i: Low vitamin D is very common in India and is a frequent reason for low calcium. If your albumin is low, the calcium only looks low.
+s: ml:calcium-blood-test nin
+
+= ica | Ionized calcium | Salts and minerals | ionized calcium; ionised calcium; calcium ionized; calcium ionised; free calcium; ica
+w: The free calcium that the body can use at once.
+y: It is more exact than total calcium when albumin is low.
+h: Overactive parathyroid glands, too much vitamin D, and some cancers.
+l: Low vitamin D, low magnesium, kidney disease, and underactive parathyroid glands.
+H: Stop vitamin D or calcium that no doctor has prescribed, and show the result to a doctor.
+L: Good sources are ragi, milk, curd, paneer, til and green leafy vegetables. Ask to have vitamin D checked.
+d: Go to a hospital for painful cramps, a fit, or confusion.
+s: ml:calcium-blood-test nin
+
+= phos | Phosphorus | Salts and minerals | phosphorus serum; phosphorous; serum phosphorous; inorganic phosphorous; phosphorus inorganic
+w: A mineral that builds bones and stores energy.
+y: It is read with calcium to check bones and kidneys.
+h: Kidneys that work less well, too much vitamin D, growing children, and much packaged food or cola.
+l: Low vitamin D, poor food intake, alcohol, and overactive parathyroid glands.
+H: Cut down cola, processed cheese and packaged snacks. Ask your doctor to look at the kidneys.
+L: Milk, curd, dals, nuts, eggs and fish have phosphorus. Ask to have vitamin D checked. Ask first if you have kidney disease.
+s: ml:phosphate-in-blood-test
+
+= mg | Magnesium | Salts and minerals | magnesium; serum magnesium; magnesium serum
+w: A mineral for muscles, nerves and the heart.
+y: To look into cramps, weakness or low calcium or potassium.
+h: Kidneys that work less well, and too many antacids or laxatives with magnesium.
+l: Poor food intake, alcohol, long-lasting loose motions, diabetes, and some acidity and water tablets.
+H: Stop antacids and laxatives that no doctor has prescribed, and show the result to a doctor.
+L: Good sources are nuts, seeds, dals, bajra, ragi, whole wheat and green leafy vegetables. Ask first if you have kidney disease.
+s: ml:magnesium-blood-test nin
+
+= hco3 | Bicarbonate (CO2) | Salts and minerals | bicarbonate; total co2; hco3; carbon dioxide; co2; serum bicarbonate; tco2; bicarbonate hco3; carbon dioxide total
+w: A substance that keeps your blood from getting too acid.
+y: To check acid balance, the kidneys and the lungs.
+h: Vomiting, water tablets, and long-term lung disease.
+l: Loose motions, kidney disease, and very high sugar in diabetes.
+H: @repeat
+L: @repeat
+d: Go to a hospital if you have diabetes with vomiting or fast, deep breathing.
+s: ml:carbon-dioxide-co2-in-blood
+
+= agap | Anion gap | Salts and minerals | anion gap; serum anion gap
+w: A number worked out from sodium, chloride and bicarbonate.
+y: To find out why the blood is too acid.
+h: Very high sugar in diabetes, kidney disease, too little water in the body, and some poisonings.
+l: Rare. Often low albumin or a lab error.
+H: @repeat
+L: @repeat
+s: ml:anion-gap-blood-test
+
+= tsh | TSH | Thyroid | tsh ultrasensitive serum; thyroid stimulating hormone tsh; thyroid stimulating hormone ultrasensitive; thyroid stimulating hormone tsh ultrasensitive
+w: A signal from the brain that tells the thyroid gland to work.
+y: The first and best test for the thyroid.
+h: The thyroid may be making too little hormone, or thyroid tablets are too few or taken wrongly. Recovery from an illness can also raise it for a while.
+l: The thyroid may be making too much hormone, or the dose of thyroid tablets is too high. Early pregnancy also lowers it.
+H: @thyroid
+L: @thyroid
+d: See a doctor soon for a fast or uneven heartbeat, or if you are pregnant or planning a baby and TSH is out of range.
+i: Thyroid problems are common in India, above all in women. TSH works backwards: a high TSH usually means a slow thyroid. Pregnancy has its own ranges. Biotin (hair and nail tablets) can disturb the test.
+s: ml:tsh-thyroid-stimulating-hormone-test
+
+= t3 | Total T3 | Thyroid | t3 total triiodothyronine; triiodothyronine t3 total; tri iodothyronine t3 total
+w: The active thyroid hormone. It sets how fast your body works.
+y: It is read with TSH and T4.
+h: An overactive thyroid, pregnancy, and birth control pills.
+l: An underactive thyroid, acute illness, or little food.
+H: @thyroid
+L: @thyroid
+s: ml:triiodothyronine-t3-tests
+
+= t4 | Total T4 | Thyroid | t4 total thyroxine; thyroxine t4 total
+w: The main hormone made by the thyroid gland.
+y: It is read with TSH.
+h: An overactive thyroid, too much thyroid medicine, pregnancy, and birth control pills.
+l: An underactive thyroid, or low protein in the blood.
+H: @thyroid
+L: @thyroid
+s: ml:thyroxine-t4-test
+
+= ft3 | Free T3 | Thyroid | free t3 ft3; free triiodothyronine ft3
+w: The part of T3 that is free to work.
+y: It is read with TSH, mainly for an overactive thyroid.
+h: An overactive thyroid, or too much thyroid medicine.
+l: Acute illness, little food, or an underactive thyroid.
+H: @thyroid
+L: @thyroid
+s: ml:triiodothyronine-t3-tests
+
+= ft4 | Free T4 | Thyroid | free t4 ft4; free thyroxine ft4
+w: The part of T4 that is free to work.
+y: It is read with TSH to see how the thyroid works.
+h: An overactive thyroid, or too much thyroid medicine.
+l: An underactive thyroid, or more rarely a problem in the pituitary gland.
+H: @thyroid
+L: @thyroid
+s: ml:thyroxine-t4-test
+
+= tpo | Anti-TPO antibodies | Thyroid | anti tpo; tpo antibodies; anti thyroid peroxidase antibody; thyroid peroxidase antibodies; anti tpo antibody; atpo; anti thyroid peroxidase; anti tpo antibodies; thyroid peroxidase antibody; amc anti microsomal antibody; anti microsomal antibody
+w: Antibodies that attack the thyroid gland by mistake.
+y: To find out why the thyroid is slow or fast.
+h: An immune condition of the thyroid. Some healthy people have a raised level too.
+l: Low or negative is normal.
+H: The antibodies need no treatment by themselves. Have TSH checked regularly, for example once a year, and before or early in a pregnancy.
+L: Nothing to do. Low is normal.
+s: ml:thyroid-antibody-tests
+
+= atg | Anti-thyroglobulin antibodies | Thyroid | anti thyroglobulin; anti thyroglobulin antibody; thyroglobulin antibodies; anti tg; atg; anti thyroglobulin antibodies; anti tg antibody
+w: Antibodies against a protein of the thyroid gland.
+y: It is read with anti-TPO.
+h: An immune condition of the thyroid. Some healthy people have a raised level too.
+l: Low or negative is normal.
+H: Have TSH checked regularly. The antibodies need no treatment by themselves.
+L: Nothing to do. Low is normal.
+s: ml:thyroid-antibody-tests
+
+= trab | TSH receptor antibodies | Thyroid | tsh receptor antibody; trab; tsh receptor antibodies; tsi; anti tsh receptor antibody; thyroid stimulating immunoglobulin
+w: Antibodies that push the thyroid gland to work too hard.
+y: To find the reason for an overactive thyroid.
+h: Graves disease, an immune condition that makes the thyroid overactive.
+l: Low or negative is normal.
+H: Show it to a doctor soon, sooner if you are pregnant.
+L: Nothing to do. Low is normal.
+s: ml:thyroid-antibody-tests
+
+= b12 | Vitamin B12 | Vitamins and iron | vitamin b12 serum; vitamin b 12 cyanocobalamin
+w: A vitamin for the nerves and for making blood.
+y: To look into tiredness, tingling, memory trouble or anaemia.
+h: B12 tablets or injections. More rarely liver or kidney disease or blood conditions.
+l: Little or no food from animals, long use of metformin or acidity tablets, stomach problems, and older age.
+H: If you take B12, this is expected. If you do not, show it to a doctor.
+L: @b12
+d: See a doctor soon for tingling or numb feet, trouble walking, or memory trouble. Nerve damage can stay if treatment starts late.
+i: Low B12 is very common in India, above all in vegetarians. Milk, curd and paneer help, but often are not enough to correct a low level. Homocysteine often rises when B12 is low.
+s: ml:vitamin-b-test b12india nin
+
+= folate | Folate (vitamin B9) | Vitamins and iron | folate; folic acid; vitamin b9; serum folate; folic acid serum; serum folic acid; folate serum; vitamin b9 folic acid
+w: A B vitamin for making blood and new cells.
+y: To look into anaemia, and before and during pregnancy.
+h: Folic acid tablets or fortified food.
+l: Few green vegetables and dals, food cooked for very long, alcohol, pregnancy, and some medicines.
+H: Usually harmless. Make sure B12 has been checked, because folic acid can hide a lack of B12.
+L: @folate
+i: Women who plan a baby should ask a doctor about folic acid before they become pregnant.
+s: ml:vitamin-b-test nin
+
+= vitd | Vitamin D (25-OH) | Vitamins and iron | vitamin d 25 oh vitamin d; vitamin d 25 oh; 25 oh vitamin d total; vitamin d 25 hydroxy total; vitamin d total 25 hydroxy; vit d 25 oh; 25 hydroxyvitamin d; 25 oh cholecalciferol
+w: The vitamin that helps your body use calcium. Your skin makes it in sunlight.
+y: To check bones, muscles and tiredness.
+h: Too many high-dose tablets, sachets or injections.
+l: Little sun on the skin, darker skin, covered clothes, polluted air, little of it in food, extra weight, and some liver, kidney or gut conditions.
+H: Stop vitamin D that no doctor has prescribed, and ask to have calcium checked.
+L: Spend regular time in the sun with arms and face uncovered; darker skin needs longer. Food has little: egg yolk, oily fish, and milk or oil with the blue +F (fortified) logo. Most people with a low level need a supplement, so ask a doctor for the right dose and length.
+i: Low vitamin D is found in most people tested in India, even with all the sun. Do not take weekly high-dose sachets for months without a check, because too much is harmful.
+s: ml:vitamin-d-test vitdindia
+
+= vita | Vitamin A | Vitamins and iron | vitamin a; retinol; vitamin a retinol; serum retinol; serum vitamin a
+w: A vitamin for the eyes, the skin and the body's defence.
+y: To look into poor night sight or trouble absorbing fat.
+h: Too many supplements.
+l: Little food with vitamin A, trouble absorbing fat, and liver disease.
+H: Stop supplements that no doctor has prescribed. Too much is harmful, above all in pregnancy.
+L: Good sources are carrots, orange pumpkin, papaya, mango, green leafy vegetables, milk and eggs.
+d: See an eye doctor soon if you see badly in the dark.
+s: mltop:vitamina.html nin
+
+= vite | Vitamin E | Vitamins and iron | vitamin e; tocopherol; alpha tocopherol; vitamin e tocopherol; serum vitamin e
+w: A vitamin that protects the cells.
+y: To look into trouble absorbing fat or nerve problems.
+h: Too many supplements.
+l: Trouble absorbing fat. It is rare in healthy people.
+H: Stop supplements that no doctor has prescribed. Too much can cause bleeding.
+L: Good sources are sunflower seeds, almonds, peanuts and vegetable oils. Ask your doctor why it is low.
+s: ml:vitamin-e-tocopherol-test
+
+= zinc | Zinc | Vitamins and iron | zinc; serum zinc; zinc serum
+w: A mineral for healing, the skin, taste and the body's defence.
+y: To look into slow healing, hair fall or poor growth.
+h: Supplements, or a rubber stopper on the blood tube.
+l: Mostly plant food with much phytate, long-lasting loose motions, alcohol, and a few medicines.
+H: Stop zinc supplements that no doctor has prescribed.
+L: Good sources are dals, chana, nuts, seeds, whole grains, milk, eggs and meat. Soaked, sprouted and fermented foods such as sprouts, idli and dosa give more zinc to the body.
+s: mltop:minerals.html nin
+
+= copper | Copper | Vitamins and iron | copper; serum copper; copper serum
+w: A mineral for blood, nerves and energy.
+y: To look into rare copper conditions, together with ceruloplasmin.
+h: Inflammation, pregnancy, birth control pills, and liver disease.
+l: Too much zinc, trouble absorbing food, and Wilson disease, a rare inherited condition.
+H: @repeat
+L: @repeat
+s: ml:ceruloplasmin-test
+
+= selenium | Selenium | Vitamins and iron | selenium; serum selenium
+w: A mineral the body needs in tiny amounts, for the thyroid and cell protection.
+y: It is part of some large health packages.
+h: Supplements, or food grown on selenium-rich soil.
+l: Poor food intake or trouble absorbing food.
+H: Stop supplements that no doctor has prescribed.
+L: Nuts, whole grains, eggs, fish and dals have selenium. Do not take high-dose tablets without advice.
+i: Some areas of Punjab have soil with very much selenium.
+s: mltop:minerals.html
+
+= fe | Iron | Vitamins and iron | iron serum fe
+w: The iron moving in your blood right now.
+y: It is read with ferritin and TIBC to look for low iron.
+h: Iron tablets taken before the test, many blood transfusions, and conditions that store too much iron.
+l: Little iron in food, heavy periods or other blood loss, pregnancy, worms, and inflammation or infection.
+H: If you took an iron tablet before the test, ask whether to repeat it. Do not take more iron without advice.
+L: @iron
+i: This number changes from hour to hour. Ferritin shows your iron stores better.
+s: ml:iron-tests nin
+
+= tibc | TIBC | Vitamins and iron | serum total iron binding capacity tibc; serum total iron binding capicity tibc; total iron binding capacity tibc
+w: How much iron your blood could carry if it were full.
+y: It is read with iron and ferritin.
+h: Low iron stores, pregnancy, and birth control pills.
+l: Inflammation, liver disease, poor nutrition, and too much iron.
+H: @iron
+L: Read it with ferritin and iron. Ask your doctor what fits.
+s: ml:iron-tests nin
+
+= uibc | UIBC | Vitamins and iron |
+w: The free places for iron in your blood that are still empty.
+y: It is read with iron and TIBC.
+h: Low iron stores.
+l: Too much iron, or inflammation.
+H: @iron
+L: Read it with ferritin and iron. Ask your doctor what fits.
+s: ml:iron-tests nin
+
+= tsat | Transferrin saturation | Vitamins and iron |
+w: How full your blood's iron carriers are, in percent.
+y: To tell low iron from too much iron.
+h: Iron tablets, many transfusions, and conditions that store too much iron.
+l: Low iron, or long-lasting inflammation.
+H: Do not take iron without advice. Ask to have ferritin checked.
+L: @iron
+s: ml:iron-tests nin
+
+= transferrin | Transferrin | Vitamins and iron | transferrin; serum transferrin; transferrin serum
+w: The protein that carries iron in your blood.
+y: It is read with iron and ferritin.
+h: Low iron stores, pregnancy, and birth control pills.
+l: Inflammation, liver disease, and poor nutrition.
+H: @iron
+L: Read it with ferritin and albumin. Ask your doctor what fits.
+s: ml:iron-tests nin
+
+= ferr | Ferritin | Vitamins and iron |
+w: The protein that stores iron. It shows how much iron you have in reserve.
+y: The best single test for low iron.
+h: Infection or inflammation, fatty liver, alcohol, many transfusions, and conditions that store too much iron.
+l: Low iron stores, from food low in iron, heavy periods, pregnancy or other blood loss.
+H: Do not take iron without advice. Ask your doctor to check CRP and the liver.
+L: @iron
+i: Ferritin rises with any infection or inflammation, so a "normal" result during illness can hide low iron.
+s: ml:ferritin-blood-test nin
+
+= hcy | Homocysteine | Vitamins and iron |
+w: A substance that B12, folate and vitamin B6 normally clear from the blood.
+y: To look for a hidden lack of B12 or folate.
+h: Low B12, folate or B6, kidneys that work less well, an underactive thyroid, smoking, much tea or coffee, and family traits.
+l: Usually no meaning.
+H: Ask to have B12 and folate checked, because a lack of them is the most common reason and can be treated. @b12
+L: Nothing to do for this number alone.
+i: High homocysteine is common in Indian vegetarians and usually comes from low B12. It falls when B12 is corrected.
+s: ml:homocysteine-test b12india
+
+= amyl | Amylase | Pancreas enzymes |
+w: An enzyme that digests starch. It comes from the pancreas and the spit glands.
+y: To look into strong belly pain.
+h: An inflamed pancreas, gallstones, swollen spit glands as in mumps, alcohol, and kidneys that work less well.
+l: Usually no meaning. It can be low in long-standing pancreas disease or diabetes.
+H: Avoid alcohol and show the result to a doctor. Lipase is more exact for the pancreas.
+L: Nothing to do for this number alone.
+d: Go to a hospital for strong pain in the upper belly that goes to the back, with vomiting.
+s: ml:amylase-test
+
+= lipase | Lipase | Pancreas enzymes |
+w: An enzyme from the pancreas that digests fat.
+y: The best blood test for a sudden inflammation of the pancreas.
+h: An inflamed pancreas, gallstones, alcohol, very high triglycerides, and kidneys that work less well.
+l: Usually no meaning. It can be low in long-standing pancreas disease.
+H: Avoid alcohol and show the result to a doctor.
+L: Nothing to do for this number alone.
+d: Go to a hospital for strong pain in the upper belly that goes to the back, with vomiting.
+s: ml:lipase-tests
+
+= crp | C-reactive protein (CRP) | Inflammation | hs crp high sensitivity c reactive protein; high sensitive crp; hscrp; hs crp high sensitivity; c reactive protein high sensitivity; c reactive protein quantitative; crp quantitative
+w: A protein the liver makes when there is inflammation. The hs-CRP test measures very small amounts.
+y: CRP is used to follow infections. hs-CRP helps to judge heart risk.
+h: A cold or any infection, injury, arthritis, gum disease, smoking, extra weight, and poor sleep.
+l: Low is good.
+H: If you had a cold, fever or injury in the last weeks, repeat the test later. For the long run, not smoking, daily walking and less waist fat bring it down.
+L: Nothing to do. Low is good.
+d: High CRP with fever or feeling very ill needs a doctor soon.
+s: ml:c-reactive-protein-crp-test
+
+= rf | Rheumatoid factor | Inflammation | rheumatoid factor quantitative; ra factor quantitative; ra test
+w: An antibody that is often found in rheumatoid arthritis.
+y: To look into joint pain and swelling.
+h: Rheumatoid arthritis, other immune conditions, long infections such as tuberculosis or hepatitis, and older age.
+l: Low or negative is normal.
+H: A raised result alone does not mean arthritis. Tell a doctor about painful or swollen joints and morning stiffness, and ask about the anti-CCP test.
+L: Nothing to do. Low is normal.
+s: ml:rheumatoid-factor-rf-test
+
+= ccp | Anti-CCP antibodies | Inflammation | anti ccp; ccp antibody; anti cyclic citrullinated peptide; anti ccp antibody; accp; anti ccp antibodies; anti cyclic citrullinated peptide antibody; anti ccp accp
+w: An antibody that fits rheumatoid arthritis more closely than rheumatoid factor.
+y: To look into joint pain early.
+h: Rheumatoid arthritis, sometimes years before the joints hurt. Smoking makes it more likely.
+l: Low or negative is normal.
+H: See a doctor, best a joint specialist (rheumatologist). Early treatment protects the joints. Stop smoking.
+L: Nothing to do. Low is normal.
+s: ml:ccp-antibody-test
+
+= ana | ANA | Inflammation | ana; antinuclear antibody; anti nuclear antibody; antinuclear antibodies; anti nuclear antibodies; ana test; ana by ifa; anti nuclear antibody ana; ana elisa
+w: Antibodies against the core of your own cells.
+y: To look for immune conditions such as lupus.
+h: Lupus and other immune conditions, some medicines and infections. Many healthy people have a weak positive result.
+l: Low or negative is normal.
+H: @pos
+L: Nothing to do. Negative is normal.
+s: ml:ana-antinuclear-antibody-test
+
+= aso | ASO titre | Inflammation | aso; anti streptolysin o; aso titre; aso titer; antistreptolysin o; anti streptolysin o aso; aslo; anti streptolysin o titre; aso quantitative
+w: Antibodies against a throat germ called streptococcus.
+y: To look for a recent throat infection when there is fever with joint pain.
+h: A streptococcus infection in the last weeks or months.
+l: Low is normal.
+H: It shows a past infection, not an illness by itself. See a doctor if there is joint pain, fever or breathlessness.
+L: Nothing to do. Low is normal.
+i: Rheumatic fever still occurs in India and can harm the heart valves of children and young people. A sore throat with fever should be seen by a doctor.
+s: mltop:streptococcalinfections.html
+
+= procal | Procalcitonin | Inflammation | procalcitonin; pct procalcitonin; serum procalcitonin; procalcitonin pct
+w: A substance that rises strongly in serious bacterial infections.
+y: Mostly used in hospitals to look for a severe infection.
+h: A serious bacterial infection, large injuries or burns, and surgery.
+l: Low is normal.
+H: Show it to a doctor today.
+L: Nothing to do. Low is normal.
+d: Go to a hospital for fever with confusion, fast breathing or great weakness.
+s: ml:procalcitonin-test
+
+= ige | Total IgE | Inflammation | ige; total ige; immunoglobulin e; ige total; serum ige; immunoglobulin e ige; ige total antibody; total ige serum
+w: The antibody of allergies.
+y: To look for an allergy or a worm infection.
+h: Allergies, asthma, eczema, and worms.
+l: Low is normal.
+H: It does not show what you are allergic to. Tell your doctor when and where you sneeze, wheeze or itch. A stool test may be useful.
+L: Nothing to do. Low is normal.
+i: Levels run higher in India because worms and dust allergies are common.
+s: ml:allergy-blood-test
+
+= c3 | Complement C3 | Inflammation | c3; complement c3; c3 complement; serum c3; complement 3
+w: A protein of the immune system.
+y: To follow immune conditions such as lupus, and some kidney conditions.
+h: Inflammation or infection.
+l: Active immune conditions, some kidney or liver conditions.
+H: @repeat
+L: Show it to a doctor soon, together with a urine test.
+s: ml:complement-blood-test
+
+= c4 | Complement C4 | Inflammation | c4; complement c4; c4 complement; serum c4; complement 4
+w: A protein of the immune system.
+y: To follow immune conditions, and in families with sudden swelling of the face or throat.
+h: Inflammation or infection.
+l: Active immune conditions, liver disease, and a rare inherited swelling condition.
+H: @repeat
+L: Show it to a doctor soon.
+s: ml:complement-blood-test
+
+= il6 | Interleukin-6 | Inflammation | interleukin 6; il 6; il6; interleukin 6 il 6
+w: A messenger that starts inflammation.
+y: Used in hospitals during severe infections.
+h: Infection, inflammation, injury, and surgery.
+l: Low is normal.
+H: Show it to a doctor soon, sooner if you have fever or are breathless.
+L: Nothing to do. Low is normal.
+s: ml:c-reactive-protein-crp-test
+
+= hlab27 | HLA-B27 | Inflammation | hla b27; hla b 27; hlab27; hla b27 pcr; hla b27 flow cytometry
+w: A marker on cells that you inherit.
+y: To look into long-lasting back pain with morning stiffness.
+h: A positive result is a family trait. Most people who have it never get ill.
+l: Negative is the usual result.
+H: Tell a doctor if you have back pain that is worse in the morning and better with movement.
+L: Nothing to do.
+s: mltop:ency/article/003551.htm
+
+= tropi | Troponin I | Heart and muscle | troponin i; troponin; high sensitivity troponin i; hs troponin i; trop i; troponin i high sensitive; cardiac troponin i; hs trop i
+w: A protein from heart muscle.
+y: To look for a heart attack.
+h: A heart attack or other strain on the heart, kidney disease, and severe infection.
+l: Low is normal.
+H: Go to a hospital now if this result is new.
+L: Low is normal. If chest pain is still there, go to a hospital anyway, because the value can rise later.
+d: Chest pain, pain in the arm or jaw, sweating or breathlessness: call 108 or 112 or go to a hospital at once.
+s: ml:troponin-test
+
+= tropt | Troponin T | Heart and muscle | troponin t; high sensitivity troponin t; hs troponin t; trop t; troponin t high sensitive; cardiac troponin t; hs trop t
+w: A protein from heart muscle.
+y: To look for a heart attack.
+h: A heart attack or other strain on the heart, kidney disease, and severe infection.
+l: Low is normal.
+H: Go to a hospital now if this result is new.
+L: Low is normal. If chest pain is still there, go to a hospital anyway, because the value can rise later.
+d: Chest pain, pain in the arm or jaw, sweating or breathlessness: call 108 or 112 or go to a hospital at once.
+s: ml:troponin-test
+
+= ck | Creatine kinase (CPK) | Heart and muscle | creatine kinase; cpk; ck; creatine phosphokinase; cpk total; ck total; ck nac; creatine kinase total; creatine phosphokinase cpk; creatine phospho kinase
+w: An enzyme from the muscles.
+y: To look into muscle pain or weakness.
+h: Hard exercise, an injection into a muscle, a fall, cholesterol medicine (statins), and an underactive thyroid.
+l: Usually no meaning.
+H: Rest from hard exercise for a few days and ask whether to repeat it. Tell your doctor if you take a statin, but do not stop it on your own.
+L: Nothing to do for this number alone.
+d: Go to a hospital for strong muscle pain with dark, cola-coloured urine.
+s: ml:creatine-kinase-test
+
+= ckmb | CK-MB | Heart and muscle | ck mb; ckmb; creatine kinase mb; cpk mb; ck mb mass; creatine kinase mb ck mb
+w: The part of creatine kinase that comes mostly from the heart.
+y: To look for heart muscle damage.
+h: Heart muscle damage, or large muscle injury.
+l: Low is normal.
+H: Show it to a doctor today.
+L: Nothing to do. Low is normal.
+d: Chest pain, pain in the arm or jaw, sweating or breathlessness: call 108 or 112 or go to a hospital at once.
+s: ml:creatine-kinase-test
+
+= bnp | BNP | Heart and muscle | bnp; b type natriuretic peptide; brain natriuretic peptide; bnp brain natriuretic peptide
+w: A hormone the heart makes when it is stretched.
+y: To look into breathlessness and swollen feet.
+h: A weak or strained heart, kidney disease, and older age.
+l: Low is normal and makes heart failure unlikely.
+H: Show it to a doctor soon. Keep salt low.
+L: Nothing to do. Low is normal.
+d: Go to a hospital if you are breathless at rest or cannot lie flat.
+s: ml:natriuretic-peptide-tests-bnp-nt-probnp
+
+= ntprobnp | NT-proBNP | Heart and muscle | nt probnp; nt pro bnp; ntprobnp; n terminal pro bnp; n terminal pro brain natriuretic peptide
+w: A piece of a hormone the heart makes when it is stretched.
+y: To look into breathlessness and swollen feet.
+h: A weak or strained heart, kidney disease, and older age.
+l: Low is normal and makes heart failure unlikely.
+H: Show it to a doctor soon. Keep salt low.
+L: Nothing to do. Low is normal.
+d: Go to a hospital if you are breathless at rest or cannot lie flat.
+s: ml:natriuretic-peptide-tests-bnp-nt-probnp
+
+= ldh | LDH | Heart and muscle | ldh; lactate dehydrogenase; lactate dehydrogenase ldh; serum ldh; ldh total; lactic dehydrogenase
+w: An enzyme found in almost every cell. It leaks out when cells are damaged.
+y: A general sign, used to follow several conditions.
+h: Red cells that broke in the tube, hard exercise, anaemia from low B12, liver or lung disease, and some cancers.
+l: Usually no meaning.
+H: @repeat
+L: Nothing to do for this number alone.
+s: ml:lactate-dehydrogenase-ldh-test
+
+= testo | Total testosterone | Hormones | testosterone total serum
+w: The main male hormone. Women have a small amount too.
+y: To look into low desire, tiredness, fertility, or PCOS and extra hair in women.
+h: Testosterone or body-building products, a morning sample in a young man, and in women PCOS or an adrenal gland condition.
+l: A sample taken late in the day, extra weight, poor sleep, illness, older age, and problems of the testicles or the pituitary gland.
+H: Tell your doctor about any gym supplement or injection. If you take none, ask whether to repeat it.
+L: Repeat it with a morning sample before 10 am. Sleep, weight loss and exercise help. Do not take testosterone without a doctor, because it can stop the making of sperm.
+i: Some gym powders and "herbal boosters" sold in India contain hidden steroids.
+s: ml:testosterone-levels-test
+
+= ftesto | Free testosterone | Hormones | free testosterone; testosterone free; free testosterone serum
+w: The small part of testosterone that is free to work.
+y: Useful when total testosterone and symptoms do not fit together.
+h: The same things that raise testosterone, or low SHBG.
+l: The same things that lower testosterone, or high SHBG.
+H: @hormone
+L: @hormone
+s: ml:testosterone-levels-test
+
+= lh | LH | Hormones | lh; luteinizing hormone; luteinising hormone; luteinizing hormone lh; leutinizing hormone; serum lh
+w: A brain signal that controls the ovaries and the testicles.
+y: To look into periods, fertility, PCOS or puberty.
+h: The middle of the cycle (ovulation), menopause, PCOS, or ovaries or testicles that work less well.
+l: Stress, low weight, much exercise, or a pituitary gland problem.
+H: @hormone
+L: @hormone
+s: ml:luteinizing-hormone-lh-levels-test
+
+= fsh | FSH | Hormones | fsh; follicle stimulating hormone; follicle stimulating hormone fsh; serum fsh
+w: A brain signal that makes eggs and sperm grow.
+y: To look into fertility, periods, menopause or puberty.
+h: Menopause, few eggs left, or testicles that work less well.
+l: Stress, low weight, pregnancy, or a pituitary gland problem.
+H: @hormone
+L: @hormone
+s: ml:follicle-stimulating-hormone-fsh-levels-test
+
+= prl | Prolactin | Hormones | prolactin; serum prolactin; prolactin serum; prl; prolactin prl
+w: The hormone that makes breast milk.
+y: To look into missed periods, milk from the breast or fertility.
+h: Pregnancy, breastfeeding, stress, poor sleep, some medicines for the stomach or the mind, an underactive thyroid, and a small growth in the pituitary gland, which is usually harmless.
+l: Usually no meaning.
+H: Repeat it in the morning, rested, some hours after waking. Tell your doctor about all medicines and have TSH checked.
+L: Nothing to do for this number alone.
+d: See a doctor soon for headaches with trouble seeing.
+s: ml:prolactin-levels
+
+= e2 | Estradiol (E2) | Hormones | estradiol; oestradiol; e2; estradiol e2; serum estradiol; oestradiol e2
+w: The main female hormone. Men have a small amount too.
+y: To look into periods, fertility or menopause.
+h: The middle of the cycle, pregnancy, hormone medicine, and extra weight.
+l: Menopause, low weight, much exercise, or ovaries that work less well.
+H: @hormone
+L: @hormone
+s: ml:estrogen-levels-test
+
+= prog | Progesterone | Hormones | progesterone; serum progesterone; progesterone serum
+w: The hormone that prepares the womb for a baby.
+y: To see whether an egg was released, and to follow early pregnancy.
+h: The second half of the cycle, pregnancy, and hormone medicine.
+l: No egg was released this month, the first half of the cycle, or menopause.
+H: @hormone
+L: @hormone
+s: ml:progesterone-test
+
+= dheas | DHEA-S | Hormones | dhea s; dheas; dhea sulphate; dhea sulfate; dehydroepiandrosterone sulphate; dehydroepiandrosterone sulfate; dheas dehydroepiandrosterone sulphate; dhea
+w: A hormone from the adrenal glands, which sit on top of the kidneys.
+y: To look into extra hair, acne or missed periods.
+h: PCOS, an adrenal gland condition, and supplements.
+l: Older age, steroid medicine, and adrenal glands that work less well.
+H: @hormone
+L: @hormone
+s: ml:dhea-sulfate-test
+
+= ohp17 | 17-OH progesterone | Hormones | 17 oh progesterone; 17 hydroxyprogesterone; 17 ohp; 17 hydroxy progesterone; 17 alpha hydroxyprogesterone
+w: A building block of adrenal hormones.
+y: To look for an inherited adrenal gland condition in babies and in women with extra hair.
+h: An inherited adrenal gland condition, pregnancy, and the second half of the cycle.
+l: Usually no meaning.
+H: @hormone
+L: Nothing to do for this number alone.
+s: ml:17-hydroxyprogesterone
+
+= cortisol | Cortisol | Hormones | cortisol; serum cortisol; cortisol morning; cortisol am; cortisol serum; cortisol 8 am; morning cortisol; cortisol pm; cortisol evening
+w: The stress hormone. It is highest in the morning.
+y: To check the adrenal glands.
+h: Stress, illness, poor sleep, steroid medicine, pregnancy or birth control pills, and rarely Cushing syndrome.
+l: Long use of steroid medicine, or adrenal glands that work less well.
+H: @hormone
+L: Do not stop steroid tablets, creams or inhalers suddenly. Show the result to a doctor soon.
+d: Go to a hospital for great weakness with vomiting and low blood pressure.
+i: Some fairness creams and herbal joint-pain powders sold in India contain hidden steroids, which can disturb this test.
+s: ml:cortisol-test
+
+= amh | AMH | Hormones | amh; anti mullerian hormone; anti mullerian hormone amh; antimullerian hormone; mullerian inhibiting substance
+w: A hormone from the small egg sacs in the ovaries.
+y: It gives a rough idea of how many eggs are left.
+h: PCOS, or simply many eggs.
+l: Fewer eggs left, as happens with age, or after surgery or chemotherapy.
+H: @hormone
+L: AMH counts eggs, it does not say whether you can become pregnant. If you plan a baby, talk to a doctor early.
+s: ml:anti-mullerian-hormone-test
+
+= pth | Parathyroid hormone (PTH) | Hormones | pth; parathyroid hormone; intact pth; ipth; parathyroid hormone intact; pth intact; parathormone; intact parathyroid hormone
+w: A hormone that keeps calcium steady.
+y: It is read with calcium and vitamin D.
+h: Low vitamin D, low calcium, kidney disease, and overactive parathyroid glands.
+l: High calcium from another reason, low magnesium, or parathyroid glands that work less well, as after neck surgery.
+H: Ask to have calcium and vitamin D checked together. Low vitamin D is a very common reason in India.
+L: Show it to a doctor together with calcium.
+s: ml:parathyroid-hormone-pth-test vitdindia
+
+= shbg | SHBG | Hormones | shbg; sex hormone binding globulin; sex hormone binding globulin shbg
+w: The protein that carries sex hormones in the blood.
+y: It helps to read a testosterone result.
+h: An overactive thyroid, liver disease, birth control pills, pregnancy, and older age in men.
+l: Extra weight, insulin resistance, PCOS, an underactive thyroid, and steroid medicine.
+H: @hormone
+L: @sugar
+s: ml:shbg-blood-test
+
+= igf1 | IGF-1 | Hormones | igf 1; insulin like growth factor 1; igf1; somatomedin c; igf 1 somatomedin c; insulin like growth factor i
+w: A hormone that shows how much growth hormone works in the body.
+y: To look into growth in children, or growing hands and feet in adults.
+h: Too much growth hormone, puberty, and pregnancy.
+l: Too little growth hormone, poor food intake, and liver disease.
+H: @hormone
+L: @hormone
+s: ml:igf-1-insulin-like-growth-factor-1-test
+
+= gh | Growth hormone | Hormones | growth hormone; human growth hormone; hgh; gh; growth hormone hgh; growth hormone fasting; serum growth hormone
+w: The hormone that makes children grow and keeps muscles strong.
+y: To look into growth. One single value says little, because it comes in short bursts.
+h: A burst just before the sample, exercise, sleep, or a pituitary gland growth.
+l: The time between bursts, which is normal, or a pituitary gland problem.
+H: @hormone
+L: @hormone
+s: ml:growth-hormone-tests
+
+= hcg | Beta hCG | Hormones | beta hcg; hcg; b hcg; human chorionic gonadotropin; beta hcg total; total beta hcg; hcg beta; beta hcg quantitative; serum beta hcg
+w: The pregnancy hormone.
+y: To confirm and follow a pregnancy.
+h: Pregnancy, twins, a recent miscarriage, and rarely some tumours.
+l: Not pregnant, or a pregnancy that is earlier than thought.
+H: See a doctor to confirm the pregnancy with a scan.
+L: If your period is late, repeat the test after two or three days.
+d: Go to a hospital for belly pain or bleeding in early pregnancy.
+s: ml:pregnancy-test
+
+= psa | PSA | Tumour markers | psa; prostate specific antigen; psa total; total psa; prostate specific antigen psa; prostate specific antigen total; psa total prostate specific antigen
+w: A protein from the prostate gland in men.
+y: To check the prostate.
+h: An enlarged prostate, which is common with age, a urine or prostate infection, recent cycling, sex or a catheter, and prostate cancer.
+l: Low is normal.
+H: @marker
+L: Nothing to do. Low is normal.
+s: ml:prostate-specific-antigen-psa-test
+
+= fpsa | Free PSA | Tumour markers | free psa; psa free; free psa ratio; free total psa ratio; psa free total ratio; percent free psa; free psa total psa ratio
+w: The part of PSA that is free in the blood.
+y: It helps to read a PSA that is a little raised.
+h: A higher share of free PSA usually fits a harmless enlargement.
+l: A lower share of free PSA needs a closer look by a doctor.
+H: Read it with the total PSA.
+L: @marker
+s: ml:prostate-specific-antigen-psa-test
+
+= cea | CEA | Tumour markers | cea; carcinoembryonic antigen; carcino embryonic antigen; carcino embryonic antigen cea; carcinoembryonic antigen cea; cea carcinoembryonic antigen
+w: A protein that is used to follow some cancers during treatment.
+y: Mostly to see whether a known cancer responds to treatment. It is not a good test for healthy people.
+h: Smoking, liver disease, inflamed gut or stomach, a chest infection, and some cancers.
+l: Low is normal.
+H: @marker
+L: Nothing to do. Low is normal.
+i: Large health packages in India often include it. Smokers and tobacco users have a higher normal level.
+s: ml:cea-test
+
+= ca199 | CA 19-9 | Tumour markers | ca 19 9; ca 19 9 carbohydrate antigen; ca19 9; carbohydrate antigen 19 9; cancer antigen 19 9; ca199
+w: A substance that is used to follow some cancers of the pancreas and bile ducts during treatment.
+y: Mostly to see whether a known cancer responds to treatment. It is not a good test for healthy people.
+h: Gallstones, blocked bile ducts, an inflamed pancreas, liver disease, diabetes, and some cancers.
+l: Low is normal. Some people never make it.
+H: @marker
+L: Nothing to do. Low is normal.
+s: ml:ca-19-9-blood-test-pancreatic-cancer
+
+= ca125 | CA 125 | Tumour markers | ca 125; ca125; cancer antigen 125; carbohydrate antigen 125; ca 125 cancer antigen
+w: A protein that is used to follow ovarian cancer during treatment.
+y: Mostly to see whether treatment works. It is not a good test for healthy women.
+h: Periods, endometriosis, fibroids, pregnancy, fluid in the belly, tuberculosis, and ovarian cancer.
+l: Low is normal.
+H: @marker
+L: Nothing to do. Low is normal.
+d: See a doctor for a bloated belly, pelvic pain or feeling full quickly that lasts more than two or three weeks.
+i: Tuberculosis in the belly can raise it strongly, which matters in India.
+s: ml:ca-125-blood-test-ovarian-cancer
+
+= ca153 | CA 15-3 | Tumour markers | ca 15 3; ca15 3; cancer antigen 15 3; carbohydrate antigen 15 3; ca153
+w: A protein that is used to follow breast cancer during treatment.
+y: Mostly to see whether treatment works. It does not replace a breast check or a mammogram.
+h: Harmless breast conditions, liver disease, pregnancy, and breast cancer.
+l: Low is normal.
+H: @marker
+L: Nothing to do. Low is normal.
+s: ml:tumor-marker-tests
+
+= afp | Alpha-fetoprotein (AFP) | Tumour markers | afp; alpha fetoprotein; alfa fetoprotein; alpha feto protein; alpha fetoprotein afp; alpha feto protein afp
+w: A protein made by an unborn baby, and by the liver in some conditions.
+y: Used in pregnancy checks, and to follow some liver conditions.
+h: Pregnancy, hepatitis, a scarred liver, and some cancers of the liver or testicles.
+l: Low is normal when you are not pregnant.
+H: @marker
+L: If you are pregnant, ask your doctor. Otherwise low is normal.
+s: ml:alpha-fetoprotein-afp-test
+
+= hbsag | HBsAg (hepatitis B) | Infections | hbsag; hepatitis b surface antigen; hbs ag; australia antigen; hepatitis b surface antigen hbsag; hbsag hepatitis b surface antigen; hbsag rapid
+w: A piece of the hepatitis B virus.
+y: To find a hepatitis B infection. It is often done before surgery and in pregnancy.
+h: A positive (reactive) result can mean a hepatitis B infection, new or old. A recent vaccine can also turn it positive for some days.
+l: Negative (non reactive) is the usual result.
+H: @pos Do not share razors or needles, and ask your family to be tested and vaccinated.
+L: If you were never vaccinated, ask about the hepatitis B vaccine.
+i: Many people in India carry hepatitis B without knowing. It can be controlled with medicine, and government hospitals treat it under the National Viral Hepatitis Control Program.
+s: ml:hepatitis-testing
+
+= antihbs | Anti-HBs (hepatitis B protection) | Infections | anti hbs; hbsab; hepatitis b surface antibody; anti hbs antibody; anti hbs titre; anti hbs titer; hepatitis b surface antibody anti hbs
+w: The antibody that protects you from hepatitis B.
+y: To see whether the vaccine worked.
+h: Good. It shows protection from the vaccine or a past infection.
+l: Little or no protection.
+H: Nothing to do.
+L: Ask your doctor about a vaccine or a booster.
+s: ml:hepatitis-testing
+
+= hcv | Hepatitis C antibody | Infections | hcv; anti hcv; hepatitis c antibody; hcv antibody; hepatitis c virus antibody; anti hcv antibody; hepatitis c; hcv rapid; hepatitis c virus; anti hcv antibodies
+w: Antibodies against the hepatitis C virus.
+y: To find a hepatitis C infection.
+h: A positive (reactive) result means contact with the virus at some time. It may already be gone.
+l: Negative (non reactive) is the usual result.
+H: Ask for the HCV RNA test, which shows whether the virus is still there. Tablets can cure hepatitis C in most people, and government hospitals treat it.
+L: Nothing to do.
+s: ml:hepatitis-testing
+
+= hav | Hepatitis A antibody (IgM) | Infections | hepatitis a igm; anti hav igm; hav igm; hepatitis a antibody; hepatitis a virus igm; hepatitis a virus antibody igm
+w: Antibodies made early in a hepatitis A infection.
+y: To find the reason for jaundice.
+h: A new hepatitis A infection.
+l: Negative is the usual result.
+H: Rest, drink enough, and avoid alcohol and self-chosen medicines. Most people get well fully.
+L: Nothing to do.
+d: Go to a hospital for sleepiness, confusion, bleeding or constant vomiting.
+i: It spreads through unsafe water and food. Boil or filter drinking water. There is a vaccine.
+s: ml:hepatitis-testing
+
+= hev | Hepatitis E antibody (IgM) | Infections | hepatitis e igm; anti hev igm; hev igm; hepatitis e antibody; hepatitis e virus igm; hepatitis e virus antibody igm
+w: Antibodies made early in a hepatitis E infection.
+y: To find the reason for jaundice.
+h: A new hepatitis E infection.
+l: Negative is the usual result.
+H: Rest, drink enough, and avoid alcohol and self-chosen medicines. Most people get well fully.
+L: Nothing to do.
+d: Pregnant women with jaundice must go to a hospital at once, because hepatitis E can be dangerous in pregnancy.
+i: Hepatitis E is a common reason for jaundice in India, above all after floods and in the rains.
+s: ml:hepatitis-testing
+
+= hiv | HIV screening | Infections | hiv; hiv 1 and 2; hiv i and ii; hiv antibody; hiv 1 2; hiv i ii; hiv screening; hiv 1 and 2 antibodies; hiv combo; hiv duo; hiv antigen antibody; hiv rapid; hiv 1 2 antibodies; hiv i and ii antibodies
+w: A test for the HIV virus or the antibodies against it.
+y: A routine check before surgery and in pregnancy, or after a risk.
+h: A reactive result needs more tests before anyone can say what it means.
+l: Negative (non reactive) is the usual result. After a very recent contact it can be too early to tell.
+H: @pos Testing, advice and treatment are free and private at government ICTC and ART centres. With treatment, people live long lives.
+L: If you had a risk in the last three months, repeat the test later.
+s: ml:hiv-screening-test
+
+= vdrl | VDRL / RPR (syphilis) | Infections | vdrl; rpr; vdrl rpr; rapid plasma reagin; syphilis; vdrl test; tpha; rpr vdrl; syphilis antibody; vdrl serum
+w: A screening test for syphilis.
+y: Often done in pregnancy, before surgery or before travel.
+h: A reactive result can come from syphilis, but also from pregnancy, other infections or immune conditions.
+l: Negative (non reactive) is the usual result.
+H: @pos Syphilis can be cured with the right medicine. Partners need a test too.
+L: Nothing to do.
+s: ml:syphilis-tests
+
+= malaria | Malaria test | Infections | malaria; malarial parasite; malaria parasite; mp; malaria antigen; malaria card test; peripheral smear for mp; malaria pf pv; plasmodium falciparum; plasmodium vivax; p falciparum; p vivax; malarial parasite smear; malaria rapid test; smear for malarial parasite; malaria antigen test
+w: A look for malaria parasites in the blood.
+y: For any fever with chills in an area with malaria.
+h: Malaria parasites were found.
+l: None were found. One negative test does not rule malaria out.
+H: See a doctor today and finish all the tablets. Tell them if you are pregnant or have G6PD deficiency.
+L: If the fever goes on, repeat the test on the next days.
+d: Go to a hospital for confusion, a fit, fast breathing, yellow eyes or very little urine.
+i: Sleep under a mosquito net and empty standing water. Malaria treatment is free at government centres.
+s: ml:malaria-tests
+
+= dengue_ns1 | Dengue NS1 antigen | Infections | dengue ns1; dengue ns1 antigen; ns1 antigen; dengue ns1 ag; ns1; dengue antigen ns1; dengue virus ns1 antigen
+w: A piece of the dengue virus. It is found in the first days of fever.
+y: To find dengue early.
+h: A positive result usually means dengue now.
+l: Negative. After about day 5 of the fever it can be negative even with dengue.
+H: Rest and drink plenty, such as ORS, coconut water and dal water. For fever use only paracetamol. Do not take aspirin, ibuprofen or diclofenac, because they can cause bleeding. Have platelets and PCV checked daily as your doctor says.
+L: If the fever goes on, ask about the dengue IgM test.
+d: Go to a hospital for strong belly pain, constant vomiting, bleeding, cold hands and feet, or great weakness. The danger is often highest when the fever goes down.
+i: Dengue peaks during and after the monsoon. The mosquito bites by day and breeds in clean standing water, such as coolers and flower pots.
+s: ml:dengue-fever-test
+
+= dengue_igm | Dengue IgM antibody | Infections | dengue igm; dengue igm antibody; dengue antibody igm; dengue fever antibody igm; dengue virus antibody igm; dengue fever igm
+w: Antibodies that appear about five days after dengue fever begins.
+y: To find dengue later in the illness.
+h: Usually dengue now or in the last weeks.
+l: Negative. In the first days it is too early for this test.
+H: Rest and drink plenty. For fever use only paracetamol, not aspirin, ibuprofen or diclofenac. Have platelets and PCV checked as your doctor says.
+L: In the first days of fever, ask about the NS1 test instead.
+d: Go to a hospital for strong belly pain, constant vomiting, bleeding, cold hands and feet, or great weakness.
+s: ml:dengue-fever-test
+
+= dengue_igg | Dengue IgG antibody | Infections | dengue igg; dengue igg antibody; dengue antibody igg; dengue fever antibody igg; dengue virus antibody igg; dengue fever igg
+w: Antibodies that stay after a dengue infection.
+y: To see whether you had dengue before.
+h: A past dengue infection, very common in Indian cities, or a second infection now.
+l: Negative. No sign of a past infection.
+H: Alone it is not a worry. If you have fever now, tell your doctor, because a second dengue infection can be more serious.
+L: Nothing to do.
+d: Go to a hospital for strong belly pain, constant vomiting, bleeding, or great weakness.
+s: ml:dengue-fever-test
+
+= chik | Chikungunya IgM | Infections | chikungunya; chikungunya igm; chikungunya antibody; chikungunya igm antibody; chikungunya virus igm; chikungunya antibody igm
+w: Antibodies against the chikungunya virus.
+y: For fever with strong joint pain.
+h: Usually chikungunya now or in the last weeks.
+l: Negative. In the first days it can be too early.
+H: Rest, drink enough, and use paracetamol for pain until dengue is ruled out. The joint pain can last for weeks.
+L: If the fever goes on, ask about dengue and malaria.
+i: The same mosquito that brings dengue spreads it. Empty standing water every week.
+s: mltop:chikungunya.html
+
+= widal | Widal test | Infections | widal; widal test; s typhi o; s typhi h; salmonella typhi o; salmonella typhi h; s paratyphi ah; s paratyphi bh; salmonella paratyphi ah; salmonella paratyphi bh; typhi o; typhi h; paratyphi a h; paratyphi b h; s paratyphi a h; s paratyphi b h; salmonella typhi o antigen; salmonella typhi h antigen; widal slide
+w: An old blood test for antibodies against typhoid germs.
+y: For a fever that lasts several days.
+h: Typhoid, but also an old infection, a typhoid vaccine or another fever.
+l: Low or negative is the usual result.
+H: Do not start antibiotics because of a single Widal test. Ask for a blood culture, which is the test that proves typhoid.
+L: If the fever goes on, a blood culture is better than another Widal test.
+d: Go to a hospital for strong belly pain, black stools, or drowsiness with fever.
+i: Many healthy people in India have a raised Widal test, so it is often wrong. Typhoid spreads through unsafe water and food, and there is a vaccine.
+s: mltop:ency/article/001332.htm
+
+= typhidot | Typhoid IgM (Typhidot) | Infections | typhidot; typhi dot; typhoid igm; typhidot igm; salmonella typhi igm; typhi dot igm; typhoid antibody igm; salmonella typhi antibody igm
+w: A quick test for antibodies against typhoid germs.
+y: For a fever that lasts several days.
+h: Typhoid is possible, but the test can also be wrong.
+l: Negative is the usual result.
+H: See a doctor and ask for a blood culture, which proves typhoid and shows which medicine works.
+L: If the fever goes on, ask for a blood culture.
+d: Go to a hospital for strong belly pain, black stools, or drowsiness with fever.
+s: mltop:ency/article/001332.htm
+
+= tbgold | TB blood test (IGRA) | Infections | tb gold; quantiferon tb gold; igra; quantiferon; tb quantiferon gold; interferon gamma release assay; tb igra; quantiferon tb gold plus
+w: It shows whether your body has met the tuberculosis germ.
+y: To look for a sleeping TB infection.
+h: Contact with TB at some time. It does not mean that you are ill with TB now.
+l: Negative is the usual result.
+H: See a doctor for a chest X-ray and, if you cough, a sputum test. Do not take TB medicine because of this test alone.
+L: If you have a long cough, see a doctor anyway.
+d: See a doctor for a cough of more than two weeks, evening fever, night sweats, weight loss or blood in the sputum.
+i: Many healthy adults in India have a positive result, because contact with TB is common. TB tests and treatment are free at government centres.
+s: ml:tuberculosis-screening
+
+= abo | Blood group (ABO) | Blood group and inherited | blood group; abo group; abo; blood grouping; abo blood group; blood group abo; blood group abo and rh typing; blood group and rh type; abo grouping; blood grouping and rh typing; abo and rh
+w: Your blood type: A, B, AB or O.
+y: Needed for a blood transfusion, surgery and pregnancy.
+h: There is no high or low. It is inherited.
+l: There is no high or low. It is inherited.
+H: Keep it on your phone and in your wallet.
+L: Keep it on your phone and in your wallet.
+i: B and O are the most common groups in India. The hospital always tests again before a transfusion.
+s: mltop:bloodtransfusionanddonation.html
+
+= rh | Rh factor | Blood group and inherited | rh; rh factor; rh type; rh typing; rh d; rh d factor; rhesus factor; rh d type; rh grouping
+w: The plus or minus in your blood group.
+y: Needed for a blood transfusion and in pregnancy.
+h: There is no high or low. It is inherited.
+l: There is no high or low. It is inherited.
+H: Keep it on your phone and in your wallet.
+L: Keep it on your phone and in your wallet.
+i: About 1 in 20 people in India is Rh negative. An Rh negative woman who is pregnant should tell her doctor early, because an injection can protect the baby.
+s: ml:red-blood-cell-antibody-screen
+
+= g6pd | G6PD | Blood group and inherited | g6pd; glucose 6 phosphate dehydrogenase; g 6 pd; g6pd quantitative; glucose 6 phosphate dehydrogenase g6pd; g6pd deficiency
+w: An enzyme that protects red blood cells.
+y: To check before some malaria medicines, and in newborn jaundice.
+h: Usually no meaning.
+l: G6PD deficiency, an inherited trait. Red cells can break down after certain triggers.
+H: Nothing to do for this number alone.
+L: Tell every doctor and chemist about it. Avoid primaquine and other listed medicines unless a doctor agrees, and keep away from naphthalene (moth) balls and broad beans.
+d: Go to a hospital for dark urine, yellow eyes or sudden weakness.
+i: It is more common in some communities in India. It can also make HbA1c falsely low.
+s: ml:g6pd-test hbindia
+
+= hba2 | HbA2 | Blood group and inherited | hba2; hb a2; hemoglobin a2; haemoglobin a2; hemoglobin a2 hba2; hb a2 hplc
+w: A kind of haemoglobin that everyone has in a small amount.
+y: To look for thalassaemia trait.
+h: Beta thalassaemia trait. People with the trait are usually healthy.
+l: Low iron, or some rarer traits.
+H: You are likely healthy, but your partner should be tested before you plan a baby. If both have the trait, a child can be born with severe thalassaemia. Do not take iron unless ferritin is low.
+L: Have ferritin checked, because low iron can hide thalassaemia trait.
+i: Thalassaemia trait is common in India, above all in Sindhi, Punjabi, Gujarati and Bengali families and some tribal communities.
+s: ml:hemoglobin-electrophoresis
+
+= hbf | HbF | Blood group and inherited | hbf; hb f; fetal hemoglobin; foetal haemoglobin; hemoglobin f; haemoglobin f; fetal haemoglobin
+w: The haemoglobin babies have before birth.
+y: To look for thalassaemia and sickle cell conditions.
+h: Babies, pregnancy, thalassaemia or sickle cell conditions, some medicines, and a harmless family trait.
+l: Low is normal in adults.
+H: Show it to a doctor together with HbA2 and the blood count.
+L: Nothing to do. Low is normal.
+s: ml:hemoglobin-electrophoresis
+
+= hba | HbA / HbA0 | Blood group and inherited | hba; hba0; hb a0; hb a; hemoglobin a; haemoglobin a; hemoglobin a0; hb adult
+w: The normal adult haemoglobin.
+y: It is part of the test for thalassaemia and sickle cell.
+h: High is normal in adults.
+l: Another type of haemoglobin takes up more space, or a recent transfusion changed the picture.
+H: Nothing to do.
+L: Show it to a doctor together with HbA2 and HbF.
+s: ml:hemoglobin-electrophoresis
+
+= sickle | Sickle cell test | Blood group and inherited | sickling test; sickle cell test; hbs; hb s; hemoglobin s; sickle cell; sickling; sickle cell solubility test; haemoglobin s; sickle hemoglobin
+w: It looks for sickle haemoglobin, which can bend red cells out of shape.
+y: To find sickle cell trait or disease.
+h: Sickle cell trait, which is usually harmless, or sickle cell disease.
+l: Negative is the usual result.
+H: Ask for the HPLC or electrophoresis test, which tells the trait from the disease. Partners should be tested before planning a baby.
+L: Nothing to do.
+d: With sickle cell disease, go to a hospital for strong pain, fever, or breathlessness.
+i: It is more common in tribal communities of central, western and southern India. The government screens for it free of charge under its sickle cell mission.
+s: mltop:ency/article/003666.htm
+
+= coombs | Coombs test (direct) | Blood group and inherited | coombs test; direct coombs test; dct; direct antiglobulin test; coombs test direct; direct coombs; dat; indirect coombs test; ict; coombs test indirect; indirect antiglobulin test
+w: It looks for antibodies against red blood cells.
+y: For some kinds of anaemia, newborn jaundice and pregnancy with Rh negative blood.
+h: Antibodies were found. The reason needs a doctor.
+l: Negative is the usual result.
+H: Show it to a doctor soon.
+L: Nothing to do.
+s: ml:red-blood-cell-antibody-screen
+
+= cerulo | Ceruloplasmin | Blood group and inherited | ceruloplasmin; serum ceruloplasmin; ceruloplasmin serum
+w: The protein that carries copper in the blood.
+y: To look for Wilson disease, a rare inherited copper condition.
+h: Inflammation, pregnancy, and birth control pills.
+l: Wilson disease, severe liver disease, or poor nutrition.
+H: @repeat
+L: Show it to a doctor soon. Wilson disease can be treated well when it is found early.
+s: ml:ceruloplasmin-test
+
+= lead | Lead | Metals | lead; blood lead; lead blood; pb; blood lead level
+w: A harmful metal. The body does not need any of it.
+y: To look for contact with lead, most of all in children.
+h: Old paint, battery repair, some spices, sindoor, surma or kajal, glazed or brass and tin-lined pots, and some Ayurvedic or bhasma medicines.
+l: Low is good.
+H: Find and stop the source, and see a doctor. Everyone in the house, above all children and pregnant women, should be tested.
+L: Nothing to do. Low is good.
+i: Lead in children is a known problem in India. Wash hands often, and buy packed spices with an FSSAI number.
+s: ml:heavy-metal-testing
+
+= arsenic | Arsenic | Metals | arsenic; blood arsenic; as; arsenic blood
+w: A harmful metal-like substance.
+y: To look for contact through water, work or food.
+h: Groundwater from some areas, seafood in the days before the test, and work with chemicals.
+l: Low is good.
+H: Ask whether you ate seafood before the test. Have your drinking water checked, and see a doctor.
+L: Nothing to do. Low is good.
+i: Groundwater in parts of West Bengal, Bihar, Uttar Pradesh and Assam contains arsenic. Boiling does not remove it.
+s: ml:heavy-metal-testing
+
+= mercury | Mercury | Metals | mercury; blood mercury; hg; mercury blood
+w: A harmful metal.
+y: To look for contact through food, creams or work.
+h: Much large sea fish, some fairness creams, broken thermometers, and some traditional medicines.
+l: Low is good.
+H: Stop creams and medicines from unknown sources, and see a doctor. Tell them if you are pregnant.
+L: Nothing to do. Low is good.
+s: ml:heavy-metal-testing
+
+= cadmium | Cadmium | Metals | cadmium; blood cadmium; cadmium blood
+w: A harmful metal that collects in the kidneys.
+y: To look for contact through smoke or work.
+h: Smoking, and work with batteries, welding or paints.
+l: Low is good.
+H: Stop smoking, ask about safety at work, and see a doctor.
+L: Nothing to do. Low is good.
+s: ml:heavy-metal-testing
+
+= chromium | Chromium | Metals | chromium; blood chromium; serum chromium
+w: A metal. The body needs very little of it.
+y: To look for contact at work or from metal implants.
+h: Work with leather, plating or welding, and some metal joints.
+l: Usually no meaning.
+H: Ask about safety at work and see a doctor.
+L: Nothing to do for this number alone.
+s: ml:heavy-metal-testing
+
+= u_vol | Urine volume | Urine | volume; urine volume; quantity; volume urine; sample volume
+w: How much urine was in the cup.
+y: It only shows that the lab had enough to test.
+h: You gave a larger sample. It has no meaning for your health.
+l: You gave a small sample. It has no meaning for your health.
+H: Nothing to do.
+L: Nothing to do.
+s: mltop:urinalysis.html
+
+= u_col | Urine colour | Urine | colour; color; urine colour; urine color; colour urine; color urine
+w: The colour of your urine.
+y: A first look at water balance, food, medicines and blood.
+h: Dark yellow often means too little water. Red or brown can be beetroot, a medicine or blood. Bright yellow is often a B vitamin.
+l: Almost clear urine usually means you drank a lot.
+H: @water
+L: Nothing to do.
+d: See a doctor soon for red or cola-coloured urine when you did not eat beetroot.
+s: mltop:urinalysis.html
+
+= u_app | Urine appearance | Urine | appearance; clarity; transparency; turbidity; urine appearance; appearance urine; urine clarity
+w: Whether the urine is clear or cloudy.
+y: Cloudy urine can be a first sign of an infection.
+h: Cloudy urine can come from pus cells, crystals, mucus or vaginal discharge, or from a sample that stood too long.
+l: Clear is normal.
+H: @uti
+L: Nothing to do. Clear is normal.
+s: mltop:urinalysis.html
+
+= u_sg | Urine specific gravity | Urine | specific gravity; sp gravity; urine specific gravity; specific gravity urine; sp gr; sp gravity urine
+w: How concentrated your urine is.
+y: It shows water balance and how well the kidneys concentrate urine.
+h: Too little water in the body, or sugar or protein in the urine.
+l: You drank a lot, or the kidneys do not concentrate the urine well.
+H: @water
+L: Usually nothing to do, if you drank a lot. If it stays low, ask your doctor.
+s: mltop:urinalysis.html
+
+= u_ph | Urine pH | Urine | ph; urine ph; ph urine; reaction; reaction ph; ph reaction
+w: How acid your urine is.
+y: It helps with kidney stones and infections.
+h: Mostly plant food, vomiting, some infections, or a sample that stood too long.
+l: Much meat or protein, fasting, loose motions, or very high sugar in diabetes.
+H: Alone it is rarely a worry. If you also have burning or many pus cells, see a doctor.
+L: Alone it is rarely a worry. Drink enough water, above all if you had kidney stones.
+s: mltop:urinalysis.html
+
+= u_prot | Urine protein | Urine | protein; urine protein; albumin; urine albumin dipstick; proteins; protein urine; protein albumin; albumin urine; urinary protein; urine for protein
+w: Protein that leaked into the urine.
+y: An early sign that the kidneys may need attention.
+h: Fever, hard exercise, a urine infection, pregnancy, diabetes, high blood pressure, and kidney disease.
+l: Negative or nil is normal.
+H: Repeat it with the first urine of the morning when you are well. Have blood pressure and sugar checked.
+L: Nothing to do. Nil is normal.
+d: See a doctor soon if your face or feet are swelling, or if you are pregnant.
+s: ml:protein-in-urine
+
+= u_glu | Urine glucose | Urine | glucose; sugar; urine glucose; urine sugar; glucose urine; sugar urine; urinary glucose; urine for sugar
+w: Sugar that spilled into the urine.
+y: It appears when blood sugar is very high.
+h: Diabetes, pregnancy, and diabetes medicines of the -gliflozin group, which do this on purpose.
+l: Negative or nil is normal.
+H: Have your blood sugar and HbA1c checked. If you take a medicine whose name ends in -gliflozin, this is expected.
+L: Nothing to do. Nil is normal.
+s: ml:glucose-in-urine-test
+
+= u_ket | Urine ketones | Urine | ketones; ketone; ketone bodies; urine ketones; acetone; ketones urine; urine ketone bodies; ketone body
+w: Substances made when the body burns fat instead of sugar.
+y: To check diabetes, fasting and vomiting.
+h: Fasting (vrat), a low-carb diet, vomiting, pregnancy, and diabetes that is out of control.
+l: Negative or nil is normal.
+H: If you were fasting, eat and drink normally and repeat it.
+L: Nothing to do. Nil is normal.
+d: If you have diabetes and ketones with vomiting, belly pain or deep breathing, go to a hospital at once.
+s: ml:ketones-in-urine
+
+= u_bil | Urine bilirubin | Urine | bilirubin; urine bilirubin; bile pigment; bile pigments; bilirubin urine; bile pigment bilirubin
+w: The yellow liver pigment, found in the urine.
+y: A sign that the liver or bile ducts need a look.
+h: Hepatitis, blocked bile ducts, and other liver problems.
+l: Negative or nil is normal.
+H: Have liver blood tests done soon, and avoid alcohol and self-chosen medicines.
+L: Nothing to do. Nil is normal.
+d: See a doctor soon for yellow eyes, pale stools or fever.
+s: ml:bilirubin-in-urine
+
+= u_salt | Bile salts | Urine | bile salts; bile salt; urine bile salts
+w: Salts from the bile, found in the urine.
+y: An old test for jaundice, still printed by some Indian labs.
+h: Blocked bile ducts or other liver problems.
+l: Negative or absent is normal.
+H: Have liver blood tests done soon.
+L: Nothing to do. Absent is normal.
+s: ml:bilirubin-in-urine
+
+= u_uro | Urobilinogen | Urine | urobilinogen; urine urobilinogen; urobilinogen urine; uro bilinogen
+w: What gut germs make from bile. A little in the urine is normal.
+y: A look at the liver and red blood cells.
+h: Liver problems, or red cells that break down too fast.
+l: Blocked bile ducts, or a recent course of antibiotics.
+H: Have bilirubin and liver tests checked.
+L: Alone it is rarely a worry. Ask your doctor if your stools are pale.
+s: ml:urobilinogen-in-urine
+
+= u_nit | Urine nitrite | Urine | nitrite; nitrites; urine nitrite; nitrite urine; urine nitrites
+w: A substance that many germs make in the urine.
+y: To look for a urine infection.
+h: A urine infection is likely.
+l: Negative is normal, but it does not fully rule out an infection.
+H: @uti
+L: Nothing to do, unless you have burning or fever.
+s: ml:nitrites-in-urine
+
+= u_blood | Blood in urine | Urine | blood; occult blood; urine blood; blood urine; haemoglobin urine; urine occult blood; hemoglobin urine
+w: Traces of blood found by a test strip.
+y: To look for infection, stones or other problems.
+h: Periods, hard exercise, a urine infection, kidney stones, an enlarged prostate, and less often a growth.
+l: Negative or nil is normal.
+H: If you had your period, repeat it a week later. Otherwise show it to a doctor, even if it does not hurt.
+L: Nothing to do. Nil is normal.
+d: See a doctor soon for red urine, clots, or strong pain in the side.
+s: ml:blood-in-urine
+
+= u_le | Leucocyte esterase | Urine | leucocyte esterase; leukocyte esterase; leucocytes esterase; leukocytes; urine leukocyte esterase; leucocytes; urine leucocyte esterase; leucocyte esterase urine; le
+w: A sign of white cells in the urine, found by a test strip.
+y: To look for a urine infection.
+h: A urine infection, or vaginal discharge that got into the sample.
+l: Negative is normal.
+H: @uti
+L: Nothing to do. Negative is normal.
+s: mltop:urinalysis.html
+
+= u_wbc | Pus cells (urine) | Urine | pus cells; pus cell; wbc; white blood cells; urine wbc; pus cells wbc; wbcs; leucocytes pus cells; pus cells urine; wbc pus cells; urine pus cells; pus cells leucocytes
+w: White blood cells in the urine, counted under the microscope.
+y: To look for an infection. A few are normal.
+h: A urine infection, a sample that was not clean, kidney stones, and rarely tuberculosis of the kidneys.
+l: Few or none is normal.
+H: @uti
+L: Nothing to do. Few is normal.
+i: For a clean sample, wash first, let the first part go, then fill the cup from the middle of the stream.
+s: mltop:urinalysis.html
+
+= u_rbc | Red cells (urine) | Urine | rbc; rbcs; red blood cells; urine rbc; red cells; rbc s; erythrocytes; rbc urine; urine rbcs; red blood cells rbc; erythrocytes rbc
+w: Red blood cells in the urine, counted under the microscope.
+y: To look for stones, infection or kidney problems.
+h: Periods, hard exercise, a urine infection, kidney stones, an enlarged prostate, kidney disease, and less often a growth.
+l: Nil or very few is normal.
+H: If you had your period, repeat it a week later. Otherwise show it to a doctor, even if it does not hurt.
+L: Nothing to do. Nil is normal.
+d: See a doctor soon for red urine, clots, or strong pain in the side.
+s: ml:blood-in-urine
+
+= u_epi | Epithelial cells (urine) | Urine | epithelial cells; epithelial cell; squamous epithelial cells; urine epithelial cells; epithelial cells urine; epith cells; squamous epithelial cell
+w: Cells from the skin and the lining of the urinary tract.
+y: They show how clean the sample was.
+h: Mostly skin cells that got into the cup. Sometimes an infection or irritation.
+l: Few or none is normal.
+H: Repeat it with a clean, mid-stream sample.
+L: Nothing to do. Few is normal.
+s: ml:epithelial-cells-in-urine
+
+= u_cast | Casts (urine) | Urine | casts; cast; urine casts; hyaline casts; granular casts; casts urine; pathological casts
+w: Tiny tubes formed inside the kidneys.
+y: Some kinds point to a kidney problem.
+h: Hyaline casts can appear after exercise or with too little water. Other kinds can mean kidney disease.
+l: Nil or absent is normal.
+H: Show it to a doctor and ask which kind was seen.
+L: Nothing to do. Nil is normal.
+s: mltop:urinalysis.html
+
+= u_cry | Crystals (urine) | Urine | crystals; crystal; urine crystals; calcium oxalate; calcium oxalate crystals; crystals urine; uric acid crystals; amorphous deposits; amorphous urates; triple phosphate; amorphous material; amorphous phosphates
+w: Small solid bits that form when urine is concentrated.
+y: Some kinds can lead to kidney stones.
+h: Too little water, some foods, and a tendency to stones.
+l: Nil or absent is normal.
+H: Drink enough water to keep the urine pale. If you had stones, ask your doctor which foods matter for your type.
+L: Nothing to do. Nil is normal.
+d: See a doctor for strong pain in the side or blood in the urine.
+i: Kidney stones are common in the hot, dry parts of north and west India.
+s: ml:crystals-in-urine
+
+= u_bact | Bacteria (urine) | Urine | bacteria; urine bacteria; bacteria urine; micro organisms; microorganisms; bacterias
+w: Germs seen in the urine.
+y: To look for a urine infection.
+h: A urine infection, or germs from the skin in a sample that was not clean or stood too long.
+l: Nil or absent is normal.
+H: If you have no burning or fever, it is often only the sample. @uti
+L: Nothing to do. Absent is normal.
+d: Pregnant women should see a doctor even without burning.
+s: mltop:urinalysis.html
+
+= u_yeast | Yeast cells (urine) | Urine | yeast cell; yeast cells; yeast; urine yeast cells; budding yeast cells; yeast cells urine; candida
+w: A fungus seen in the urine.
+y: To look for a yeast infection.
+h: A vaginal yeast infection that got into the sample, diabetes, or recent antibiotics.
+l: Nil or absent is normal.
+H: See a doctor if you have itching or discharge, and have your blood sugar checked.
+L: Nothing to do. Absent is normal.
+s: mltop:urinalysis.html
+
+= u_mucus | Mucus (urine) | Urine | mucus; mucus threads; mucous threads; mucous; urine mucus; mucus thread; mucus strands
+w: Slime from the lining of the urinary tract.
+y: The lab notes it when it is seen.
+h: A small amount is normal. More can come with irritation, infection or discharge.
+l: Absent is normal.
+H: Usually nothing to do. See a doctor if you have burning or discharge.
+L: Nothing to do.
+s: mltop:urinalysis.html
+
+= u_red | Reducing substances (urine) | Urine | reducing substances; reducing substance; urine reducing substances; benedicts test; reducing sugar
+w: Sugars in the urine, found with an older test.
+y: Mostly used for babies.
+h: Glucose or other sugars in the urine.
+l: Nil or absent is normal.
+H: Have your blood sugar checked. For a baby, ask the children's doctor soon.
+L: Nothing to do. Absent is normal.
+s: ml:glucose-in-urine-test
+
+= u_other | Other findings (urine) | Urine | others; other; other findings; any other; miscellaneous; others urine; other urine
+w: Anything else the lab saw in the urine.
+y: The lab uses this line for rare findings.
+h: Read the word printed there and ask your doctor what it means.
+l: Nil or absent is normal.
+H: Ask your doctor or the lab what was seen.
+L: Nothing to do. Nil is normal.
+s: mltop:urinalysis.html
+
+= u_creat | Urine creatinine | Urine | creatinine; urine creatinine; creatinine urine; creatinine spot urine; spot urine creatinine
+w: Waste from the muscles, measured in the urine.
+y: It is used to work out other results, such as the albumin/creatinine ratio.
+h: Concentrated urine, much muscle, or a lot of meat.
+l: Very thin urine after drinking a lot, or little muscle.
+H: Alone it has no meaning. Look at the ratio and at the blood creatinine.
+L: Alone it has no meaning. Look at the ratio and at the blood creatinine.
+s: ml:creatinine-test

@@ -109,7 +109,7 @@ func ReportChecks(obs []Observation) {
 
 // NeedsReview is true when the confirm screen should force a person to look at this value.
 func (o Observation) NeedsReview() bool {
-	if !o.Matched || o.Confidence < 0.7 {
+	if !o.Matched && o.Guide() == nil || o.Confidence < 0.7 {
 		return true
 	}
 	for _, c := range o.Checks {

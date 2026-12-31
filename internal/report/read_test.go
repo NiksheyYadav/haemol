@@ -24,8 +24,12 @@ func TestReportInsideForms(t *testing.T) {
 	if len(rd.ScanPages) != 0 || rd.Sex != "male" || rd.Age != 34 {
 		t.Errorf("scan pages %v, sex %q, age %d", rd.ScanPages, rd.Sex, rd.Age)
 	}
-	var got []string
+	var got, words []string
 	for _, o := range rd.Observations {
+		if o.Text != "" {
+			words = append(words, fmt.Sprintf("p%d [%s] %s=%s %s", o.Box.Page, o.Panel, o.RawName, o.Text, o.Flag))
+			continue
+		}
 		code := o.Code
 		if code == "" {
 			code = "[" + o.Panel + "] " + o.RawName
@@ -43,8 +47,8 @@ func TestReportInsideForms(t *testing.T) {
 	if g, w := strings.Join(got, "\n"), strings.Join(want, "\n"); g != w {
 		t.Errorf("got:\n%s\nwant:\n%s", g, w)
 	}
-	if n := strings.Join(rd.NotRead, ", "); n != "Colour, Glucose, Pus Cells" {
-		t.Errorf("not read = %q", n)
+	if n := strings.Join(words, "; "); n != "p4 [Urine] Colour=Pale Yellow normal; p4 [Urine] Glucose=Negative normal; p4 [Urine] Pus Cells=1-2 normal" {
+		t.Errorf("word results = %q", n)
 	}
 	for _, o := range rd.Observations {
 		if o.Code == "chol" && o.BandLabel != "Borderline" {

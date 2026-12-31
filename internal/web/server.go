@@ -20,6 +20,7 @@ import (
 
 	"github.com/biomarkly/biomarkly/internal/auth"
 	"github.com/biomarkly/biomarkly/internal/docintel"
+	"github.com/biomarkly/biomarkly/internal/know"
 	"github.com/biomarkly/biomarkly/internal/store"
 )
 
@@ -98,6 +99,7 @@ func (s *Server) routes() {
 	s.public("POST /api/signup", s.signup)
 	s.public("POST /api/login", s.login)
 	s.public("GET /api/config", s.publicConfig)
+	s.public("GET /api/tests", s.testGuide)
 
 	s.authed("POST /api/logout", s.logout)
 	s.authed("GET /api/me", s.me)
@@ -232,6 +234,12 @@ func readJSON(r *http.Request, v any) error {
 }
 
 // ---------- accounts
+
+// testGuide returns the whole test guide. It holds no user data.
+func (s *Server) testGuide(w http.ResponseWriter, r *http.Request) {
+	w.Header().Set("Cache-Control", "public, max-age=3600")
+	writeJSON(w, 200, know.All())
+}
 
 func (s *Server) publicConfig(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, 200, map[string]any{"signups_open": !s.cfg.SignupsDisabled, "uploads_open": !s.cfg.ReadOnly, "ocr": s.di.Configured(),

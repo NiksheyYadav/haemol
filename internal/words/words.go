@@ -9,6 +9,7 @@ import (
 	"unicode"
 
 	"github.com/biomarkly/biomarkly/internal/catalog"
+	"github.com/biomarkly/biomarkly/internal/know"
 	"github.com/biomarkly/biomarkly/internal/match"
 )
 
@@ -259,7 +260,7 @@ var adviceRe = regexp.MustCompile(`(?i)^\W*(very |extreme|moderate|low|high|norm
 // Titles over the columns of an advice table ("Adult", "Male"), not results.
 var groupRe = regexp.MustCompile(`(?i)^\W*(adults?|child(ren)?|p(a)?ediatric|(fe)?males?|(wo)?men)\b`)
 
-var spanRe = regexp.MustCompile(`^\s*[<>≤≥]?\s*\d+(?:\.\d+)?\s*(?:-|–|—|to)\s*\d+(?:\.\d+)?\b`)
+var titreRe = regexp.MustCompile(`^\s*[<>≤≥]?\s*1\s*:\s*\d+`)
 var limitRe = regexp.MustCompile(`^\s*(?:[<>≤≥]=?\s*\d|\d+(?:\.\d+)?\s*(?:-|–|—)\s*\d)`)
 var urineRe = regexp.MustCompile(`(?i)(?:sample|specimen)\s*(?:type)?\s*:?\s*:?\s*(urine)?\b`)
 
@@ -314,12 +315,12 @@ func Extract(ws []Word, source string) []match.Row {
 	return rows
 }
 
-// ExtractAll also returns the names of tests whose result is not a single number,
-// such as "Negative" or "1-2". They are not read, and the reader must say so.
-func ExtractAll(ws []Word, source string) ([]match.Row, []string) {
+// ExtractAll also returns the rows whose result is not a single number, such as
+// "Negative" or "1-2".
+func ExtractAll(ws []Word, source string) ([]match.Row, []match.Row) {
 	lines := groupLines(ws)
 	var rows []match.Row
-	var notRead []string
+	var wordRows []match.Row
 	seen := map[string]bool{}
 	titles := map[int]float64{} // where the column titles are on each page
 	for _, l := range lines {
@@ -407,18 +408,19 @@ func ExtractAll(ws []Word, source string) ([]match.Row, []string) {
 			pending, last = heading{}, nil
 			continue
 		}
-		if name != "" && result != "" && len(result) <= 22 && (!res.OK || spanRe.MatchString(result)) {
+		if name != "" && result != "" && len(result) <= 22 && match.IsWord(result) {
 			// The patient's details stand above the column titles. They are not tests.
-			below := l.yc > titles[l.page] && !strings.Contains(name+result, ":")
-			if below && (rangeT != "" || unit != "") && !groupRe.MatchString(result) && !seen[name] {
+			below := l.yc > titles[l.page] && !strings.Contains(name, ":") && (!strings.Contains(result, ":") || titreRe.MatchString(result))
+			test := rangeT != "" || unit != "" || know.LookupWord(name, urine) != nil
+			if below && test && !groupRe.MatchString(result) && !seen[name] {
 				seen[name] = true
-				notRead = append(notRead, name)
+				wordRows = append(wordRows, match.Row{Name: name, Result: result, Unit: unit, Range: rangeT, Box: unionBox(l.page, used), Source: source, Urine: urine})
 			}
 			pending, last = heading{}, nil
 			continue
 		}
 		switch {
-		case res.OK && !spanRe.MatchString(result) && (name != "" || pending.text != ""):
+		case !match.IsWord(result) && (name != "" || pending.text != ""):
 			if name == "" {
 				name = pending.text
 			} else if pending.joins(name, l) {
@@ -448,7 +450,7 @@ func ExtractAll(ws []Word, source string) ([]match.Row, []string) {
 			// notes, comments, footers: ignore
 		}
 	}
-	return rows, notRead
+	return rows, wordRows
 }
 
 func unionBoxWith(a, b match.Box) match.Box {

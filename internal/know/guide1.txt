@@ -1,0 +1,809 @@
+# Biomarkly test guide, written for India. One block per test.
+# = id | name | group | names printed by labs, separated by ;
+# w what it is   y why it is done   h what can raise it   l what can lower it
+# H what to do if high   L what to do if low   d when not to wait   i good to know in India   s sources
+# @name lines hold advice that several tests share.
+@iron: Eat iron-rich food every day: green leafy vegetables (palak, methi, chaulai), dals, chana, rajma, bajra and ragi, and meat, fish or liver if you eat them. Add vitamin C with the meal (nimbu, amla, guava), because it helps the body take in plant iron. Keep tea and coffee at least one hour away from meals. Ask a doctor to find the cause before you start iron tablets.
+@b12: Good sources are milk, curd, paneer, eggs, fish and meat. Plant foods have almost none, so ask your doctor whether you need a supplement if you are vegetarian or vegan.
+@folate: Good sources are green leafy vegetables, dals, chana, rajma, peanuts and liver. Long cooking destroys folate, so cook greens lightly.
+@heart: Cut down fried snacks, vanaspati, bakery food, sweets and sugary drinks, and refined flour (maida). Eat more vegetables, whole grains, dals and a small handful of nuts. Aim for at least 30 minutes of brisk walking on most days, and stop smoking and tobacco. Your doctor decides about medicine from your whole risk, not from this number alone.
+@sugar: Choose whole grains and dals over white rice, maida and sweets, keep portions moderate, and avoid sugary drinks and juices. Walk for at least 30 minutes on most days. Losing some weight helps if you are overweight; for Indians a BMI above 23 already counts as high. Ask your doctor to confirm the result with another test.
+@liver: Avoid alcohol. Do not take painkillers, body-building products or herbal and "liver tonic" medicines without asking a doctor. If you are overweight, slow weight loss with less fried and sugary food and a daily walk helps a fatty liver.
+@kidney: Drink enough water unless a doctor has limited it. Avoid taking painkillers such as ibuprofen or diclofenac on your own. Keep blood pressure and sugar under control, and keep salt under 5 g (about one teaspoon) a day.
+@water: Drink enough water, more in hot weather, unless a doctor has limited it.
+@infection: Do not start antibiotics on your own. If you have fever or feel ill, see a doctor.
+@repeat: One result says little by itself. Ask your doctor whether to repeat it and which test should come next.
+@marker: Do not try to read this number alone. Many harmless things move it. Show it to a doctor, who will look at your symptoms and may repeat it or order a scan.
+@hormone: This hormone depends on age, sex, the time of day and, for women, the day of the cycle. Show the result to a doctor together with those facts.
+@thyroid: Do not start, stop or change thyroid medicine on your own. Show the TSH, T3 and T4 together to a doctor. Use iodised salt in normal amounts, not extra.
+@uti: Drink enough water and do not hold urine for long. See a doctor if you have burning, fever or back pain. A urine culture shows which medicine will work, so do not start antibiotics on your own.
+@clot: Do not start or stop blood thinners or aspirin on your own. Show this result to a doctor.
+@pos: A screening test can be wrong. A doctor will confirm it with a second test before anything is decided.
+@kcal: Eat enough food and enough protein: dal, curd, paneer, eggs, soya, fish or chicken. Ask your doctor before eating a high-protein diet if you have kidney disease.
+
+= hgb | Hemoglobin | Blood count |
+w: The red protein in your blood that carries oxygen from the lungs to the whole body.
+y: To check for anaemia, or for blood that is too thick.
+h: Too little water in the body, smoking, living at high altitude, long-term lung or heart problems, and some bone marrow conditions.
+l: Too little iron, B12 or folate, heavy periods or other blood loss, pregnancy, long-term illness such as kidney disease, and inherited conditions such as thalassaemia.
+H: Drink enough water, avoid smoking, and ask your doctor whether to repeat the test.
+L: @iron
+d: See a doctor soon if you are breathless at rest, faint, have chest pain, or see blood or black colour in the stool.
+i: Low haemoglobin is very common in India, above all in women and children. Not all of it is iron: low B12, thalassaemia trait and worms are common reasons too, so ask for ferritin and B12 before long use of iron.
+s: ml:hemoglobin-test nin unicef
+
+= rbc | RBC count | Blood count |
+w: How many red blood cells are in a small drop of blood.
+y: It is read with haemoglobin and MCV to find the type of anaemia.
+h: Too little water in the body, smoking, high altitude, and thalassaemia trait (many small cells).
+l: Too little iron, B12 or folate, blood loss, pregnancy, kidney disease, and bone marrow problems.
+H: Read it with haemoglobin and MCV. Drink enough water and ask your doctor what fits.
+L: @iron
+i: A normal or high RBC count with a low MCV is a common picture in thalassaemia trait, which runs in many Indian families. A simple test (HbA2) tells it apart from iron deficiency.
+s: ml:red-blood-cell-rbc-count nin
+
+= hct | Hematocrit (PCV) | Blood count |
+w: The share of your blood that is made of red blood cells.
+y: It rises and falls together with haemoglobin.
+h: Too little water in the body, smoking, high altitude, and some lung, heart or bone marrow conditions.
+l: Anaemia of any kind, blood loss, pregnancy, and too much fluid in the body.
+H: @water If you smoke, stopping helps. Ask your doctor whether to repeat it.
+L: @iron
+i: In dengue, doctors watch for a rising PCV, because it can mean fluid is leaking out of the blood vessels.
+s: ml:hematocrit-test nin
+
+= mcv | MCV | Blood count |
+w: The average size of your red blood cells.
+y: It points to the kind of anaemia: small cells or large cells.
+h: Low B12 or folate, alcohol, liver disease, an underactive thyroid, and some medicines.
+l: Low iron and thalassaemia trait.
+H: @b12 @folate
+L: @iron
+i: Many people in India have low iron and low B12 together. One makes cells small, the other large, so the MCV can look normal while both are low.
+s: ml:mcv-mean-corpuscular-volume nin
+
+= mch | MCH | Blood count |
+w: The average amount of haemoglobin inside one red blood cell.
+y: It is read with MCV to find the type of anaemia.
+h: Low B12 or folate, which makes larger cells.
+l: Low iron and thalassaemia trait.
+H: @b12 @folate
+L: @iron
+s: ml:red-blood-cell-rbc-indices nin
+
+= mchc | MCHC | Blood count |
+w: How tightly haemoglobin is packed in the red cells.
+y: It is one more clue about the type of anaemia.
+h: Often a problem with the sample. Sometimes conditions that change the shape of red cells or break them.
+l: Low iron and thalassaemia.
+H: Ask the lab or your doctor to repeat it, because a sample problem is a common reason.
+L: @iron
+s: ml:red-blood-cell-rbc-indices nin
+
+= rdw | RDW | Blood count | rdw cv %
+w: How much your red blood cells differ from each other in size.
+y: It often changes early, before haemoglobin falls.
+h: Low iron, B12 or folate, recent treatment for anaemia, recent blood loss, and liver disease.
+l: A low value usually has no meaning.
+H: Read it with haemoglobin, MCV, ferritin and B12. If those are low, treating the cause brings RDW down.
+L: Nothing to do. A low value is not a worry by itself.
+s: ml:rdw-red-cell-distribution-width
+
+= rdwsd | RDW-SD | Blood count | rdw sd; red cell distribution width sd; r d w sd; red cell distribution width rdw sd
+w: The spread in red cell size, measured in fL instead of percent.
+y: It is the same idea as RDW and is read with MCV.
+h: Low B12 or folate, mixed iron and B12 deficiency, and recent treatment for anaemia.
+l: Usually no meaning by itself. It can be low when all the cells are small.
+H: Read it with haemoglobin, MCV, ferritin and B12.
+L: Nothing to do for this number alone.
+s: ml:rdw-red-cell-distribution-width
+
+= plt | Platelet count | Blood count |
+w: Tiny cells that help your blood clot and stop bleeding.
+y: To check bleeding and clotting, and to follow illnesses such as dengue.
+h: Low iron, an infection or inflammation, recent bleeding or surgery, removal of the spleen, and some bone marrow conditions.
+l: Viral fevers such as dengue, malaria, some medicines, liver disease with a large spleen, low B12, alcohol, pregnancy, and immune conditions.
+H: Ask your doctor to check iron levels and to repeat the count after any infection has settled.
+L: Avoid aspirin and ibuprofen-type painkillers unless a doctor says so. Ask the lab to check the count under a microscope, because platelets can clump in the tube and look falsely low.
+d: Go to a hospital if you bleed from the gums or nose, see red or purple spots on the skin, have black stools or strong stomach pain, or have a fever with a falling count.
+i: During the rainy season, a fever with falling platelets in India should be checked for dengue and malaria. Papaya leaf and similar home cures do not replace medical care.
+s: ml:platelet-tests
+
+= mpv | MPV | Blood count | mpv; mean platelet volume; mean platelet volume mpv
+w: The average size of your platelets.
+y: It helps to explain a low or high platelet count.
+h: Young, large platelets, made when the body replaces lost ones, for example after bleeding or an infection.
+l: Fewer new platelets, for example with some bone marrow problems or medicines.
+H: It matters only together with the platelet count. If that is normal, there is usually nothing to do.
+L: It matters only together with the platelet count. If that is normal, there is usually nothing to do.
+s: ml:mpv-blood-test
+
+= pdw | PDW | Blood count | pdw; platelet distribution width; pdw cv; pdw sd
+w: How much your platelets differ from each other in size.
+y: It is a side result of the machine that counts blood cells.
+h: New platelets being made after some were used up, or inflammation.
+l: Usually no meaning.
+H: It matters only together with the platelet count.
+L: Nothing to do for this number alone.
+s: ml:platelet-tests
+
+= pltcrit | Plateletcrit (PCT) | Blood count | plateletcrit; pct; platelet crit; plateletcrit pct; platelet haematocrit; platelet hematocrit
+w: The share of your blood that is made of platelets.
+y: It follows the platelet count.
+h: The same things that raise the platelet count, such as low iron or inflammation.
+l: The same things that lower the platelet count, such as viral fevers.
+H: Look at the platelet count instead. It says more.
+L: Look at the platelet count instead. It says more.
+s: ml:platelet-tests
+
+= plcr | P-LCR | Blood count | p lcr; plcr; platelet large cell ratio; p lcc; platelet large cell count
+w: The share of your platelets that are larger than usual.
+y: It is a side result of the machine that counts blood cells.
+h: Young platelets being made to replace lost ones.
+l: Usually no meaning.
+H: It matters only together with the platelet count.
+L: Nothing to do for this number alone.
+s: ml:platelet-tests
+
+= retic | Reticulocyte count | Blood count | reticulocyte count; reticulocytes; retic count; reticulocyte; absolute reticulocyte count; reticulocyte percent
+w: Young red blood cells that have just left the bone marrow.
+y: It shows whether the bone marrow is making enough new red cells.
+h: Recent bleeding, red cells breaking down early, or a good response to iron or B12 treatment.
+l: Too little iron, B12 or folate, kidney disease, or a bone marrow that is slowed down.
+H: Read it with haemoglobin and bilirubin. Ask your doctor what is using up the red cells.
+L: @iron
+s: ml:reticulocyte-count
+
+= nrbc | Nucleated red cells (NRBC) | Blood count | nrbc; nucleated rbc; nucleated red blood cells; nrbcs; nrbc %; absolute nrbc
+w: Very young red cells that normally stay in the bone marrow.
+y: Machines report it with the blood count. In adults it is normally zero.
+h: Strong stress on the bone marrow, such as severe anaemia, thalassaemia, low oxygen or serious illness. It is normal in newborn babies.
+l: Zero is the normal result.
+H: Show it to a doctor soon, and ask for a blood smear.
+L: Nothing to do. Zero is normal.
+s: ml:red-blood-cell-rbc-count
+
+= ig | Immature granulocytes | White cell types | immature granulocytes; ig; ig %; immature granulocyte; immature granulocyte percentage; absolute immature granulocytes
+w: Young white cells that are still growing up.
+y: They can appear when the body is fighting hard.
+h: An infection, inflammation, pregnancy, steroid medicine, and some bone marrow conditions.
+l: Zero or very low is normal.
+H: @infection
+L: Nothing to do. Low is normal.
+s: ml:blood-differential
+
+= wbc | WBC count | Blood count |
+w: The number of white blood cells, which fight infection.
+y: To look for infection, inflammation or a weak defence.
+h: An infection, inflammation, an allergy, stress, smoking, steroid medicine, pregnancy, and more rarely a blood cancer.
+l: Viral infections such as dengue, typhoid, some medicines, low B12 or folate, and bone marrow or immune problems.
+H: @infection
+L: Wash hands well, eat freshly cooked food, and ask your doctor when to repeat the count.
+d: Fever together with a very low count needs a doctor the same day.
+i: In India, a low count with fever is often seen in dengue and typhoid.
+s: ml:white-blood-count-wbc
+
+= esr | ESR | Blood count |
+w: How fast red cells sink in a tube in one hour. Inflammation makes them sink faster.
+y: To look for inflammation or to follow it over time.
+h: Infections, tuberculosis, arthritis, anaemia, pregnancy, kidney disease, older age, and being overweight.
+l: Usually no meaning. It can be low when there are very many red cells.
+H: ESR cannot name a cause. Ask your doctor to read it with CRP, haemoglobin and your symptoms.
+L: Nothing to do for this number alone.
+i: Tuberculosis is common in India. See a doctor about a cough of more than two weeks, evening fever, night sweats or weight loss.
+s: ml:erythrocyte-sedimentation-rate-esr
+
+= neut | Neutrophils | White cell types | segmented neutrophils; neutrophils segmented
+w: The most common white cells. They are the first to fight bacteria.
+y: They help to tell a bacterial infection from a viral one.
+h: Bacterial infections, inflammation, stress, smoking, and steroid medicine.
+l: Viral infections, typhoid, some medicines, low B12, and immune or bone marrow problems.
+H: @infection
+L: Look at the absolute neutrophil count, which says more than the percent. Ask your doctor when to repeat it.
+d: Fever with a very low neutrophil count needs a doctor the same day.
+s: ml:blood-differential
+
+= lymph | Lymphocytes | White cell types |
+w: White cells that fight viruses and make antibodies.
+y: They help to show the kind of infection.
+h: Viral infections, tuberculosis, whooping cough, and more rarely some blood cancers.
+l: Stress or acute illness, steroid medicine, and conditions that weaken the immune system.
+H: It often settles after a viral illness. Repeat the count in a few weeks if your doctor agrees.
+L: @repeat
+s: ml:blood-differential
+
+= mono | Monocytes | White cell types |
+w: White cells that clean up germs and dead cells.
+y: They are part of the standard white cell count.
+h: Recovery from an infection, long-term infections such as tuberculosis, and inflammation.
+l: Usually no meaning by itself.
+H: @repeat
+L: Nothing to do for this number alone.
+s: ml:blood-differential
+
+= eos | Eosinophils | White cell types |
+w: White cells that react to allergies and worms.
+y: To look for an allergy, asthma or a worm infection.
+h: Allergies, asthma, eczema, worms and other parasites, and a reaction to a medicine.
+l: Usually no meaning. Stress and steroid medicine lower it.
+H: Tell your doctor about sneezing, wheezing, itching or stomach trouble. A stool test may be useful. Drink safe water, wash raw vegetables and hands well, and wear footwear outdoors.
+L: Nothing to do for this number alone.
+i: Raised eosinophils are common in India because worms and dust allergies are common. If you have a long dry cough at night, tell your doctor.
+s: ml:blood-differential
+
+= baso | Basophils | White cell types |
+w: The rarest white cells. They take part in allergic reactions.
+y: They are part of the standard white cell count.
+h: Allergies, inflammation, an underactive thyroid, and rarely a bone marrow condition.
+l: Zero or near zero is normal.
+H: @repeat
+L: Nothing to do. Low is normal.
+s: ml:blood-differential
+
+= anc | Absolute neutrophil count | White cell types | absolute neutrophil count; absolute neutrophils; anc; neutrophils absolute; neutrophils absolute count; absolute neutrophil count anc; neutrophil absolute count
+w: The real number of neutrophils, not the percent.
+y: It is the best number for judging how well you can fight bacteria.
+h: Bacterial infections, inflammation, stress, smoking, and steroid medicine.
+l: Viral infections, typhoid, some medicines, low B12, chemotherapy, and immune or bone marrow problems. Some healthy people always run a little low.
+H: @infection
+L: Ask your doctor when to repeat it, and tell them about every medicine you take.
+d: Fever with a very low count needs a doctor the same day.
+s: ml:blood-differential
+
+= alc | Absolute lymphocyte count | White cell types | absolute lymphocyte count; absolute lymphocytes; lymphocytes absolute; lymphocytes absolute count; absolute lymphocyte count alc; lymphocyte absolute count
+w: The real number of lymphocytes, not the percent.
+y: It says more than the percent when the total white count is high or low.
+h: Viral infections, tuberculosis, and more rarely some blood cancers.
+l: Acute illness, steroid medicine, and conditions that weaken the immune system.
+H: It often settles after a viral illness. Ask your doctor when to repeat it.
+L: @repeat
+s: ml:blood-differential
+
+= amc | Absolute monocyte count | White cell types | absolute monocyte count; absolute monocytes; monocytes absolute; monocytes absolute count; monocyte absolute count
+w: The real number of monocytes, not the percent.
+y: It is part of the full white cell count.
+h: Recovery from an infection, long-term infections such as tuberculosis, and inflammation.
+l: Usually no meaning by itself.
+H: @repeat
+L: Nothing to do for this number alone.
+s: ml:blood-differential
+
+= aec | Absolute eosinophil count | White cell types | absolute eosinophil count; absolute eosinophils; aec; eosinophils absolute; eosinophils absolute count; absolute eosinophil count aec; eosinophil absolute count
+w: The real number of eosinophils, the white cells that react to allergies and worms.
+y: To judge an allergy, asthma or a worm infection.
+h: Allergies, asthma, eczema, worms and other parasites, and a reaction to a medicine.
+l: Usually no meaning.
+H: Tell your doctor about sneezing, wheezing, itching or stomach trouble. A stool test may be useful. Drink safe water, wash hands and raw vegetables well, and wear footwear outdoors.
+L: Nothing to do for this number alone.
+i: Raised eosinophils are common in India because worms and dust allergies are common.
+s: ml:blood-differential
+
+= abc | Absolute basophil count | White cell types | absolute basophil count; absolute basophils; basophils absolute; basophils absolute count; basophil absolute count
+w: The real number of basophils, the rarest white cells.
+y: It is part of the full white cell count.
+h: Allergies, inflammation, an underactive thyroid, and rarely a bone marrow condition.
+l: Zero or near zero is normal.
+H: @repeat
+L: Nothing to do. Low is normal.
+s: ml:blood-differential
+
+= nlr | Neutrophil/lymphocyte ratio | White cell types | neutrophil lymphocyte ratio; nlr; n l ratio; neutrophil to lymphocyte ratio; neutrophil lymphocyte ratio nlr
+w: Neutrophils divided by lymphocytes.
+y: A rough sign of stress or inflammation in the body.
+h: Infection, inflammation, surgery, stress, and steroid medicine.
+l: Viral infections.
+H: Look at the white cell count itself. This ratio alone cannot name a cause.
+L: Look at the white cell count itself. This ratio alone cannot name a cause.
+s: ml:blood-differential
+
+= pt | Prothrombin time (PT) | Clotting | prothrombin time; pt; prothrombin time pt; pt test; patient time; prothrombin time patient; pt patient
+w: How many seconds your blood takes to start clotting.
+y: To check clotting, the liver, and the effect of blood thinners such as warfarin or acenocoumarol.
+h: Blood thinners, liver disease, and too little vitamin K.
+l: Usually no meaning by itself. Vitamin K supplements can lower it.
+H: @clot
+L: @clot
+d: Go to a hospital for bleeding that does not stop, black stools, or a head injury while on blood thinners.
+s: ml:prothrombin-time-test-and-inr-ptinr
+
+= inr | INR | Clotting | inr; international normalized ratio; international normalised ratio; pt inr; inr value; prothrombin time inr
+w: Clotting time written in a standard way, so results from different labs can be compared.
+y: Mainly to set the dose of blood thinners such as warfarin or acenocoumarol.
+h: Blood thinners, liver disease, too little vitamin K, and some antibiotics or herbal medicines.
+l: If you take a blood thinner, the dose may be too small. Eating much more green leafy food than usual also lowers it.
+H: @clot
+L: @clot
+d: Go to a hospital for bleeding that does not stop, black stools, or a head injury while on blood thinners.
+i: People on blood thinners have their own target, which is higher than the range printed for others. Keep the amount of palak and other greens about the same each week.
+s: ml:prothrombin-time-test-and-inr-ptinr
+
+= aptt | aPTT | Clotting | aptt; activated partial thromboplastin time; partial thromboplastin time; ptt; ptt k; aptt patient
+w: How many seconds another part of the clotting system takes.
+y: To look for a bleeding problem or to follow heparin treatment.
+h: Heparin, liver disease, too little vitamin K, and inherited bleeding conditions such as haemophilia.
+l: Usually no meaning by itself. It can be low during acute illness.
+H: @clot
+L: @clot
+s: ml:partial-thromboplastin-time-ptt-test
+
+= ddimer | D-dimer | Clotting | d dimer; ddimer; d dimer quantitative; fibrin degradation product d dimer
+w: A small piece left over when a blood clot breaks down.
+y: A normal result makes a clot in the leg or lung unlikely.
+h: A blood clot, but also infection, pregnancy, surgery, injury, cancer, and older age.
+l: Low is normal.
+H: @clot
+L: Nothing to do. Low is normal.
+d: Go to a hospital at once for sudden breathlessness, chest pain, or a swollen, painful leg.
+s: ml:d-dimer-test
+
+= fibrinogen | Fibrinogen | Clotting | fibrinogen; plasma fibrinogen; fibrinogen level
+w: A liver protein that turns into the threads of a blood clot.
+y: To check bleeding or clotting problems.
+h: Inflammation, infection, pregnancy, smoking, and being overweight.
+l: Severe liver disease, heavy bleeding, and rare inherited conditions.
+H: @repeat
+L: @clot
+s: ml:coagulation-factor-tests
+
+= bt | Bleeding time | Clotting | bleeding time; bt; bleeding time bt
+w: How long a tiny skin cut takes to stop bleeding.
+y: Often asked before surgery in India.
+h: Aspirin and similar medicines, a low platelet count, and some inherited bleeding conditions.
+l: No meaning. A short time is fine.
+H: Tell your doctor about aspirin, painkillers and any family history of bleeding.
+L: Nothing to do.
+s: ml:platelet-tests
+
+= ct | Clotting time | Clotting | clotting time; ct; clotting time ct; coagulation time; whole blood clotting time
+w: How long blood takes to clot in a tube.
+y: An old, simple test, still used before surgery in India. PT and aPTT are more exact.
+h: Blood thinners, liver disease, and inherited bleeding conditions.
+l: No meaning. A short time is fine.
+H: Ask your doctor about a PT and aPTT test.
+L: Nothing to do.
+s: ml:coagulation-factor-tests
+
+= glu_f | Fasting glucose | Blood sugar |
+w: The sugar in your blood after eating nothing for at least 8 hours.
+y: To screen for diabetes and to follow it.
+h: Diabetes or prediabetes, eating before the test, illness or stress, poor sleep, and steroid medicine.
+l: Diabetes medicine or insulin, a long fast, and alcohol without food.
+H: @sugar
+L: If you take diabetes medicine, ask your doctor about the dose. Do not skip meals.
+d: For shaking, sweating or confusion, take sugar or glucose at once. For high sugar with vomiting, deep breathing or great thirst, go to a hospital.
+i: Indian guidelines (RSSDI) use 100 to 125 mg/dL for prediabetes and 126 mg/dL or more for diabetes, confirmed by a second test. Diabetes starts younger and at a lower weight in Indians.
+s: ml:blood-glucose-test rssdi
+
+= glu_pp | Post-meal glucose | Blood sugar | glucose postprandial; post lunch blood sugar; plbs; blood glucose post prandial; glucose post prandial pp; blood sugar post prandial; glucose 2 hours post glucose
+w: The sugar in your blood about two hours after you start a meal or drink glucose.
+y: To see how well your body handles sugar from food.
+h: Diabetes or prediabetes, a very large or sweet meal, illness, and steroid medicine.
+l: Diabetes medicine, or a small meal.
+H: @sugar
+L: If you take diabetes medicine, ask your doctor about the dose.
+d: For shaking, sweating or confusion, take sugar or glucose at once. For high sugar with vomiting, deep breathing or great thirst, go to a hospital.
+i: Many Indians have a normal fasting sugar but a high sugar after meals, because meals are rich in rice, roti and other starch. In a glucose drink test, RSSDI uses 140 to 199 mg/dL for prediabetes and 200 or more for diabetes.
+s: ml:blood-glucose-test rssdi
+
+= glu_r | Random glucose | Blood sugar | random blood sugar; random glucose; glucose random; rbs; blood sugar random; random blood glucose; blood glucose random; random plasma glucose; glucose r; blood glucose; glucose; blood sugar; plasma glucose
+w: The sugar in your blood at any time of the day.
+y: A quick check that needs no fasting.
+h: A recent meal, diabetes, illness or stress, and steroid medicine.
+l: Diabetes medicine, a long time without food, and alcohol.
+H: @sugar
+L: If you take diabetes medicine, ask your doctor about the dose. Do not skip meals.
+d: For shaking, sweating or confusion, take sugar or glucose at once. For high sugar with vomiting, deep breathing or great thirst, go to a hospital.
+i: RSSDI counts a random sugar of 200 mg/dL or more as diabetes only when there are typical signs too, such as great thirst and passing a lot of urine.
+s: ml:blood-glucose-test rssdi
+
+= hba1c | HbA1c | Blood sugar | hba1c glycosylated hemoglobin; hba1c glycated hemoglobin; hba1c hplc
+w: Your average blood sugar over the last two to three months.
+y: To screen for diabetes and to see how well it is controlled.
+h: Diabetes or prediabetes. Low iron can also push it up a little.
+l: Recent blood loss or transfusion, red cells that break down early, sickle cell or thalassaemia, G6PD deficiency, and strong diabetes medicine.
+H: @sugar
+L: If you take diabetes medicine, ask your doctor whether your sugar is going too low.
+i: RSSDI uses 5.7 to 6.4% for prediabetes and 6.5% or more for diabetes, but says HbA1c should not be the only test in India, because anaemia and inherited blood conditions are common and can make it wrong. Ask for a fasting and post-meal sugar too.
+s: ml:hemoglobin-a1c-hba1c-test rssdi hbindia
+
+= eag | Average glucose (eAG) | Blood sugar | estimated average glucose; eag; average blood glucose; average blood glucose abg; mean blood glucose; estimated average glucose eag; abg; mean plasma glucose; average glucose
+w: HbA1c turned into an average sugar number in mg/dL.
+y: It makes HbA1c easier to compare with your sugar readings.
+h: The same things that raise HbA1c.
+l: The same things that lower HbA1c.
+H: @sugar
+L: If you take diabetes medicine, ask your doctor whether your sugar is going too low.
+s: ml:hemoglobin-a1c-hba1c-test rssdi
+
+= insulin | Insulin (fasting) | Blood sugar | insulin; fasting insulin; insulin fasting; serum insulin; insulin f
+w: The hormone that moves sugar from the blood into the cells.
+y: To see how hard your body works to keep sugar normal.
+h: Insulin resistance, often with extra weight around the waist, PCOS, steroid medicine, or eating before the test.
+l: The pancreas makes too little insulin, or you had a long fast.
+H: @sugar
+L: Ask your doctor to read it with your blood sugar taken at the same time.
+i: Insulin resistance is common in Indians, even at a normal weight, when fat sits around the waist.
+s: ml:insulin-in-blood-test rssdi
+
+= homa | HOMA-IR | Blood sugar | homa ir; homa; homa index; insulin resistance homa ir; homa insulin resistance; insulin resistance index
+w: A number worked out from fasting sugar and fasting insulin. It estimates insulin resistance.
+y: Mostly used for PCOS, weight and prediabetes checks.
+h: Insulin resistance, extra waist fat, little exercise, and PCOS.
+l: Low is good.
+H: @sugar
+L: Nothing to do. Low is good.
+s: ml:insulin-in-blood-test rssdi
+
+= cpep | C-peptide | Blood sugar | c peptide; c peptide fasting; c peptide serum; c peptide random
+w: A piece that is left over each time your body makes insulin.
+y: To tell the type of diabetes and how much insulin you still make.
+h: Insulin resistance, type 2 diabetes, and kidney disease.
+l: The pancreas makes little insulin, as in type 1 diabetes or long-standing diabetes.
+H: @sugar
+L: Never stop insulin on your own. Show the result to your diabetes doctor.
+s: ml:c-peptide-test
+
+= fructosamine | Fructosamine | Blood sugar | fructosamine; serum fructosamine
+w: Your average blood sugar over the last two to three weeks.
+y: Useful when HbA1c cannot be trusted, for example with anaemia or thalassaemia.
+h: High blood sugar in the last weeks.
+l: Low protein or albumin in the blood.
+H: @sugar
+L: @repeat
+s: ml:blood-glucose-test
+
+= chol | Total cholesterol | Cholesterol and fats |
+w: All the cholesterol in your blood added together, good and bad.
+y: To help judge the risk to your heart and blood vessels.
+h: Food rich in ghee, butter, fried and bakery items, little exercise, an underactive thyroid, family history, and diabetes.
+l: Poor food intake, an overactive thyroid, liver disease, and cholesterol medicine.
+H: @heart
+L: Low is usually fine. Ask your doctor if you are also losing weight or feel ill.
+i: Heart attacks happen at a younger age in Indians than in many other countries. A lipid test usually does not need fasting, says the Cardiological Society of India.
+s: ml:cholesterol-levels csi
+
+= ldl | LDL cholesterol | Cholesterol and fats | ldl cholesterol ldl c; direct ldl; ldl direct
+w: The "bad" cholesterol that builds up in artery walls.
+y: It is the main number doctors use to lower heart risk.
+h: Food rich in saturated and trans fat, family history, an underactive thyroid, diabetes, and kidney disease.
+l: Cholesterol medicine, poor food intake, an overactive thyroid, and liver disease.
+H: @heart
+L: Low LDL is usually good. Do not stop cholesterol medicine on your own because the number is low.
+i: Indian heart guidelines set lower LDL targets for people at higher risk, for example after a heart attack. Your own target can be lower than the range printed by the lab.
+s: ml:cholesterol-levels csi
+
+= hdl | HDL cholesterol | Cholesterol and fats |
+w: The "good" cholesterol that carries fat away from the arteries.
+y: A higher value is usually better for the heart.
+h: Regular exercise and family traits. A higher value is usually no worry.
+l: Little exercise, smoking, extra waist fat, diabetes, and high triglycerides.
+H: Usually nothing to do.
+L: Walk or exercise on most days, stop smoking and tobacco, lose extra waist fat, and choose nuts, mustard or groundnut oil and fish over fried and sugary food.
+i: Low HDL with high triglycerides is a common pattern in Indians, often linked to much refined starch and sugar and little exercise.
+s: ml:cholesterol-levels csi
+
+= tg | Triglycerides | Cholesterol and fats |
+w: Fat that travels in your blood and is stored for energy.
+y: It adds to heart risk. A very high value can harm the pancreas.
+h: Sweets, sugary drinks, much rice or maida, alcohol, extra weight, diabetes, an underactive thyroid, and eating before the test.
+l: A low-fat diet, poor food intake, or an overactive thyroid. Low is usually fine.
+H: Cut sugar, sweets, sugary drinks, alcohol, maida and large portions of rice first; they raise triglycerides more than fat does. Walk daily. If you ate before the test, ask whether to repeat it fasting.
+L: Usually nothing to do.
+d: With a very high value and strong pain in the upper belly, go to a hospital.
+i: High triglycerides are very common in India, often because meals hold much refined starch.
+s: ml:triglycerides-test csi
+
+= vldl | VLDL cholesterol | Cholesterol and fats | vldl cholesterol calculated
+w: Particles that carry triglycerides in the blood.
+y: Most labs work it out from the triglycerides.
+h: The same things that raise triglycerides: sugar, refined starch, alcohol, extra weight and diabetes.
+l: Low is usually fine.
+H: @heart
+L: Usually nothing to do.
+s: ml:triglycerides-test csi
+
+= nonhdl | Non-HDL cholesterol | Cholesterol and fats |
+w: All the "bad" cholesterol together: total cholesterol minus HDL.
+y: It works well even when you have eaten or when triglycerides are high.
+h: The same things that raise LDL and triglycerides.
+l: Low is usually good.
+H: @heart
+L: Usually nothing to do.
+i: Indian heart guidelines use non-HDL cholesterol next to LDL, because high triglycerides are common here.
+s: ml:cholesterol-levels csi
+
+= chol_hdl | Cholesterol/HDL ratio | Cholesterol and fats |
+w: Total cholesterol divided by the good cholesterol.
+y: A quick look at the balance of fats. Lower is better.
+h: High LDL or triglycerides, or low HDL.
+l: Usually good. It means there is much HDL compared with the total.
+H: @heart
+L: A low ratio is usually good. Nothing to do.
+s: ml:cholesterol-levels csi
+
+= ldl_hdl | LDL/HDL ratio | Cholesterol and fats |
+w: The bad cholesterol divided by the good cholesterol.
+y: A quick look at the balance of fats. Lower is better.
+h: High LDL or low HDL.
+l: Usually good.
+H: @heart
+L: A low ratio is usually good. Nothing to do.
+s: ml:cholesterol-levels csi
+
+= hdl_ldl | HDL/LDL ratio | Cholesterol and fats | hdl ldl ratio; hdl ldl cholesterol ratio; hdl ldl
+w: The good cholesterol divided by the bad cholesterol.
+y: The same idea as LDL/HDL, turned around. Here a higher number is better.
+h: Usually good. It means there is much HDL compared with LDL.
+l: High LDL or low HDL.
+H: A high ratio is usually good. Nothing to do.
+L: @heart
+s: ml:cholesterol-levels csi
+
+= tg_hdl | Triglyceride/HDL ratio | Cholesterol and fats | triglyceride hdl ratio; tg hdl ratio; triglycerides hdl ratio; trig hdl ratio; triglycerides hdl cholesterol ratio
+w: Triglycerides divided by the good cholesterol.
+y: A high ratio often goes with insulin resistance.
+h: Much sugar and refined starch, extra waist fat, little exercise, and diabetes.
+l: Usually good.
+H: @heart
+L: A low ratio is usually good. Nothing to do.
+s: ml:triglycerides-test csi
+
+= apoa1 | Apolipoprotein A1 | Cholesterol and fats | apolipoprotein a1 apo a1
+w: The main protein in the good cholesterol, HDL.
+y: It helps to judge heart risk more closely.
+h: Usually good. Exercise and pregnancy raise it.
+l: Little exercise, smoking, extra waist fat, diabetes, and family traits.
+H: Usually nothing to do.
+L: Exercise on most days, stop smoking and tobacco, and lose extra waist fat. Read it with your HDL.
+s: ml:cholesterol-levels csi
+
+= apob | Apolipoprotein B | Cholesterol and fats | apolipoprotein b apo b
+w: The protein on every bad cholesterol particle. It shows how many of them there are.
+y: It can show risk even when LDL looks normal.
+h: The same things that raise LDL: diet, family history, diabetes, and an underactive thyroid.
+l: Low is usually good. Cholesterol medicine, poor food intake and an overactive thyroid lower it.
+H: @heart
+L: Usually nothing to do.
+s: ml:cholesterol-levels csi
+
+= apo_ratio | Apo B/Apo A1 ratio | Cholesterol and fats | apo b apo a 1 ratio; apo b a1 ratio; apo b apo a1 ratio; apob apoa1 ratio; apolipoprotein b a1 ratio; apo b a 1 ratio; apolipoprotein b apolipoprotein a1 ratio; apo b a1
+w: The protein of the bad cholesterol divided by the protein of the good cholesterol.
+y: A compact look at the balance of fats. Lower is better.
+h: Many bad particles or few good ones.
+l: Usually good.
+H: @heart
+L: A low ratio is usually good. Nothing to do.
+s: ml:cholesterol-levels csi
+
+= lpa | Lipoprotein(a) | Cholesterol and fats | lipoprotein a; lp a; lpa; lipoprotein a lp a; lp a lipoprotein a
+w: A sticky kind of bad cholesterol that you inherit.
+y: To find a family risk for early heart disease. Once in a lifetime is usually enough.
+h: Your genes. Food and exercise hardly change it. Thyroid disease and menopause can raise it.
+l: Low is good.
+H: You cannot change this number much, so lower the risks you can change: LDL, blood pressure, sugar and tobacco. Tell your doctor about heart disease in your family.
+L: Nothing to do. Low is good.
+i: About 1 in 4 South Asians have a raised level, says the Cardiological Society of India, compared with 1 in 5 people worldwide.
+s: ml:lipoprotein-a-blood-test csi
+
+= alt | ALT (SGPT) | Liver |
+w: An enzyme inside liver cells. It leaks into the blood when they are irritated.
+y: To check the liver.
+h: Fatty liver, alcohol, viral hepatitis, some medicines and herbal products, and hard exercise.
+l: Usually no meaning.
+H: @liver
+L: Nothing to do for this number alone.
+d: See a doctor soon for yellow eyes, dark urine, vomiting, or strong pain on the right side of the belly.
+i: The Health Ministry says 9 to 32% of people in India have fatty liver. It also occurs in people who do not drink and are not very heavy. Hepatitis A and E spread through unsafe water; hepatitis B and C through blood.
+s: ml:alt-blood-test nafld
+
+= ast | AST (SGOT) | Liver |
+w: An enzyme found in the liver, the heart and muscles.
+y: It is read with ALT to check the liver.
+h: Fatty liver, alcohol, viral hepatitis, some medicines, muscle injury or hard exercise, and heart damage.
+l: Low is considered normal.
+H: @liver
+L: Nothing to do. Low is normal.
+d: See a doctor soon for yellow eyes, dark urine, or vomiting. Go to a hospital at once for chest pain.
+s: ml:ast-test nafld
+
+= ast_alt | AST/ALT ratio | Liver | sgot sgpt ratio; ast alt ratio; sgot sgpt; ast alt; sgot sgpt ratio calculated; de ritis ratio
+w: AST divided by ALT.
+y: When the two enzymes are high, the ratio gives a hint about the reason.
+h: Alcohol, muscle injury, or longer-standing liver disease, but only when AST or ALT is raised.
+l: Often seen with fatty liver, but only when AST or ALT is raised.
+H: If AST and ALT are both normal, the ratio has little meaning. If they are high, show all three to a doctor.
+L: If AST and ALT are both normal, the ratio has little meaning. If they are high, show all three to a doctor.
+s: ml:ast-test
+
+= alp | Alkaline phosphatase | Liver |
+w: An enzyme from the liver, the bile ducts and the bones.
+y: To check the bile ducts and the bones.
+h: Blocked bile ducts, gallstones, low vitamin D and bone repair, pregnancy, and growing children and teenagers.
+l: Low zinc or magnesium, poor food intake, and an underactive thyroid.
+H: Ask your doctor to check GGT, which tells liver from bone, and vitamin D.
+L: @kcal
+i: In India, a raised ALP with a normal GGT is often linked to low vitamin D.
+s: ml:alkaline-phosphatase
+
+= ggt | GGT | Liver |
+w: A liver enzyme that reacts quickly to alcohol and to blocked bile ducts.
+y: To find out whether a raised ALP comes from the liver.
+h: Alcohol, fatty liver, blocked bile ducts, diabetes, and some medicines, such as those for epilepsy.
+l: Usually no meaning.
+H: @liver
+L: Nothing to do for this number alone.
+s: ml:gamma-glutamyl-transferase-ggt-test nafld
+
+= bil_t | Total bilirubin | Liver |
+w: A yellow substance made when old red blood cells are broken down. The liver removes it.
+y: To check for jaundice.
+h: Hepatitis, blocked bile ducts or gallstones, red cells that break down too fast, long fasting, and Gilbert syndrome, a harmless family trait.
+l: Usually no meaning.
+H: Look at the direct and indirect parts, which point to the reason. Avoid alcohol and self-chosen medicines, and do not fast for long.
+L: Nothing to do for this number alone.
+d: See a doctor soon for yellow eyes, dark urine, pale stools, fever or belly pain.
+i: Jaundice in India is often hepatitis A or E from unsafe water. Drink boiled or filtered water, and do not delay seeing a doctor for home cures.
+s: ml:bilirubin-blood-test
+
+= bil_d | Direct bilirubin | Liver |
+w: The bilirubin that the liver has already prepared for removal.
+y: To see whether the problem is in the liver or the bile ducts.
+h: Blocked bile ducts, gallstones, hepatitis, and some medicines.
+l: Low is normal.
+H: Show it to a doctor soon. A scan of the liver and gallbladder is a common next step.
+L: Nothing to do. Low is normal.
+d: See a doctor soon for yellow eyes, dark urine, pale stools, fever or belly pain.
+s: ml:bilirubin-blood-test
+
+= bil_i | Indirect bilirubin | Liver |
+w: The bilirubin that has not yet passed through the liver.
+y: To see whether red cells are breaking down too fast.
+h: Gilbert syndrome, a harmless family trait, red cells that break down early, long fasting, and G6PD deficiency.
+l: Low is normal.
+H: Eat regular meals. Ask your doctor whether to check haemoglobin and the reticulocyte count.
+L: Nothing to do. Low is normal.
+s: ml:bilirubin-blood-test
+
+= alb | Albumin | Liver |
+w: The main protein in your blood. The liver makes it, and it keeps fluid inside the vessels.
+y: To check the liver, the kidneys and nutrition.
+h: Too little water in the body.
+l: Liver disease, protein lost through the kidneys, poor food intake, long illness, and inflammation.
+H: @water
+L: @kcal
+d: See a doctor soon if your feet, face or belly are swelling.
+s: ml:albumin-blood-test nin
+
+= tp | Total protein | Liver |
+w: All the protein in your blood: albumin and globulin together.
+y: To check nutrition, the liver and the kidneys.
+h: Too little water in the body, long-term infection or inflammation, and some blood conditions.
+l: Poor food intake, liver disease, protein lost through the kidneys, and trouble absorbing food.
+H: Look at albumin and globulin to see which one is high. Drink enough water.
+L: @kcal
+s: ml:total-protein-and-albumin-globulin-a-g-ratio nin
+
+= glob | Globulin | Liver | globulin calculated
+w: A group of proteins that includes antibodies.
+y: To look at the immune system and the liver.
+h: Infection, including tuberculosis, inflammation, liver disease, immune conditions, and some blood cancers.
+l: Liver or kidney disease, poor nutrition, and some immune conditions.
+H: @repeat
+L: @kcal
+s: ml:globulin-test
+
+= ag | Albumin/Globulin ratio | Liver |
+w: Albumin divided by globulin.
+y: It shows which of the two proteins has moved.
+h: Low globulin. It is often without meaning.
+l: Low albumin or high globulin, as in liver or kidney disease, infection or inflammation.
+H: Look at albumin and globulin themselves. They say more.
+L: Look at albumin and globulin themselves, and show them to your doctor.
+s: ml:total-protein-and-albumin-globulin-a-g-ratio
+
+= creat | Creatinine | Kidney |
+w: Waste from your muscles that the kidneys remove.
+y: The main blood test for the kidneys.
+h: Kidneys that work less well, too little water in the body, much muscle or a lot of meat, creatine supplements, and some painkillers.
+l: Little muscle, pregnancy, and poor food intake.
+H: @kidney
+L: Usually nothing to do. If you are losing muscle or weight, tell your doctor.
+d: Go to a hospital if you pass very little urine, are swollen, or are breathless.
+i: Diabetes and high blood pressure are the main causes of kidney disease in India. Early kidney disease gives no signs, so look at eGFR and urine albumin too.
+s: ml:creatinine-test rssdi
+
+= egfr | Estimated GFR | Kidney | egfr ckd epi; egfr mdrd; gfr
+w: An estimate of how much blood your kidneys clean each minute. It is worked out from creatinine, age and sex.
+y: It shows kidney function better than creatinine alone.
+h: A high value is usually fine. It can be seen in young people, in pregnancy and early in diabetes.
+l: Kidneys that work less well, too little water in the body, and older age.
+H: Usually nothing to do.
+L: @kidney
+i: A value above 90 is usually normal, and one below 60 for three months or more needs a doctor. Very muscular people can get a falsely low value.
+s: ml:estimated-glomerular-filtration-rate-egfr-and-gfr-tests
+
+= urea | Urea | Kidney |
+w: Waste made when your body uses protein. The kidneys remove it.
+y: It is read with creatinine to check the kidneys.
+h: Too little water in the body, much protein in the diet, kidneys that work less well, and bleeding in the stomach.
+l: Little protein in the diet, drinking a lot of water, pregnancy, and liver disease.
+H: @kidney
+L: @kcal
+i: A slightly low urea is common in people who eat little protein, as in many vegetarian diets, and is usually harmless when creatinine and the liver tests are normal.
+s: ml:bun-blood-urea-nitrogen nin
+
+= bun | Blood urea nitrogen (BUN) | Kidney |
+w: The nitrogen part of urea, a waste from protein. It is about half of the urea number.
+y: It is read with creatinine to check the kidneys.
+h: Too little water in the body, much protein in the diet, kidneys that work less well, and bleeding in the stomach.
+l: Little protein in the diet, drinking a lot of water, pregnancy, and liver disease.
+H: @kidney
+L: @kcal
+i: A slightly low value is common in people who eat little protein and is usually harmless when creatinine and the liver tests are normal.
+s: ml:bun-blood-urea-nitrogen nin
+
+= bun_creat | BUN/Creatinine ratio | Kidney | bun creatinine ratio; bun creat ratio; bun creatinine; bun serum creatinine ratio
+w: Urea nitrogen divided by creatinine.
+y: It hints at why one of them has moved.
+h: Too little water in the body, much protein in the diet, and bleeding in the stomach.
+l: Little protein in the diet, liver disease, and much muscle.
+H: @water
+L: If BUN and creatinine are each normal, a low ratio is usually harmless.
+s: ml:bun-blood-urea-nitrogen
+
+= urea_creat | Urea/Creatinine ratio | Kidney | urea creatinine ratio; urea creat ratio; urea creatinine; blood urea creatinine ratio
+w: Urea divided by creatinine.
+y: It hints at why one of them has moved.
+h: Too little water in the body, much protein in the diet, and bleeding in the stomach.
+l: Little protein in the diet, liver disease, and much muscle.
+H: @water
+L: If urea and creatinine are each normal, a low ratio is usually harmless.
+s: ml:bun-blood-urea-nitrogen
+
+= uric | Uric acid | Kidney |
+w: Waste from substances called purines, which come from your cells and some foods.
+y: To check for gout and some kidney stones.
+h: Red meat, organ meat, some seafood, beer and other alcohol, sugary drinks, extra weight, kidneys that work less well, and some water tablets.
+l: Usually no meaning. Some medicines and a low-purine diet lower it.
+H: Drink enough water. Cut down alcohol, organ meat, red meat, shellfish and sugary drinks. Lose extra weight slowly, not by crash diets.
+L: Usually nothing to do.
+d: See a doctor for a hot, red, very painful joint, or for strong pain in the side.
+i: You do not have to give up dal. Plant purines matter much less than meat, alcohol and sugary drinks. A raised value without pain often needs no medicine.
+s: ml:uric-acid-test
+
+= cystatin | Cystatin C | Kidney | cystatin c; cystatin; serum cystatin c
+w: A small protein that the kidneys filter out.
+y: It checks the kidneys without being affected by muscle or meat.
+h: Kidneys that work less well, thyroid problems, steroid medicine, and inflammation.
+l: Usually no meaning.
+H: @kidney
+L: Nothing to do for this number alone.
+s: ml:estimated-glomerular-filtration-rate-egfr-and-gfr-tests
+
+= acr | Urine albumin/creatinine ratio | Kidney | albumin creatinine ratio; urine albumin creatinine ratio; acr; uacr; microalbumin creatinine ratio; urine microalbumin creatinine ratio; albumin creatinine ratio urine; urine acr
+w: How much of the protein albumin leaks into the urine.
+y: It finds early kidney damage, above all in diabetes and high blood pressure.
+h: Early kidney damage from diabetes or high blood pressure. For a short time also fever, hard exercise, or a urine infection.
+l: Low is good.
+H: Repeat the test, because it goes up and down. Keep sugar and blood pressure under control and keep salt under 5 g a day.
+L: Nothing to do. Low is good.
+i: People with diabetes should have this test regularly, even when they feel well and creatinine is normal.
+s: ml:microalbumin-creatinine-ratio rssdi
+
+= umalb | Urine microalbumin | Kidney | microalbumin; urine microalbumin; microalbumin urine; urinary microalbumin; urine albumin; micro albumin; microalbumin spot urine
+w: A very small amount of the protein albumin in the urine.
+y: It finds early kidney damage in diabetes and high blood pressure.
+h: Early kidney damage. For a short time also fever, hard exercise, or a urine infection.
+l: Low is good.
+H: Repeat the test, best as a ratio with creatinine. Keep sugar and blood pressure under control.
+L: Nothing to do. Low is good.
+s: ml:microalbumin-creatinine-ratio rssdi
+
+= upcr | Urine protein/creatinine ratio | Kidney | protein creatinine ratio; urine protein creatinine ratio; upcr; protein creatinine ratio urine; spot urine protein creatinine ratio; pcr urine
+w: How much protein leaks into the urine compared with creatinine.
+y: It replaces collecting urine for 24 hours.
+h: Kidney damage, high blood pressure in pregnancy, fever, or hard exercise.
+l: Low is good.
+H: Show it to a doctor soon, sooner if you are pregnant or your feet or face are swelling.
+L: Nothing to do. Low is good.
+s: ml:protein-in-urine

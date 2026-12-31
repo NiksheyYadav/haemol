@@ -119,7 +119,7 @@ var all = []*Test{
 		What: "the average amount of hemoglobin in one red blood cell.", LowNote: generalLow, HighNote: generalHigh},
 	{Code: "mchc", Name: "MCHC", LOINC: "786-4", Panel: "Blood count", Aliases: []string{"mchc", "mean corpuscular hemoglobin concentration", "mean corpuscular haemoglobin concentration"}, Unit: "g/dL", PlausLow: 20, PlausHi: 45, FbLow: 31.5, FbHigh: 34.5, HasFb: true,
 		What: "how concentrated the hemoglobin is inside red blood cells.", LowNote: generalLow, HighNote: generalHigh},
-	{Code: "rdw", Name: "RDW", LOINC: "788-0", Panel: "Blood count", Aliases: []string{"rdw", "rdw cv", "red cell distribution width", "rdw sd"}, Unit: "%", Percent: true, PlausLow: 8, PlausHi: 35, FbLow: 11.6, FbHigh: 14, HasFb: true,
+	{Code: "rdw", Name: "RDW", LOINC: "788-0", Panel: "Blood count", Aliases: []string{"rdw", "rdw cv", "red cell distribution width"}, Unit: "%", Percent: true, PlausLow: 8, PlausHi: 35, FbLow: 11.6, FbHigh: 14, HasFb: true,
 		What: "how much your red blood cells differ in size.", LowNote: generalLow, HighNote: generalHigh},
 	{Code: "neut", Name: "Neutrophils", LOINC: "770-8", Panel: "White cell types", Aliases: []string{"neutrophils", "neutrophil", "neutrophils percent", "polymorphs", "neutrophils %"}, Unit: "%", Percent: true, PlausLow: 0, PlausHi: 100, FbLow: 40, FbHigh: 80, HasFb: true,
 		What: "the share of white blood cells that are neutrophils.", LowNote: generalLow, HighNote: generalHigh},

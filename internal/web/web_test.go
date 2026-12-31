@@ -284,11 +284,13 @@ func TestConfirmGateAndExplanationGate(t *testing.T) {
 	if code != 200 {
 		t.Fatalf("results %d", code)
 	}
-	// the explanation never contains disease words
+	// The guide names common reasons in general. It never tells the reader that they have one.
 	low := strings.ToLower(string(body))
-	for _, bad := range []string{"anemia", "anaemia", "diabetes", "cancer", "leukemia", "you have ", "diagnos"} {
-		if strings.Contains(strings.ReplaceAll(low, "does not diagnose", ""), bad) && bad != "diagnos" {
-			t.Errorf("explanation contains %q", bad)
+	for _, d := range []string{"anaemia", "anemia", "diabetes", "cancer", "an infection", "thalassaemia", "hepatitis"} {
+		for _, p := range []string{"you have ", "you may have ", "you probably have ", "this means "} {
+			if strings.Contains(strings.ReplaceAll(low, "if you have ", ""), p+d) {
+				t.Errorf("explanation says %q", p+d)
+			}
 		}
 	}
 	// an edit after confirming reopens the report and withdraws the explanation
@@ -460,6 +462,109 @@ func TestSessionsAndCSRF(t *testing.T) {
 }
 
 // A full check-up report is often 20 to 40 pages, so the default limits must take one.
+// Word results are read, compared, explained and exported like numbers.
+func TestWordResultsAndGuide(t *testing.T) {
+	e := newEnv(t, nil)
+	u := e.newUser()
+	id := u.uploadPDF("forms/forms-4-pages.pdf")
+	u.waitReview(id)
+	type obs struct {
+		ID    string `json:"id"`
+		Known bool   `json:"known"`
+		Obs   struct {
+			Name  string `json:"raw_name"`
+			Panel string `json:"panel"`
+			Text  string `json:"text"`
+			Flag  string `json:"flag"`
+		} `json:"obs"`
+	}
+	read := func() (map[string]obs, []string) {
+		var r struct{ Observations []obs }
+		_, b := u.do("GET", "/api/reports/"+id, nil, nil)
+		if err := json.Unmarshal(b, &r); err != nil {
+			t.Fatal(err)
+		}
+		m, ids := map[string]obs{}, []string{}
+		for _, o := range r.Observations {
+			if !o.Known {
+				t.Errorf("%s has no guide entry", o.Obs.Name)
+			}
+			m[o.Obs.Panel+"/"+o.Obs.Name] = o
+			ids = append(ids, o.ID)
+		}
+		return m, ids
+	}
+	m, _ := read()
+	g := m["Urine/Glucose"]
+	if g.Obs.Text != "Negative" || g.Obs.Flag != "normal" {
+		t.Fatalf("urine glucose = %+v", g)
+	}
+	edit := func(oid, v string) (int, obs) {
+		var o obs
+		code, b := u.do("PATCH", "/api/reports/"+id+"/observations/"+oid, map[string]any{"value": v}, nil)
+		json.Unmarshal(b, &o)
+		return code, o
+	}
+	if code, o := edit(g.ID, "Trace"); code != 200 || o.Obs.Flag != "differs" || o.Obs.Panel != "Urine" || !o.Known {
+		t.Errorf("edit to Trace = %d %+v", code, o)
+	}
+	if code, o := edit(m["Urine/Creatinine"].ID, "90"); code != 200 || o.Obs.Panel != "Urine" {
+		t.Errorf("an edited urine row became a blood test: %d %+v", code, o)
+	}
+	if code, _ := edit(m["Vitamins and iron/VITAMIN B12"].ID, "low"); code != 422 {
+		t.Errorf("a word for a test with a number = %d, want 422", code)
+	}
+	_, ids := read()
+	if code, b := u.do("POST", "/api/reports/"+id+"/confirm", map[string]any{"reviewed": ids}, nil); code != 200 {
+		t.Fatalf("confirm %d %s", code, b)
+	}
+	var res struct {
+		Medical struct{ Counts struct{ Differs int } }
+		Patient struct {
+			Panels []struct {
+				Items []struct {
+					Name, Value, Status, Reasons, Do string
+					Num                              *float64
+					About                            *struct{ ID, India string }
+				}
+			}
+		}
+	}
+	_, b := u.do("GET", "/api/reports/"+id+"/results", nil, nil)
+	if err := json.Unmarshal(b, &res); err != nil {
+		t.Fatal(err)
+	}
+	if res.Medical.Counts.Differs != 1 {
+		t.Errorf("differs = %d, want 1", res.Medical.Counts.Differs)
+	}
+	for _, p := range res.Patient.Panels {
+		for _, it := range p.Items {
+			if it.About == nil {
+				t.Errorf("%s has no About text", it.Name)
+				continue
+			}
+			if out := it.Status == "low" || it.Status == "high" || it.Status == "differs"; out != (it.Reasons != "") || out != (it.Do != "") {
+				t.Errorf("%s is %s but reasons=%q do=%q", it.Name, it.Status, it.Reasons, it.Do)
+			}
+			if it.About.ID == "u_glu" && (it.Value != "Trace" || it.Num != nil) {
+				t.Errorf("urine glucose shown as %q num %v", it.Value, it.Num)
+			}
+		}
+	}
+	if _, b := u.do("GET", "/api/reports/"+id+"/export.csv", nil, nil); !strings.Contains(string(b), ",Trace,") {
+		t.Error("the word result is missing from the CSV")
+	}
+	if _, b := u.do("GET", "/api/reports/"+id+"/export.fhir.json", nil, nil); !strings.Contains(string(b), `"valueString": "Trace"`) {
+		t.Error("the word result is missing from the FHIR file")
+	}
+	// the guide itself is public and holds no user data
+	jar, _ := cookiejar.New(nil)
+	code, b := (&client{e: e, c: &http.Client{Jar: jar}}).do("GET", "/api/tests", nil, nil)
+	if code != 200 || !strings.Contains(string(b), `"id":"hgb"`) {
+		t.Errorf("guide = %d", code)
+	}
+}
+
 func TestLongReport(t *testing.T) {
 	def := LoadConfig()
 	if def.MaxPagesPerReport < 40 || def.GlobalOCRPagesDay < def.MaxPagesPerReport {
