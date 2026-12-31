@@ -61,3 +61,7 @@
 - Next: owner's yes for live; separate yes for push.
 - Final review fixes: a word result gets a verdict only when both sides are clear ("Pending" or "Not done" is never a finding); blood smear rows have their own entry; unusual or scanned word results and scanned guide-only tests must be checked by the user; urine names are marked "(urine)".
 - Release check must also upload an image-only copy of testdata/forms/forms-4-pages.pdf, because word results have not been read through Document Intelligence yet.
+
+## 2026-12-31 test guide LIVE (owner said "Ok" to live + push)
+- Image biomarkly:20261231155223, revision biomarkly--0000015. Rollback: `az containerapp update -n biomarkly -g rg-biomarkly --image bmacrpxv375.azurecr.io/biomarkly:20261231143504`.
+- Live checks: files equal local, 212 guide tests, smoke 33 of 33, picture-only copy of forms-4-pages.pdf 12 of 12 right (word results through Document Intelligence work; they ask for a check, as designed).
