@@ -44,3 +44,11 @@
 - Rules: real results never overshoot (levels checked exact), loop sleeps when idle, ripples hold still while the page scrolls, reduced motion shows the final state.
 - In the pinned scene use `Slide` (transform only). Repainting canvases there while scrolling stuttered badly on the user's laptop.
 - Checked: go vet, go test, local smoke with caps, 390 px frames (before the Slide change), reduced motion. Fast repeated scrolling still shows a few pauses here (old page 3-5, new 7 on a longer page).
+
+## 2026-12-31: motion design and long reports are LIVE
+- Live image `biomarkly:20261231143504` (revision 14). Previous: `20261231142024` (motion only), `20261230201848` (still design).
+- Limits: 60 pages a report, 20 MB, 200 scanned pages a day for the whole site (setting GLOBAL_OCR_PAGES_PER_DAY).
+- Reader: opens nested form blocks (`internal/pdftext/content.go`), own ToUnicode table, unreadable pages go to OCR. Rows: `internal/words/words.go`.
+- Checked live: a real 20-page lab report, a 40-page made-up scan (23 of 23), full smoke with caps.
+- Not read: word results ("Negative") and spans ("1-2"); they are listed for the user on the check screen.
+- Not tested: messy phone photos.
