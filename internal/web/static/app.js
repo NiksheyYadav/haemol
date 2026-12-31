@@ -621,7 +621,7 @@ async function resultsScreen(rep) {
   res.patient.panels.forEach(pan => pan.items.forEach(it => {
     const i = items.length, lv = level(it.num, it.low, it.high);
     items.push({ it });
-    if (lv != null) tubes.push({ i, lv, el: tube({ name: it.name, val: fmtN(it.num), level: 0, real: true, cap: capFor(pan.title), label: it.name + ' ' + it.value + ', ' + it.status_label, onclick: () => { if (view !== 'patient') set('patient'); pick(i, true); drip(tubes.find(t => t.i === i).el); } }) });
+    if (lv != null) tubes.push({ i, lv, el: tube({ name: it.name, val: (String(it.value).match(/^[<>]/) || [''])[0] + fmtN(it.num), level: 0, real: true, cap: capFor(pan.title), label: it.name + ' ' + it.value + ', ' + it.status_label, onclick: () => { if (view !== 'patient') set('patient'); pick(i, true); drip(tubes.find(t => t.i === i).el); } }) });
   }));
   const tp = h('button', { type: 'button', onclick: () => set('patient') }, 'For me');
   const tm = h('button', { type: 'button', onclick: () => set('medical') }, 'For my doctor');

@@ -256,6 +256,9 @@ var methodRe = regexp.MustCompile(`(?i)^\s*(method|methodology|machine|instrumen
 // Row titles used in advice tables ("Deficiency <20", "First trimester 0.1 - 2.5"), not tests.
 var adviceRe = regexp.MustCompile(`(?i)^\W*(very |extreme|moderate|low|high|normal|borderline|desirable|optimal|near|deficien|insufficien|sufficien|toxic|(pre)?-?diabet|impaired|(first|second|third|1st|2nd|3rd) trimester|pregnan|adults?\b|child|infant|newborn|(fe)?males?\b|(wo)?men\b|age\b|risk|category|stage|grade|(non-?)?smoker)`)
 
+// Titles over the columns of an advice table ("Adult", "Male"), not results.
+var groupRe = regexp.MustCompile(`(?i)^\W*(adults?|child(ren)?|p(a)?ediatric|(fe)?males?|(wo)?men)\b`)
+
 var spanRe = regexp.MustCompile(`^\s*[<>≤≥]?\s*\d+(?:\.\d+)?\s*(?:-|–|—|to)\s*\d+(?:\.\d+)?\b`)
 var limitRe = regexp.MustCompile(`^\s*(?:[<>≤≥]=?\s*\d|\d+(?:\.\d+)?\s*(?:-|–|—)\s*\d)`)
 var urineRe = regexp.MustCompile(`(?i)(?:sample|specimen)\s*(?:type)?\s*:?\s*:?\s*(urine)?\b`)
@@ -317,6 +320,15 @@ func ExtractAll(ws []Word, source string) ([]match.Row, []string) {
 	lines := groupLines(ws)
 	var rows []match.Row
 	var notRead []string
+	seen := map[string]bool{}
+	titles := map[int]float64{} // where the column titles are on each page
+	for _, l := range lines {
+		if _, ok := detectHeader(l); ok {
+			if _, had := titles[l.page]; !had {
+				titles[l.page] = l.yc
+			}
+		}
+	}
 	urine := false
 	var hdr header
 	haveHdr := false
@@ -396,7 +408,10 @@ func ExtractAll(ws []Word, source string) ([]match.Row, []string) {
 			continue
 		}
 		if name != "" && result != "" && len(result) <= 22 && (!res.OK || spanRe.MatchString(result)) {
-			if (rangeT != "" || unit != "") && !adviceRe.MatchString(result) {
+			// The patient's details stand above the column titles. They are not tests.
+			below := l.yc > titles[l.page] && !strings.Contains(name+result, ":")
+			if below && (rangeT != "" || unit != "") && !groupRe.MatchString(result) && !seen[name] {
+				seen[name] = true
 				notRead = append(notRead, name)
 			}
 			pending, last = heading{}, nil

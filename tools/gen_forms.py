@@ -69,6 +69,9 @@ for n in range(len(sheets)):
     for i, (a, b) in enumerate([("Patient Name", ": Made Up Person"), ("Age/Gender", ": 34Y 2M 0D /Male"), ("Sample Type", ": Urine" if n == 3 else ": Serum")]):
         put(f, 50, 60 + 20 * i, a, 11)
         put(f, 220, 60 + 20 * i, b, 11)
+    for i, (a, b) in enumerate([("Barcode", ": X000001"), ("Collected On", ": 01/Jan/2020 10:00AM"), ("Status", ": Final")]):
+        put(f, 400, 60 + 20 * i, a, 11)
+        put(f, 545, 60 + 20 * i, b, 11)
     for x, s in zip(X, ("Test Name", "Value", "Unit", "Bio. Ref Interval")):
         put(f, x, 160, s, 14)
     shrink = 0.92 if n == 1 else 1.0
