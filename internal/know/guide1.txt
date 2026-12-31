@@ -4,7 +4,7 @@
 # H what to do if high   L what to do if low   d when not to wait   i good to know in India   s sources
 # @name lines hold advice that several tests share.
 @iron: Eat iron-rich food every day: green leafy vegetables (palak, methi, chaulai), dals, chana, rajma, bajra and ragi, and meat, fish or liver if you eat them. Add vitamin C with the meal (nimbu, amla, guava), because it helps the body take in plant iron. Keep tea and coffee at least one hour away from meals. Ask a doctor to find the cause before you start iron tablets.
-@b12: Good sources are milk, curd, paneer, eggs, fish and meat. Plant foods have almost none, so ask your doctor whether you need a supplement if you are vegetarian or vegan.
+@b12: Good sources are milk, curd, paneer, eggs, fish and meat. Plant foods have almost none. Food alone is often too slow to correct a low level, so ask your doctor whether you need tablets or injections.
 @folate: Good sources are green leafy vegetables, dals, chana, rajma, peanuts and liver. Long cooking destroys folate, so cook greens lightly.
 @heart: Cut down fried snacks, vanaspati, bakery food, sweets and sugary drinks, and refined flour (maida). Eat more vegetables, whole grains, dals and a small handful of nuts. Aim for at least 30 minutes of brisk walking on most days, and stop smoking and tobacco. Your doctor decides about medicine from your whole risk, not from this number alone.
 @sugar: Choose whole grains and dals over white rice, maida and sweets, keep portions moderate, and avoid sugary drinks and juices. Walk for at least 30 minutes on most days. Losing some weight helps if you are overweight; for Indians a BMI above 23 already counts as high. Ask your doctor to confirm the result with another test.

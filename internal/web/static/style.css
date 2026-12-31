@@ -50,6 +50,7 @@ button:disabled{opacity:.4;cursor:default;background:var(--ink);border-color:var
 #nav a{text-decoration:none;font-weight:700;font-size:16px;white-space:nowrap}#nav a:hover{text-decoration:underline;text-decoration-thickness:3px}
 #nav button{background:none;border:0;padding:6px 0;color:var(--ink);font-size:16px;white-space:nowrap}#nav button:hover{text-decoration:underline;text-decoration-thickness:3px}
 @media(max-width:760px){#nav .wide{display:none}}
+@media(max-width:500px){.site-header{flex-wrap:wrap;gap:4px 16px}#nav{width:100%;justify-content:space-between}#nav a,#nav button{padding:8px 0}}
 
 /* ---------- tubes ---------- */
 .rack-scroll{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}

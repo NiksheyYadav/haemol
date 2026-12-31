@@ -252,4 +252,9 @@ func init() {
 	if err := parse(guide1 + "\n" + guide2); err != nil {
 		panic(err)
 	}
+	for _, t := range catalog.All() { // so that a search for "TLC" or "SGPT" finds its test
+		if e := byID[t.Code]; e != nil {
+			e.Aliases = append(append([]string{}, t.Aliases...), e.Aliases...)
+		}
+	}
 }

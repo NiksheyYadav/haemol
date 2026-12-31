@@ -65,6 +65,14 @@ func TestEntriesAreCompleteAndCareful(t *testing.T) {
 	}
 }
 
+func TestSearchKnowsShortNames(t *testing.T) {
+	for id, want := range map[string]string{"wbc": "tlc", "alt": "sgpt", "hct": "pcv", "glu_f": "fbs"} {
+		if !strings.Contains(" "+strings.Join(ByID(id).Aliases, " | ")+" ", " "+want+" ") {
+			t.Errorf("%s cannot be found by %q", id, want)
+		}
+	}
+}
+
 func TestSampleDecidesTheTest(t *testing.T) {
 	for _, c := range []struct {
 		name  string

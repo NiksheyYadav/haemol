@@ -52,3 +52,10 @@
 - Checked live: a real 20-page lab report, a 40-page made-up scan (23 of 23), full smoke with caps.
 - Not read: word results ("Negative") and spans ("1-2"); they are listed for the user on the check screen.
 - Not tested: messy phone photos.
+
+## 2026-12-31 test guide for India (NOT live, NOT pushed)
+- 211 tests explained; reasons + tips on out-of-range results; About button per result; "What stands out" list; public searchable page #/tests (GET /api/tests); word results are now real results.
+- Checked: all Go tests; 57 numbers of the owner's report and 92 synthetic values unchanged; 18 word results now read; 75 of 75 results have an entry; forced checks on that report 14 -> 4; browser at desktop and 375 px; smoke test on the local copy.
+- Not checked: no doctor has reviewed the text; real phone; Document Intelligence with word results on a scan.
+- Phone header: menu goes on its own line under 500 px.
+- Next: owner's yes for live; separate yes for push.
