@@ -81,7 +81,7 @@ func (c *Client) Read(ctx context.Context, data []byte, mime, pages string) ([]w
 	if poll == 0 {
 		poll = 1500 * time.Millisecond
 	}
-	for i := 0; i < 80; i++ {
+	for i := 0; i < 150; i++ {
 		select {
 		case <-ctx.Done():
 			return nil, ctx.Err()

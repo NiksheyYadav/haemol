@@ -40,7 +40,7 @@ func main() {
 	defer st.Close()
 	srv := web.New(ctx, cfg, st, log)
 	go srv.PurgeLoop(ctx)
-	hs := &http.Server{Addr: cfg.Listen, Handler: srv.Handler(), ReadHeaderTimeout: 10 * time.Second, ReadTimeout: 60 * time.Second, WriteTimeout: 60 * time.Second, IdleTimeout: 120 * time.Second}
+	hs := &http.Server{Addr: cfg.Listen, Handler: srv.Handler(), ReadHeaderTimeout: 10 * time.Second, ReadTimeout: 3 * time.Minute, WriteTimeout: 3 * time.Minute, IdleTimeout: 120 * time.Second}
 	go func() {
 		<-ctx.Done()
 		sc, c := context.WithTimeout(context.Background(), 15*time.Second)

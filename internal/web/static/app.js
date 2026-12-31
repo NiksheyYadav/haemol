@@ -364,7 +364,7 @@ function pageHome() {
   const qa = [
     ['Is this medical advice?', 'No. Biomarkly is not a medical device. It explains each number in general terms. Your doctor knows the rest of you.'],
     ['Will it tell me what disease I have?', 'No. It does not diagnose and it does not predict. It compares each value with the range your lab printed.'],
-    ['What can I upload?', (cfg.ocr ? 'A PDF, a photo or a scan' : 'A PDF that has its own text') + ', up to ' + (cfg.max_file_mb || 10) + ' MB and ' + (cfg.max_pages || 12) + ' pages.' + (cfg.ocr ? ' Photos and scans are harder to read, so check those values with extra care.' : ' Photos and scans are not switched on yet.')],
+    ['What can I upload?', (cfg.ocr ? 'A PDF, a photo or a scan' : 'A PDF that has its own text') + ', up to ' + (cfg.max_file_mb || 20) + ' MB and ' + (cfg.max_pages || 60) + ' pages.' + (cfg.ocr ? ' Photos and scans are harder to read, so check those values with extra care.' : ' Photos and scans are not switched on yet.')],
     ['What if it reads a number wrong?', 'You fix it, remove it, or add one by hand. Nothing is explained until you confirm the values.'],
     ['Who can see my report?', 'Only your account. There are no ads and no trackers. Files are stored and read on Microsoft Azure.'],
     ['How long do you keep it?', days + ' days, then the file and its values are deleted. You can keep a report longer, or delete it sooner.'],

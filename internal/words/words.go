@@ -250,22 +250,90 @@ func unionBox(page int, cs []cell) match.Box {
 	return b
 }
 
+// Lines that describe how a test was done. They are never part of a test's name.
+var methodRe = regexp.MustCompile(`(?i)^\s*(method|methodology|machine|instrument|analy[sz]er|equipment|technology|technique|principle|specimen|sample\s*type|kit)\s*(name|used)?\s*[:\-]`)
+
+// Row titles used in advice tables ("Deficiency <20", "First trimester 0.1 - 2.5"), not tests.
+var adviceRe = regexp.MustCompile(`(?i)^\W*(very |extreme|moderate|low|high|normal|borderline|desirable|optimal|near|deficien|insufficien|sufficien|toxic|(pre)?-?diabet|impaired|(first|second|third|1st|2nd|3rd) trimester|pregnan|adults?\b|child|infant|newborn|(fe)?males?\b|(wo)?men\b|age\b|risk|category|stage|grade|(non-?)?smoker)`)
+
+var spanRe = regexp.MustCompile(`^\s*[<>≤≥]?\s*\d+(?:\.\d+)?\s*(?:-|–|—|to)\s*\d+(?:\.\d+)?\b`)
+var limitRe = regexp.MustCompile(`^\s*(?:[<>≤≥]=?\s*\d|\d+(?:\.\d+)?\s*(?:-|–|—)\s*\d)`)
+var urineRe = regexp.MustCompile(`(?i)(?:sample|specimen)\s*(?:type)?\s*:?\s*:?\s*(urine)?\b`)
+
+// nearest puts every cell in the column whose title starts closest to it. Some
+// pages are printed a little smaller than their titles, so values drift left.
+func (h header) nearest(cs []cell) map[role][]string {
+	out := map[role][]string{}
+	for i, c := range cs {
+		best, d := roleOther, 0.085
+		for _, col := range h.cols {
+			if g := abs(c.x0 - col.x0); g < d {
+				best, d = col.r, g
+			}
+		}
+		if i == 0 && best == roleOther {
+			best = roleName
+		}
+		if best == roleOther {
+			return nil
+		}
+		out[best] = append(out[best], c.text)
+	}
+	return out
+}
+
+// heading is a line with only text in the name column: a section title or half a name.
+type heading struct {
+	text   string
+	x0, yc float64
+	page   int
+}
+
+// joins reports whether the heading is the first half of the name printed under it.
+func (p heading) joins(name string, l line) bool {
+	if p.text == "" || p.page != l.page || upperRe.MatchString(p.text) && !upperRe.MatchString(name) {
+		return false
+	}
+	both, alone := catalog.Lookup(p.text+" "+name), catalog.Lookup(name)
+	if both != nil && both != alone {
+		return true
+	}
+	if alone != nil {
+		return false
+	}
+	first := l.cells[0]
+	return abs(first.x0-p.x0) < 0.004 && l.yc-p.yc < 1.75*(first.y1-first.y0)
+}
+
 // Extract reads rows from positioned words.
 func Extract(ws []Word, source string) []match.Row {
+	rows, _ := ExtractAll(ws, source)
+	return rows
+}
+
+// ExtractAll also returns the names of tests whose result is not a single number,
+// such as "Negative" or "1-2". They are not read, and the reader must say so.
+func ExtractAll(ws []Word, source string) ([]match.Row, []string) {
 	lines := groupLines(ws)
 	var rows []match.Row
+	var notRead []string
+	urine := false
 	var hdr header
 	haveHdr := false
-	pendingName := ""
+	var pending heading
 	var last *match.Row
 	for _, l := range lines {
+		if m := urineRe.FindStringSubmatch(l.text()); m != nil && strings.Contains(l.text(), ":") {
+			urine = m[1] != ""
+		}
 		if h, ok := detectHeader(l); ok {
 			hdr, haveHdr = h, true
-			pendingName, last = "", nil
+			pending, last = heading{}, nil
 			continue
 		}
 		if !haveHdr {
 			if r, ok := inlineRow(l, source); ok {
+				r.Urine = urine
 				rows = append(rows, r)
 			}
 			continue
@@ -292,10 +360,19 @@ func Extract(ws []Word, source string) []match.Row {
 		}
 		texts := map[role][]string{}
 		var used []cell
+		advice := false // a limit printed in the name column: a row of an advice table
 		for _, c := range l.cells {
 			r := hdr.zoneOf(c)
+			if r == roleName && len(texts[r]) > 0 && limitRe.MatchString(c.text) {
+				advice = true
+			}
 			texts[r] = append(texts[r], c.text)
 			used = append(used, c)
+		}
+		if len(texts[roleName]) > 1 && !match.ParseResult(strings.Join(texts[roleResult], " ")).OK {
+			if n := hdr.nearest(l.cells); n != nil && len(n[roleName]) == 1 && len(n[roleResult]) == 1 {
+				texts, advice = n, false
+			}
 		}
 		name := strings.Join(texts[roleName], " ")
 		result := strings.Join(texts[roleResult], " ")
@@ -303,37 +380,60 @@ func Extract(ws []Word, source string) []match.Row {
 		unit := strings.Join(texts[roleUnit], " ")
 		flag := strings.Join(texts[roleFlag], " ")
 		if spans {
-			pendingName = ""
+			pending = heading{}
 			continue
 		}
-		res := match.ParseResult(result)
-		switch {
-		case res.OK && (name != "" || pendingName != ""):
-			if name == "" {
-				name = pendingName
-			} else if pendingName != "" && !upperRe.MatchString(pendingName) {
-				name = pendingName + " " + name
+		if methodRe.MatchString(name) && result == "" {
+			name = "" // the line may still hold the next part of a range
+			if rangeT == "" {
+				continue
 			}
-			r := match.Row{Name: name, Result: result, Unit: unit, Range: rangeT, Flag: flag, Box: unionBox(l.page, used), Source: source}
+		}
+		res := match.ParseResult(result)
+		known := name != "" && catalog.Lookup(name) != nil
+		if advice || name != "" && !hasLetters(name) || !known && adviceRe.MatchString(name) && result != "" {
+			pending, last = heading{}, nil
+			continue
+		}
+		if name != "" && result != "" && len(result) <= 22 && (!res.OK || spanRe.MatchString(result)) {
+			if (rangeT != "" || unit != "") && !adviceRe.MatchString(result) {
+				notRead = append(notRead, name)
+			}
+			pending, last = heading{}, nil
+			continue
+		}
+		switch {
+		case res.OK && !spanRe.MatchString(result) && (name != "" || pending.text != ""):
+			if name == "" {
+				name = pending.text
+			} else if pending.joins(name, l) {
+				name = pending.text + " " + name
+			}
+			r := match.Row{Name: name, Result: result, Unit: unit, Range: rangeT, Flag: flag, Box: unionBox(l.page, used), Source: source, Urine: urine}
 			rows = append(rows, r)
 			last = &rows[len(rows)-1]
-			pendingName = ""
+			pending = heading{}
 		case !res.OK && name == "" && rangeT != "" && last != nil && l.page == last.Box.Page:
 			// continuation line of a banded range, e.g. "Borderline 200 - 239"
 			last.Range += " | " + rangeT
 			last.Box = unionBoxWith(last.Box, unionBox(l.page, used))
 		case !res.OK && name != "" && result == "" && hasLetters(name):
+			if last != nil && l.page == last.Box.Page && len(name) < 40 && strings.Count(last.Name, "(") > strings.Count(last.Name, ")") && strings.Contains(name, ")") {
+				last.Name += " " + name // "HS-CRP (HIGH SENSITIVITY C-REACTIVE" + "PROTEIN)"
+				last.Box = unionBoxWith(last.Box, unionBox(l.page, used))
+				continue
+			}
 			if upperRe.MatchString(name) || strings.HasSuffix(name, ":") {
-				pendingName = "" // section title, e.g. "LIPID PROFILE"
+				pending = heading{} // section title, e.g. "LIPID PROFILE"
 			} else {
-				pendingName = name // possibly the first half of a wrapped name
+				pending = heading{name, l.cells[0].x0, l.yc, l.page} // possibly the first half of a wrapped name
 			}
 			last = nil
 		default:
 			// notes, comments, footers: ignore
 		}
 	}
-	return rows
+	return rows, notRead
 }
 
 func unionBoxWith(a, b match.Box) match.Box {

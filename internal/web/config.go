@@ -53,8 +53,8 @@ func LoadConfig() Config {
 	}
 	return Config{
 		DatabaseURL: os.Getenv("DATABASE_URL"), PublicURL: os.Getenv("PUBLIC_URL"), Listen: listen,
-		MaxFileMB: envInt("MAX_FILE_MB", 10), MaxPagesPerReport: envInt("MAX_PAGES_PER_REPORT", 12),
-		MaxUploadsPerDay: envInt("MAX_UPLOADS_PER_DAY", 5), GlobalOCRPagesDay: envInt("GLOBAL_OCR_PAGES_PER_DAY", 60),
+		MaxFileMB: envInt("MAX_FILE_MB", 20), MaxPagesPerReport: envInt("MAX_PAGES_PER_REPORT", 60),
+		MaxUploadsPerDay: envInt("MAX_UPLOADS_PER_DAY", 5), GlobalOCRPagesDay: envInt("GLOBAL_OCR_PAGES_PER_DAY", 200),
 		GlobalUploadsDay: envInt("GLOBAL_UPLOADS_PER_DAY", 150), SignupsPerIPHour: envInt("SIGNUPS_PER_IP_HOUR", 5),
 		GlobalSignupsDay: envInt("GLOBAL_SIGNUPS_PER_DAY", 100), SignupsDisabled: envBool("SIGNUPS_DISABLED"), ReadOnly: envBool("READ_ONLY"),
 		RetentionDays: envInt("RETENTION_DAYS", 7), DocIntelEndpoint: os.Getenv("DOCINTEL_ENDPOINT"), DocIntelKey: os.Getenv("DOCINTEL_KEY"),

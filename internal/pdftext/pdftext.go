@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"sort"
 	"strings"
+	"unicode"
 
 	"github.com/biomarkly/biomarkly/internal/words"
 	"github.com/ledongthuc/pdf"
@@ -26,6 +27,27 @@ type Result struct {
 }
 
 const minWordsPerTextPage = 15
+
+// Labs often print "hard" spaces, which are not spaces to Go's regular expressions.
+var plainText = strings.NewReplacer("\u00a0", " ", "\u2007", " ", "\u202f", " ",
+	"\u00ad", "-", "\u2010", "-", "\u2011", "-", "\u2212", "-") // some fonts store "-" as a soft hyphen or a minus sign
+
+// Count opens the file and returns its number of pages without reading them.
+func Count(data []byte) (n int, err error) {
+	defer func() {
+		if r := recover(); r != nil {
+			err = fmt.Errorf("pdf could not be read: %v", r)
+		}
+	}()
+	r, err := pdf.NewReader(bytes.NewReader(data), int64(len(data)))
+	if err != nil {
+		return 0, err
+	}
+	if n = r.NumPage(); n <= 0 {
+		return 0, errors.New("pdf has no pages")
+	}
+	return n, nil
+}
 
 // Read extracts words with positions. It never panics on a broken file.
 func Read(data []byte) (res Result, err error) {
@@ -50,18 +72,35 @@ func Read(data []byte) (res Result, err error) {
 			continue
 		}
 		w, h := pageSize(p)
-		texts := p.Content().Text
+		texts := pageTexts(p)
 		ws := toWords(i, texts, w, h)
 		res.Pages = append(res.Pages, Page{Number: i, Words: ws})
-		if len(ws) < minWordsPerTextPage {
+		if len(ws) < minWordsPerTextPage || unreadable(ws) {
 			res.ScanPages = append(res.ScanPages, i)
 		}
 	}
 	return res, nil
 }
 
+// unreadable reports text that came out as broken codes. Such a page needs OCR.
+func unreadable(ws []words.Word) bool {
+	bad, all := 0, 0
+	for _, w := range ws {
+		for _, r := range w.Text {
+			all++
+			if r == unicode.ReplacementChar || unicode.IsControl(r) || unicode.Is(unicode.Co, r) {
+				bad++
+			}
+		}
+	}
+	return bad*5 > all
+}
+
 func pageSize(p pdf.Page) (float64, float64) {
 	mb := p.V.Key("MediaBox")
+	for up, i := p.V.Key("Parent"), 0; mb.Kind() == pdf.Null && up.Kind() == pdf.Dict && i < 20; up, i = up.Key("Parent"), i+1 {
+		mb = up.Key("MediaBox") // the size can be set once for all pages
+	}
 	if mb.Kind() == pdf.Array && mb.Len() == 4 {
 		x0, y0, x1, y1 := mb.Index(0).Float64(), mb.Index(1).Float64(), mb.Index(2).Float64(), mb.Index(3).Float64()
 		if x1-x0 > 0 && y1-y0 > 0 {
@@ -82,7 +121,7 @@ func toWords(page int, ts []pdf.Text, w, h float64) []words.Word {
 		if strings.TrimSpace(t.S) == "" && t.S == "" {
 			continue
 		}
-		runs = append(runs, run{t.X, t.Y, t.FontSize, t.W, t.S})
+		runs = append(runs, run{t.X, t.Y, t.FontSize, t.W, plainText.Replace(t.S)})
 	}
 	sort.SliceStable(runs, func(i, j int) bool {
 		if abs(runs[i].y-runs[j].y) > 0.3*maxf(runs[i].fs, 1) {

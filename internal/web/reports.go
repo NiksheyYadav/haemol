@@ -86,12 +86,12 @@ func (s *Server) upload(w http.ResponseWriter, r *http.Request, owner string) {
 	}
 	pages := 1
 	if mime == "application/pdf" {
-		pr, err := pdftext.Read(data)
+		n, err := pdftext.Count(data)
 		if err != nil {
 			fail(w, 422, "This PDF could not be opened. It may be damaged or locked with a password.")
 			return
 		}
-		pages = len(pr.Pages)
+		pages = n
 		if pages > s.cfg.MaxPagesPerReport {
 			fail(w, 422, fmt.Sprintf("This report has %d pages. The limit is %d pages.", pages, s.cfg.MaxPagesPerReport))
 			return
@@ -163,6 +163,7 @@ func (s *Server) process(owner, id string, data []byte, mime string) {
 				} else {
 					ocr := report.Build(ws, "docintel", pages, nil, rd.Sex)
 					rd.Observations = append(rd.Observations, ocr.Observations...)
+					rd.NotRead = append(rd.NotRead, ocr.NotRead...)
 					if rd.Sex == "" {
 						rd.Sex, rd.Age = ocr.Sex, ocr.Age
 					}
@@ -173,6 +174,17 @@ func (s *Server) process(owner, id string, data []byte, mime string) {
 	match.ReportChecks(rd.Observations)
 	if len(rd.Observations) == 0 && detail == "" {
 		detail = "No test values could be read from this file. Is it a lab report? You can also add values by hand."
+	}
+	if n := len(rd.NotRead); n > 0 {
+		list := rd.NotRead
+		if n > 25 {
+			list = list[:25]
+		}
+		note := "Some results are words or a span, such as Negative or 1-2. Biomarkly reads only single numbers, so please look at these on your report: " + strings.Join(list, ", ")
+		if n > len(list) {
+			note += fmt.Sprintf(" and %d more", n-len(list))
+		}
+		detail = strings.TrimSpace(detail + " " + note + ".")
 	}
 	if err := s.st.SetObservations(ctx, owner, id, rd.Observations); err != nil {
 		s.log.Error("save observations", "err", err.Error())

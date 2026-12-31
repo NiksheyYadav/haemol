@@ -458,3 +458,40 @@ func TestSessionsAndCSRF(t *testing.T) {
 		t.Error("session survived logout")
 	}
 }
+
+// A full check-up report is often 20 to 40 pages, so the default limits must take one.
+func TestLongReport(t *testing.T) {
+	def := LoadConfig()
+	if def.MaxPagesPerReport < 40 || def.GlobalOCRPagesDay < def.MaxPagesPerReport {
+		t.Fatalf("limits: %d pages a report, %d scanned pages a day", def.MaxPagesPerReport, def.GlobalOCRPagesDay)
+	}
+	e := newEnv(t, func(c *Config) { c.MaxFileMB = def.MaxFileMB; c.MaxPagesPerReport = def.MaxPagesPerReport })
+	u := e.newUser()
+	id := u.uploadPDF("long/long-40-text.pdf")
+	u.waitReview(id)
+	_, body := u.do("GET", "/api/reports/"+id, nil, nil)
+	var got struct {
+		Report       struct{ Pages int }
+		Observations []struct {
+			Obs struct {
+				Box *struct{ Page int }
+			}
+		}
+	}
+	if err := json.Unmarshal(body, &got); err != nil {
+		t.Fatal(err)
+	}
+	byPage := map[int]int{}
+	for _, o := range got.Observations {
+		if o.Obs.Box != nil {
+			byPage[o.Obs.Box.Page]++
+		}
+	}
+	if got.Report.Pages != 40 || byPage[38] != 14 || byPage[3] == 0 || len(byPage) != 2 {
+		t.Errorf("pages = %d, values by page = %v; want 40 pages, 14 values on page 38, some on page 3, none elsewhere", got.Report.Pages, byPage)
+	}
+	small := newEnv(t, func(c *Config) { c.MaxPagesPerReport = 39 })
+	if code, _ := small.newUser().do("POST", "/api/reports", nil, fileForm("l.pdf", synth(t, "long/long-40-text.pdf"))); code != 422 {
+		t.Errorf("one page over the limit = %d, want 422", code)
+	}
+}

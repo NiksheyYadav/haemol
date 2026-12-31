@@ -101,7 +101,7 @@ az containerapp env show -n "$ENVN" -g "$RG" >/dev/null 2>&1 || az containerapp 
 say "Deploying the app (one replica, 0.5 vCPU, 1 GiB)"
 ACR_USER="$(az acr credential show -n "$ACR" --query username -o tsv)"
 ACR_PASS="$(az acr credential show -n "$ACR" --query 'passwords[0].value' -o tsv)"
-LIMITS="MAX_UPLOADS_PER_DAY=${MAX_UPLOADS_PER_DAY:-5} GLOBAL_UPLOADS_PER_DAY=${GLOBAL_UPLOADS_PER_DAY:-60} GLOBAL_OCR_PAGES_PER_DAY=${GLOBAL_OCR_PAGES_PER_DAY:-40} GLOBAL_SIGNUPS_PER_DAY=${GLOBAL_SIGNUPS_PER_DAY:-40} SIGNUPS_PER_IP_HOUR=${SIGNUPS_PER_IP_HOUR:-5} RETENTION_DAYS=${RETENTION_DAYS:-7}"
+LIMITS="MAX_UPLOADS_PER_DAY=${MAX_UPLOADS_PER_DAY:-5} GLOBAL_UPLOADS_PER_DAY=${GLOBAL_UPLOADS_PER_DAY:-60} GLOBAL_OCR_PAGES_PER_DAY=${GLOBAL_OCR_PAGES_PER_DAY:-200} GLOBAL_SIGNUPS_PER_DAY=${GLOBAL_SIGNUPS_PER_DAY:-40} SIGNUPS_PER_IP_HOUR=${SIGNUPS_PER_IP_HOUR:-5} RETENTION_DAYS=${RETENTION_DAYS:-7}"
 if az containerapp show -n "$APP" -g "$RG" >/dev/null 2>&1; then
   az containerapp secret set -n "$APP" -g "$RG" --secrets "dburl=$DBURL" "dikey=$DI_KEY" "acrpass=$ACR_PASS" -o none
   az containerapp update -n "$APP" -g "$RG" --image "$IMAGE" -o none

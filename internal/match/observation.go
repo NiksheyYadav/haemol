@@ -21,6 +21,7 @@ type Row struct {
 	Name, Result, Unit, Range, Flag string
 	Box                             Box
 	Source                          string // native | docintel | vlm
+	Urine                           bool   // the sample was urine, so blood test names do not apply
 }
 
 // Check is the result of one self-consistency test.
@@ -115,10 +116,16 @@ func Build(row Row, sex string) (Observation, bool) {
 	o.PrintedUnit = unitText
 
 	t := catalog.Lookup(o.RawName)
+	if row.Urine {
+		t = nil // "Creatinine" in urine is not the blood test
+	}
 	if t == nil {
 		o.Value, o.Unit = res.Value, unitText
 		o.DisplayName = o.RawName
 		o.Panel = "Other"
+		if row.Urine {
+			o.Panel = "Urine"
+		}
 		o.Notes = append(o.Notes, "This test name is not in Biomarkly's list, so it is shown but not explained.")
 		if o.RangeRaw != "" {
 			rg := ParseRange(rangeText)

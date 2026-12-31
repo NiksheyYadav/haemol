@@ -14,6 +14,10 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
+	if len(os.Args) > 2 && os.Args[2] == "-lines" {
+		printLines(data)
+		return
+	}
 	rd, err := report.ReadNative(data, "")
 	if err != nil {
 		panic(err)

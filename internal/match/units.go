@@ -43,7 +43,12 @@ var unitFactor = map[string]map[string]float64{
 	"crp": {"mg/l": 1, "mg/dl": 10}, "esr": {"mm/h": 1, "mm/hr": 1, "mm/1sthr": 1, "mm/1hr": 1, "mm/hour": 1, "mm/1sthour": 1},
 	"alt": {"u/l": 1, "iu/l": 1, "u/ml": 1000}, "ast": {"u/l": 1, "iu/l": 1}, "alp": {"u/l": 1, "iu/l": 1}, "ggt": {"u/l": 1, "iu/l": 1},
 	"hct": {"%": 1}, "mcv": {"fl": 1, "um3": 1, "cu.micron": 1, "cumicron": 1}, "mch": {"pg": 1, "uug": 1}, "rdw": {"%": 1},
-	"hba1c": {"%": 1}, "chol_hdl": {"": 1, "ratio": 1}, "ag": {"": 1, "ratio": 1},
+	"hba1c": {"%": 1}, "chol_hdl": {"": 1, "ratio": 1}, "ag": {"": 1, "ratio": 1}, "ldl_hdl": {"": 1, "ratio": 1},
+	"bil_i": {"mg/dl": 1, "mg%": 1, "umol/l": 0.05848}, "nonhdl": {"mg/dl": 1, "mg%": 1, "mmol/l": 38.67},
+	"apoa1": {"mg/dl": 1, "g/l": 100}, "apob": {"mg/dl": 1, "g/l": 100},
+	"amyl": {"u/l": 1, "iu/l": 1}, "lipase": {"u/l": 1, "iu/l": 1}, "uibc": {"ug/dl": 1, "mcg/dl": 1, "umol/l": 5.585}, "tsat": {"%": 1},
+	"hcy": {"umol/l": 1}, "testo": {"ng/dl": 1, "ng/ml": 100, "nmol/l": 28.84}, "rf": {"iu/ml": 1, "u/ml": 1},
+	"egfr": {"ml/min/1.73m2": 1, "ml/min/1.73m²": 1, "ml/min/1.73sqm": 1, "ml/min": 1},
 }
 
 // ConvertUnit converts a printed value+unit into the canonical unit of the test.

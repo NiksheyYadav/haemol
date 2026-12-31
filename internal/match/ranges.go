@@ -41,7 +41,7 @@ func f(s string) *float64 {
 // ParseRange reads printed range text. Several parts may be joined with " | ".
 func ParseRange(raw string) Range {
 	r := Range{Raw: strings.TrimSpace(raw)}
-	text := strings.NewReplacer("\n", "|", ";", "|").Replace(raw)
+	text := strings.NewReplacer("\n", "|", ";", "|", "\u00a0", " ", "\u2212", "-", "\u2010", "-", "\u2011", "-").Replace(raw)
 	for _, seg := range strings.Split(text, "|") {
 		seg = strings.TrimSpace(seg)
 		if seg == "" {

@@ -7,8 +7,8 @@ import (
 )
 
 var (
-	sexRe = regexp.MustCompile(`(?i)\b(?:sex|gender)\s*[:/\-]?\s*(male|female|m|f)\b|\bage\s*/\s*sex\s*[:\-]?\s*\d+\s*(?:y|yrs?|years?)?\s*/\s*(male|female|m|f)\b|\b\d+\s*(?:y|yrs?|years?)\s*/\s*(male|female|m|f)\b|\((m|f)\)`)
-	ageRe = regexp.MustCompile(`(?i)\bage\s*[:/\-]?\s*(\d{1,3})\b|\b(\d{1,3})\s*(?:y|yrs?|years?)\s*/`)
+	sexRe = regexp.MustCompile(`(?i)\b(?:sex|gender)\s*[:/\-]?\s*(male|female|m|f)\b|\bage\s*/\s*sex\s*[:\-]?\s*\d+\s*(?:y|yrs?|years?)?\s*/\s*(male|female|m|f)\b|\b\d+\s*(?:y|yrs?|years?)\s*(?:\d+\s*(?:m|mos?|months?)\s*)?(?:\d+\s*(?:d|days?)\s*)?/\s*(male|female|m|f)\b|\((m|f)\)`)
+	ageRe = regexp.MustCompile(`(?i)\bage\s*[:/\-]?\s*(\d{1,3})\b|\b(\d{1,3})\s*(?:y|yrs?|years?)\s*(?:\d+\s*(?:m|mos?|months?)\s*)?(?:\d+\s*(?:d|days?)\s*)?/`)
 )
 
 // HeaderFacts looks at the first lines of the first page for sex and age.
