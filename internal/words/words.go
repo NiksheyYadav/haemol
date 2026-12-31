@@ -9,7 +9,6 @@ import (
 	"unicode"
 
 	"github.com/biomarkly/biomarkly/internal/catalog"
-	"github.com/biomarkly/biomarkly/internal/know"
 	"github.com/biomarkly/biomarkly/internal/match"
 )
 
@@ -309,6 +308,15 @@ func (p heading) joins(name string, l line) bool {
 	return abs(first.x0-p.x0) < 0.004 && l.yc-p.yc < 1.75*(first.y1-first.y0)
 }
 
+// wordFits keeps sentences out: a word result is short, except in a blood smear.
+func wordFits(name, result string, urine bool) bool {
+	if len(result) <= 22 {
+		return true
+	}
+	e := match.WordGuide(name, result, urine)
+	return len(result) <= 60 && e != nil && e.ID == "smear"
+}
+
 // Extract reads rows from positioned words.
 func Extract(ws []Word, source string) []match.Row {
 	rows, _ := ExtractAll(ws, source)
@@ -408,12 +416,16 @@ func ExtractAll(ws []Word, source string) ([]match.Row, []match.Row) {
 			pending, last = heading{}, nil
 			continue
 		}
-		if name != "" && result != "" && len(result) <= 22 && match.IsWord(result) {
+		if name != "" && result != "" && match.IsWord(result) && wordFits(name, result, urine) {
 			// The patient's details stand above the column titles. They are not tests.
 			below := l.yc > titles[l.page] && !strings.Contains(name, ":") && (!strings.Contains(result, ":") || titreRe.MatchString(result))
-			test := rangeT != "" || unit != "" || know.LookupWord(name, urine) != nil
-			if below && test && !groupRe.MatchString(result) && !seen[name] {
-				seen[name] = true
+			e := match.WordGuide(name, result, urine)
+			key := name // "RBC" can stand in the smear and again in the urine test
+			if e != nil {
+				key += "/" + e.ID
+			}
+			if below && (rangeT != "" || unit != "" || e != nil) && !groupRe.MatchString(result) && !seen[key] {
+				seen[key] = true
 				wordRows = append(wordRows, match.Row{Name: name, Result: result, Unit: unit, Range: rangeT, Box: unionBox(l.page, used), Source: source, Urine: urine})
 			}
 			pending, last = heading{}, nil

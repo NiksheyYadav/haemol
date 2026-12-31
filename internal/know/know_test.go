@@ -99,10 +99,4 @@ func TestSampleDecidesTheTest(t *testing.T) {
 	if e := Lookup("Calcium", true); e != nil {
 		t.Errorf("urine calcium must not get the blood text, got %s", e.ID)
 	}
-	if e := LookupWord("Glucose", false); e == nil || e.ID != "u_glu" {
-		t.Error("a word result for glucose is a urine test")
-	}
-	if e := LookupWord("HBsAg", false); e == nil || e.ID != "hbsag" {
-		t.Error("HBsAg not found")
-	}
 }

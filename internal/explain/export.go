@@ -20,7 +20,7 @@ func CSV(obs []match.Observation) []byte {
 		if o.Text != "" {
 			v = o.Text
 		}
-		w.Write([]string{o.DisplayName, o.RawName, v, o.Unit, o.RangeRaw, o.RangeText, o.RangeSource, o.Flag, o.LabFlag, strconv.Itoa(o.Box.Page), o.Source, o.LOINC})
+		w.Write([]string{nameOf(o), o.RawName, v, o.Unit, o.RangeRaw, o.RangeText, o.RangeSource, o.Flag, o.LabFlag, strconv.Itoa(o.Box.Page), o.Source, o.LOINC})
 	}
 	w.Flush()
 	return b.Bytes()
@@ -32,9 +32,9 @@ func FHIR(obs []match.Observation, reportID string) []byte {
 	var refs []map[string]string
 	for i, o := range obs {
 		id := "obs-" + strconv.Itoa(i+1)
-		code := map[string]any{"text": o.DisplayName}
+		code := map[string]any{"text": nameOf(o)}
 		if o.LOINC != "" {
-			code["coding"] = []map[string]string{{"system": "http://loinc.org", "code": o.LOINC, "display": o.DisplayName}}
+			code["coding"] = []map[string]string{{"system": "http://loinc.org", "code": o.LOINC, "display": nameOf(o)}}
 		}
 		res := map[string]any{"resourceType": "Observation", "id": id, "status": "final", "code": code,
 			"category":      []map[string]any{{"coding": []map[string]string{{"system": "http://terminology.hl7.org/CodeSystem/observation-category", "code": "laboratory"}}}},

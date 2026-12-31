@@ -54,8 +54,10 @@
 - Not tested: messy phone photos.
 
 ## 2026-12-31 test guide for India (NOT live, NOT pushed)
-- 211 tests explained; reasons + tips on out-of-range results; About button per result; "What stands out" list; public searchable page #/tests (GET /api/tests); word results are now real results.
+- 212 tests explained; reasons + tips on out-of-range results; About button per result; "What stands out" list; public searchable page #/tests (GET /api/tests); word results are now real results.
 - Checked: all Go tests; 57 numbers of the owner's report and 92 synthetic values unchanged; 18 word results now read; 75 of 75 results have an entry; forced checks on that report 14 -> 4; browser at desktop and 375 px; smoke test on the local copy.
 - Not checked: no doctor has reviewed the text; real phone; Document Intelligence with word results on a scan.
 - Phone header: menu goes on its own line under 500 px.
 - Next: owner's yes for live; separate yes for push.
+- Final review fixes: a word result gets a verdict only when both sides are clear ("Pending" or "Not done" is never a finding); blood smear rows have their own entry; unusual or scanned word results and scanned guide-only tests must be checked by the user; urine names are marked "(urine)".
+- Release check must also upload an image-only copy of testdata/forms/forms-4-pages.pdf, because word results have not been read through Document Intelligence yet.

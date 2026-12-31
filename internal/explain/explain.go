@@ -52,6 +52,14 @@ func valueText(o match.Observation) string {
 	return s
 }
 
+// nameOf is the name to show away from the page. "Glucose" alone would read as blood sugar.
+func nameOf(o match.Observation) string {
+	if o.Panel == "Urine" && !strings.Contains(strings.ToLower(o.DisplayName), "urine") {
+		return o.DisplayName + " (urine)"
+	}
+	return o.DisplayName
+}
+
 func roundN(v float64, n int) float64 {
 	p := 1.0
 	for i := 0; i < n; i++ {
@@ -171,7 +179,7 @@ func BuildMedical(obs []match.Observation, edited map[int]bool) Medical {
 		mp := MedPanel{Title: p}
 		for _, o := range g[p] {
 			mp.Rows = append(mp.Rows, MedRow{
-				Name: o.DisplayName, RawName: o.RawName, LOINC: o.LOINC, Value: valueText(o), LabRange: o.RangeRaw, RangeUsed: o.RangeText,
+				Name: nameOf(o), RawName: o.RawName, LOINC: o.LOINC, Value: valueText(o), LabRange: o.RangeRaw, RangeUsed: o.RangeText,
 				RangeSource: o.RangeSource, Flag: o.Flag, LabFlag: o.LabFlag, Distance: distance(o), Page: o.Box.Page, Box: o.Box,
 				Source: o.Source, Confidence: o.Confidence, Edited: o.Source == "user", Checks: o.Checks, Notes: o.ShownNotes(),
 			})
@@ -236,6 +244,12 @@ func statusLabel(o match.Observation) string {
 		}
 		return "Below your lab's range"
 	}
+	if match.IsPending(o.Text) {
+		return "No result yet"
+	}
+	if o.Text != "" && o.RangeRaw != "" {
+		return "Compare with your lab's expected result"
+	}
 	return "Not checked (no usable range)"
 }
 
@@ -256,7 +270,7 @@ func BuildPatient(obs []match.Observation) Patient {
 	for _, title := range order {
 		pp := PatPanel{Title: title}
 		for _, o := range g[title] {
-			it := PatItem{Name: o.DisplayName, Value: valueText(o), Status: o.Flag, StatusLabel: statusLabel(o), Range: o.RangeText, Low: o.RangeLow, High: o.RangeHigh, Box: o.Box, Urgent: o.Urgent}
+			it := PatItem{Name: nameOf(o), Value: valueText(o), Status: o.Flag, StatusLabel: statusLabel(o), Range: o.RangeText, Low: o.RangeLow, High: o.RangeHigh, Box: o.Box, Urgent: o.Urgent}
 			if o.Text == "" {
 				v := o.Value
 				it.Num = &v
@@ -288,7 +302,7 @@ func BuildPatient(obs []match.Observation) Patient {
 				it.What = "This test is not in Biomarkly's guide yet, so it is shown but not explained."
 			}
 			if o.Flag == "high" || o.Flag == "low" || o.Flag == "differs" {
-				flagged = append(flagged, o.DisplayName)
+				flagged = append(flagged, nameOf(o))
 			}
 			if o.Urgent {
 				p.Urgent = append(p.Urgent, o.DisplayName+" is far from the usual range (or marked critical by the lab). Please contact a doctor or your lab soon and do not wait for a routine visit.")

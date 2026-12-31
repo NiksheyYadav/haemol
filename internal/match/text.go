@@ -14,21 +14,59 @@ func (o Observation) Guide() *know.Entry {
 		return e
 	}
 	if o.Text != "" {
-		return know.LookupWord(o.RawName, o.Panel == "Urine")
+		return WordGuide(o.RawName, o.Text, o.Panel == "Urine")
 	}
 	return know.Lookup(o.RawName, o.Panel == "Urine")
+}
+
+// smearNames are cells that a lab also describes in words, after looking at a
+// blood smear: "RBC: Normocytic". That is neither a count nor a urine test.
+var smearNames = map[string]bool{"rbc": true, "wbc": true, "plt": true, "u_rbc": true, "u_wbc": true, "u_le": true}
+
+// WordGuide finds the guide entry for a result printed as a word, a span or a titre.
+func WordGuide(name, result string, urine bool) *know.Entry {
+	if urine {
+		return know.Lookup(name, true)
+	}
+	n := wordNorm(result)
+	if negRe.MatchString(n) || posRe.MatchString(n) || plusRe.MatchString(result) || spanRe.MatchString(result) {
+		// "Glucose: Nil" and "RBC: 1-2" can only come from a urine test
+		if e := know.Lookup(name, true); e != nil {
+			return e
+		}
+		return know.Lookup(name, false)
+	}
+	e := know.Lookup(name, false)
+	if e != nil && smearNames[e.ID] {
+		return know.ByID("smear")
+	}
+	return e
 }
 
 var (
 	spanRe  = regexp.MustCompile(`^\s*[<>≤≥]?\s*(\d+(?:\.\d+)?)\s*(?:-|–|—|to)\s*(\d+(?:\.\d+)?)(?:\D|$)`)
 	titreRe = regexp.MustCompile(`(?i)^\s*(<|>|≤|≥|less than|up ?to)?\s*=?\s*1\s*:\s*(\d+)`)
 	plusRe  = regexp.MustCompile(`^\s*(\d\s*\++|\++)`)
-	negRe   = regexp.MustCompile(`(?i)^\W*(negative|neg|nil|none|absent|not[ -]?(detected|seen|found|present|reactive)|non[ -]?reactive|no\b)`)
-	posRe   = regexp.MustCompile(`(?i)^\W*(positive|pos|reactive|present|detected|trace|weak|\+)`)
+	// These three read text that went through wordNorm.
+	negRe     = regexp.MustCompile(`^(negative|neg|nil|none|absent|non reactive|not (reactive|detected|seen|found|present)|no (growth|\w+ (seen|found|detected)|\w+ \w+ (seen|found|detected)))\b`)
+	posRe     = regexp.MustCompile(`^((strongly|strong|weakly|weak|faintly|faint) )?(positive|pos|reactive|present|detected|seen|found|traces?|few|many|plenty|numerous|moderate|occasional)\b`)
+	pendingRe = regexp.MustCompile(`^(pending|awaited|await|to follow|under process|in process|not (done|received|performed|tested|applicable|available)|sample|insufficient|na$)`)
 )
 
+// Colours of healthy urine. One of them in place of another is no finding.
+var paleUrine = map[string]bool{"straw": true, "pale straw": true, "straw yellow": true, "pale yellow": true, "light yellow": true, "yellow": true}
+
+func wordNorm(s string) string {
+	s = strings.NewReplacer("-", " ", "–", " ", "—", " ", "_", " ").Replace(strings.ToLower(s))
+	s = strings.Join(strings.Fields(strings.Trim(s, " .:*")), " ")
+	return strings.Replace(s, "nonreactive", "non reactive", 1)
+}
+
 // IsNegative reports whether a word result says that nothing was found.
-func IsNegative(text string) bool { return negRe.MatchString(text) }
+func IsNegative(text string) bool { return negRe.MatchString(wordNorm(text)) }
+
+// IsPending reports whether the lab has not given a result yet.
+func IsPending(text string) bool { return pendingRe.MatchString(wordNorm(text)) }
 
 // IsWord reports whether a result is not one single number: a word ("Negative"),
 // a span ("1-2"), a titre ("1:80") or plus signs ("2+").
@@ -36,62 +74,47 @@ func IsWord(result string) bool {
 	return !ParseResult(result).OK || spanRe.MatchString(result) || titreRe.MatchString(result) || plusRe.MatchString(result)
 }
 
-// compareText says how a word result stands against what the lab printed as expected.
+// compareText says how a word result stands against what the lab printed as
+// expected. It answers only when both sides are clear. A word it does not know,
+// such as "Pending", is "unknown", never a finding.
 func compareText(text, want, sex string) string {
-	if strings.TrimSpace(want) == "" {
+	t, w := wordNorm(text), wordNorm(want)
+	if w == "" {
 		return "unknown"
 	}
-	if t, w := titreRe.FindStringSubmatch(text), titreRe.FindStringSubmatch(want); t != nil && w != nil {
-		a, _ := strconv.Atoi(t[2])
-		b, _ := strconv.Atoi(w[2])
-		strict := w[1] == "<" || strings.EqualFold(w[1], "less than")
-		if a < b || a == b && (!strict || t[1] == "<") {
+	if t == w {
+		return "normal"
+	}
+	if a, b := titreRe.FindStringSubmatch(text), titreRe.FindStringSubmatch(want); a != nil && b != nil {
+		got, _ := strconv.Atoi(a[2])
+		limit, _ := strconv.Atoi(b[2])
+		strict := b[1] == "<" || strings.EqualFold(b[1], "less than")
+		if got < limit || got == limit && (!strict || a[1] == "<") {
 			return "normal"
 		}
 		return "high"
 	}
 	band, haveBand := ParseRange(want).Normal(sex)
-	neg, wantNeg := negRe.MatchString(text), negRe.MatchString(want)
+	neg, wantNeg := negRe.MatchString(t), negRe.MatchString(w)
 	if s := spanRe.FindStringSubmatch(text); s != nil {
-		if haveBand && !wantNeg {
+		switch {
+		case wantNeg:
+			return "differs"
+		case haveBand:
 			hi, _ := strconv.ParseFloat(s[2], 64)
 			return band.Position(hi)
-		}
-		if wantNeg {
-			return "differs"
 		}
 		return "unknown"
 	}
 	switch {
-	case wantNeg && neg:
+	case wantNeg && neg, paleUrine[t] && paleUrine[w]:
 		return "normal"
-	case wantNeg:
+	case wantNeg && (posRe.MatchString(t) || plusRe.MatchString(text)):
 		return "differs"
-	case neg && haveBand:
-		if band.Position(0) == "normal" {
-			return "normal"
-		}
-		return "unknown"
-	case haveBand || strings.ContainsAny(want, "0123456789"):
-		return "unknown"
-	case neg || posRe.MatchString(text) && !posRe.MatchString(want):
-		return "differs"
+	case neg && !wantNeg && haveBand && band.Position(0) == "normal":
+		return "normal"
 	}
-	// plain words, such as a colour: one shared word is enough ("Yellow", "Pale Yellow")
-	have := map[string]bool{}
-	for _, w := range strings.Fields(textNorm(want)) {
-		have[w] = true
-	}
-	for _, w := range strings.Fields(textNorm(text)) {
-		if have[w] {
-			return "normal"
-		}
-	}
-	return "differs"
-}
-
-func textNorm(s string) string {
-	return strings.Join(strings.FieldsFunc(strings.ToLower(s), func(r rune) bool { return !(r >= 'a' && r <= 'z') }), " ")
+	return "unknown"
 }
 
 // BuildText interprets a row whose result is a word, a span or a titre.
@@ -106,7 +129,7 @@ func BuildText(row Row, sex string) (Observation, bool) {
 		RangeRaw: strings.TrimSpace(row.Range), RangeSource: "none", Box: row.Box, Source: row.Source, Confidence: baseConf(row.Source),
 	}
 	o.Unit = o.PrintedUnit
-	if e := know.LookupWord(name, row.Urine); e != nil {
+	if e := WordGuide(name, text, row.Urine); e != nil {
 		o.Panel = e.Group
 		o.Confidence += 0.1
 	} else {

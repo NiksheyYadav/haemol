@@ -807,3 +807,12 @@ l: Low is good.
 H: Show it to a doctor soon, sooner if you are pregnant or your feet or face are swelling.
 L: Nothing to do. Low is good.
 s: ml:protein-in-urine
+
+= smear | Blood smear | Blood count | peripheral smear; peripheral blood smear; blood smear; pbs; peripheral smear examination; blood picture; rbc morphology; wbc morphology; platelet morphology; red cell morphology; peripheral blood film; platelets on smear; morphology; pbf; wbcs on smear; rbcs on smear
+w: A drop of blood spread on glass, so that a person can look at the cells under a microscope.
+y: To check the shape, size and number of the cells when the machine count is not clear.
+h: The words describe what was seen. "Normocytic normochromic" means red cells of normal size and colour. "Microcytic hypochromic" means small, pale cells, often from low iron or thalassaemia trait. "Macrocytic" means large cells, often from low B12 or folate.
+l: "Adequate" platelets means enough of them were seen.
+H: Read it together with haemoglobin, MCV and the platelet count, and show it to your doctor.
+L: Read it together with haemoglobin, MCV and the platelet count, and show it to your doctor.
+s: ml:blood-smear

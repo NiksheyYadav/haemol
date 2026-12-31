@@ -109,8 +109,12 @@ func ReportChecks(obs []Observation) {
 
 // NeedsReview is true when the confirm screen should force a person to look at this value.
 func (o Observation) NeedsReview() bool {
-	if !o.Matched && o.Guide() == nil || o.Confidence < 0.7 {
-		return true
+	scanned := o.Source == "docintel" || o.Source == "vlm"
+	if o.Text != "" {
+		return o.Flag != "normal" || scanned || o.Guide() == nil
+	}
+	if !o.Matched && (scanned || o.Guide() == nil) || o.Confidence < 0.7 {
+		return true // tests outside the catalog have no plausibility check, so a misread would pass
 	}
 	for _, c := range o.Checks {
 		if !c.OK {

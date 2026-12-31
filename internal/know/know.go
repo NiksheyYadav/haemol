@@ -131,15 +131,6 @@ func Lookup(name string, fromUrine bool) *Entry {
 	return find(urine, name)
 }
 
-// LookupWord is Lookup for a result printed as a word or a span. "Glucose: Nil"
-// and "RBC: 1-2" can only come from a urine test.
-func LookupWord(name string, fromUrine bool) *Entry {
-	if e := find(urine, name); e != nil {
-		return e
-	}
-	return Lookup(name, fromUrine)
-}
-
 func source(ref string) (Source, bool) {
 	if s, ok := strings.CutPrefix(ref, "ml:"); ok {
 		return Source{"MedlinePlus, US National Library of Medicine", medline + "lab-tests/" + s + "/"}, true
